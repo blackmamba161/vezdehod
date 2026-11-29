@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.26
+
+- Fix: the wake alarm no longer forced an extra health check on top of the regular 30 s one; the doubled probing made the failover flap between the primary and the reserve, and every switch interrupts all live connections. Returning to the primary now needs four consecutive healthy checks (~2 min), so a flapping primary cannot keep pulling the selector back and forth.
+
 ## 0.2.25
 
 - Fix: OEM process freezers (HiOS USF and similar) paused the whole VPN process while it looked idle, so the notification stayed at "Connecting…" for minutes and every timer was stalled. A 45 s exact-alarm wake-up now keeps the process out of the idle set and forces a health check after each thaw; a connection deadline that fires late after a freeze restarts the connection instead of blaming the server.

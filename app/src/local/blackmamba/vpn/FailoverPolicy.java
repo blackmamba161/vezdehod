@@ -8,7 +8,8 @@ public final class FailoverPolicy {
   return observe(usingReserve,currentOk,candidateOk,false);
  }
  public Decision observe(boolean usingReserve,boolean currentOk,boolean candidateOk,boolean connecting){
-  if(usingReserve){failures=0;recoveries=candidateOk?recoveries+1:0;if(candidateOk&&(!currentOk||recoveries>=2)){reset();return Decision.PRIMARY;}}
+  /* Returning to the primary needs four consecutive healthy checks (~2 min): a flapping primary must not keep pulling the selector back and forth, because every switch interrupts all live connections. */
+  if(usingReserve){failures=0;recoveries=candidateOk?recoveries+1:0;if(candidateOk&&(!currentOk||recoveries>=4)){reset();return Decision.PRIMARY;}}
   else{recoveries=0;failures=currentOk?0:failures+1;if(candidateOk&&!currentOk&&(connecting||failures>=2)){reset();return Decision.RESERVE;}}
   return Decision.KEEP;
  }

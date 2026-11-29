@@ -23,7 +23,7 @@ public class TunnelService extends VpnService implements PlatformInterface {
  @Override public int onStartCommand(Intent i,int flags,int startId){
   if(i!=null&&"stop".equals(i.getAction())){requestStop();return START_NOT_STICKY;}
    /* OEM freezers thaw a frozen VPN only for system-initiated binder calls: this alarm is that wake-up source. */
-   if(i!=null&&"wake".equals(i.getAction())){if(!wanted||isStopping())return START_NOT_STICKY;try{worker.execute(()->{if(!wanted||isStopping())return;stats();autoRefresh();if(box!=null)lastHealth=0;maintenance();armWake();});}catch(RejectedExecutionException ignored){}return START_STICKY;}
+   if(i!=null&&"wake".equals(i.getAction())){if(!wanted||isStopping())return START_NOT_STICKY;try{worker.execute(()->{if(!wanted||isStopping())return;stats();autoRefresh();maintenance();armWake();});}catch(RejectedExecutionException ignored){}return START_STICKY;}
   if(isStopping())return START_NOT_STICKY;
   boolean bare=i!=null&&"test-bare-tun".equals(i.getAction())&&(getApplicationInfo().flags&ApplicationInfo.FLAG_DEBUGGABLE)!=0;
   if(i==null&&(!sessionPreferences().getBoolean("requested",false)||!Store.get(this).data.optBoolean("reconnect",true)||prepare(this)!=null)){

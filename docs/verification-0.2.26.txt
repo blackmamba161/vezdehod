@@ -1,0 +1,1 @@
+0.2.26 (31): on a TECNO CL6 (Android 16, HiOS) over Wi-Fi the primary server refused connections (handshake refused/reset); with the extra forced probes removed the service failed over to the reserve, stayed there with zero connection errors and Telegram loaded through the tunnel. FailoverTest extended: a flapping primary never reclaims the selector.
