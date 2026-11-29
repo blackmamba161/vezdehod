@@ -469,4 +469,5 @@
     <string name="sort_ping" formatted="false">"Niedrigster Ping zuerst"</string>
     <string name="sort_name" formatted="false">"Nach Namen"</string>
     <string name="sort_source" formatted="false">"Abo-Reihenfolge"</string>
+    <string name="msg_c2f668e54f" formatted="false">"Aktualisieren"</string>
 </resources>

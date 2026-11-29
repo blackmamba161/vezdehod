@@ -470,4 +470,5 @@ case R.string.server_sort:return "Сортировка";
 case R.string.sort_ping:return "По пингу";
 case R.string.sort_name:return "По названию";
 case R.string.sort_source:return "Порядок подписки";
+case R.string.msg_c2f668e54f:return "Обновить";
 default:throw new IllegalArgumentException("Unknown string resource: "+id);}}}

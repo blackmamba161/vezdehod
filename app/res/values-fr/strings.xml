@@ -469,4 +469,5 @@
     <string name="sort_ping" formatted="false">"Latence croissante"</string>
     <string name="sort_name" formatted="false">"Par nom"</string>
     <string name="sort_source" formatted="false">"Ordre de l’abonnement"</string>
+    <string name="msg_c2f668e54f" formatted="false">"Mettre à jour"</string>
 </resources>

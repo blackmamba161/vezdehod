@@ -469,4 +469,5 @@
     <string name="sort_ping" formatted="false">"Menor latência primeiro"</string>
     <string name="sort_name" formatted="false">"Por nome"</string>
     <string name="sort_source" formatted="false">"Ordem da assinatura"</string>
+    <string name="msg_c2f668e54f" formatted="false">"Atualizar"</string>
 </resources>

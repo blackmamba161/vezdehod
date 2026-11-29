@@ -469,4 +469,5 @@
     <string name="sort_ping" formatted="false">"低遅延順"</string>
     <string name="sort_name" formatted="false">"名前順"</string>
     <string name="sort_source" formatted="false">"サブスクリプション順"</string>
+    <string name="msg_c2f668e54f" formatted="false">"更新"</string>
 </resources>

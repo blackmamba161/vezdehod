@@ -469,4 +469,5 @@
     <string name="sort_ping" formatted="false">"কম পিং আগে"</string>
     <string name="sort_name" formatted="false">"নাম অনুসারে"</string>
     <string name="sort_source" formatted="false">"সাবস্ক্রিপশনের ক্রম"</string>
+    <string name="msg_c2f668e54f" formatted="false">"আপডেট করুন"</string>
 </resources>

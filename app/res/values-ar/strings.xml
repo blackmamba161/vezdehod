@@ -469,4 +469,5 @@
     <string name="sort_ping" formatted="false">"الأقل تأخيرًا أولًا"</string>
     <string name="sort_name" formatted="false">"حسب الاسم"</string>
     <string name="sort_source" formatted="false">"ترتيب الاشتراك"</string>
+    <string name="msg_c2f668e54f" formatted="false">"تحديث"</string>
 </resources>

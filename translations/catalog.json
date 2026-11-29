@@ -6564,5 +6564,19 @@
     "de": "Abo-Reihenfolge",
     "ja": "サブスクリプション順",
     "id": "Urutan langganan"
+  },
+  "msg_c2f668e54f": {
+    "ru": "Обновить",
+    "en": "Update",
+    "zh": "更新",
+    "es": "Actualizar",
+    "fr": "Mettre à jour",
+    "de": "Aktualisieren",
+    "pt": "Atualizar",
+    "id": "Perbarui",
+    "ja": "更新",
+    "ar": "تحديث",
+    "hi": "अपडेट करें",
+    "bn": "আপডেট করুন"
   }
 }

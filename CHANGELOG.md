@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Home: a thin tinted banner under the header announces an available update with an "Update" link, replacing the plain text line.
+
 ## 0.2.26
 
 - Fix: the wake alarm no longer forced an extra health check on top of the regular 30 s one; the doubled probing made the failover flap between the primary and the reserve, and every switch interrupts all live connections. Returning to the primary now needs four consecutive healthy checks (~2 min), so a flapping primary cannot keep pulling the selector back and forth.

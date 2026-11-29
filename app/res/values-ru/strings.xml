@@ -469,4 +469,5 @@
     <string name="sort_ping" formatted="false">"По пингу"</string>
     <string name="sort_name" formatted="false">"По названию"</string>
     <string name="sort_source" formatted="false">"Порядок подписки"</string>
+    <string name="msg_c2f668e54f" formatted="false">"Обновить"</string>
 </resources>
