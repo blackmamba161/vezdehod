@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.25
+
+- Fix: OEM process freezers (HiOS USF and similar) paused the whole VPN process while it looked idle, so the notification stayed at "Connecting…" for minutes and every timer was stalled. A 45 s exact-alarm wake-up now keeps the process out of the idle set and forces a health check after each thaw; a connection deadline that fires late after a freeze restarts the connection instead of blaming the server.
+
 ## 0.2.24
 
 - Fix: a wedged engine worker (a vendor VPN `establish()` stall after a Wi-Fi → cellular handover) froze the notification at "Connecting…" forever and blocked Stop. The watchdog now abandons the stuck thread, reports the error and keeps reconnect and stop working; `tunLock` is never held across system calls.
