@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.24
+
+- Fix: a wedged engine worker (a vendor VPN `establish()` stall after a Wi-Fi → cellular handover) froze the notification at "Connecting…" forever and blocked Stop. The watchdog now abandons the stuck thread, reports the error and keeps reconnect and stop working; `tunLock` is never held across system calls.
+- Diagnostics: `adb shell dumpsys activity service local.blackmamba.vpn/.TunnelService` prints the service state and thread stacks; the watchdog logs stacks under the `VezdehodStop` tag.
+
 ## 0.2.23
 
 Fixes.
