@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.27
 
 - Home: a thin tinted banner under the header announces an available update with an "Update" link, replacing the plain text line.
 

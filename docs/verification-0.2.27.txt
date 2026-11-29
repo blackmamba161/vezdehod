@@ -1,0 +1,1 @@
+0.2.27 (32): the update banner was verified on an emulator (Android 14, dark theme) with versionCode 30 against the published 0.2.26: the strip rendered under the header with the icon, the version and the Update link, and opened the updates screen. Light theme colors follow the existing palette and were not visually verified.
