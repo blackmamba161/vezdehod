@@ -1,0 +1,1 @@
+0.2.32 (37): radarBusy() lets the home radar pulse only while connecting, retrying, recovering or on a reserve decision; the routine 30-second probe of a healthy tunnel stays silent. Verified by code review, no device was connected.

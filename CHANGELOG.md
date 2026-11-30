@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.32
+
+- Home: the ping badge radar no longer pulses for the routine 30-second health probe of a healthy tunnel (it did since 0.2.29); it pulses only while connecting, retrying without a VPN, recovering, or when the probe decides on the reserve.
+
 ## 0.2.31
 
 - Updates: once the banner is showing, the app stops re-checking until the update is installed; before that it only throttles to one request per 15 min.
