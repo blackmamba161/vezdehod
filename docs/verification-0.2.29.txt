@@ -1,0 +1,1 @@
+0.2.29 (34): the home radar now follows TunnelService.checkingHealth and the connecting/retrying states; built and verified by code review, the device was not connected for a visual check.

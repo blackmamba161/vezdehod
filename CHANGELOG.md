@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.29
+
+- Home: the ping badge radar now also pulses while the service runs its own probe (after a network change, a switch to the reserve or back, a retry while there is no VPN) and while the tunnel is connecting, not only for a manual "Check".
+
 ## 0.2.28
 
 - Fix: the selector probe bypasses routing, so the tunnel could stay "connected" for every app while each app connection died (observed on a POCO C65 for 18 minutes until an unrelated reload). A burst of failed connection setups on a "connected" tunnel now restarts the engine (at most three times per 10 minutes) and logs the event; after the third futile restart the home screen says apps cannot connect through the tunnel.
