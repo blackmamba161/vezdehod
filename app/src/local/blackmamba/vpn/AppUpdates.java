@@ -2,7 +2,7 @@ package local.blackmamba.vpn;
 import android.app.*;import android.app.job.*;import android.content.*;import android.content.pm.*;import android.net.Uri;import android.os.*;import java.io.*;import java.net.*;import java.security.MessageDigest;import java.util.*;import java.util.concurrent.*;import org.json.*;
 
 final class AppUpdates {
- static final int JOB=7415;static final long DAY=24*60*60*1000L;
+ static final int JOB=7415;static final long DAY=24*60*60*1000L;/* A new release must surface at the next app open, not a day later; the throttle only keeps GitHub requests bounded. */static final long RECHECK=15*60*1000L;
  static final ExecutorService IO=Executors.newSingleThreadExecutor(), DOWNLOADS=Executors.newSingleThreadExecutor();
  static final int RUNNING=2,SUCCESSFUL=8,FAILED=16;static volatile UpdateDownload transfer;static volatile boolean checking,verifying;static volatile String failure="";
  interface Done{void done(String error);}
@@ -22,7 +22,7 @@ final class AppUpdates {
   prefs(c).edit().putBoolean("auto",(Boolean)value).apply();
   failure="";schedule(c);
  }
- static void maybeCheck(Context c){schedule(c);if(prefs(c).getBoolean("auto",true)&&UpdateRelease.repositoryValid(repository(c))&&System.currentTimeMillis()-prefs(c).getLong("lastAttempt",0)>=DAY)check(c,false,null);}
+ static void maybeCheck(Context c){schedule(c);if(prefs(c).getBoolean("auto",true)&&UpdateRelease.repositoryValid(repository(c))&&System.currentTimeMillis()-prefs(c).getLong("lastAttempt",0)>=RECHECK)check(c,false,null);}
  static synchronized void check(Context context,boolean manual,Done callback){
   Context c=context.getApplicationContext();if(checking){if(callback!=null)callback.done(null);return;}
   if(!manual&&!prefs(c).getBoolean("auto",true)){if(callback!=null)callback.done(null);return;}

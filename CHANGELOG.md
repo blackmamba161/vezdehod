@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.30
+
+- Updates: the check now runs on every app open (throttled to once per 15 minutes instead of once a day), so a published release shows up in the home banner right away; the banner also stays on the updates screen instead of hiding there.
+
 ## 0.2.29
 
 - Home: the ping badge radar now also pulses while the service runs its own probe (after a network change, a switch to the reserve or back, a retry while there is no VPN) and while the tunnel is connecting, not only for a manual "Check".

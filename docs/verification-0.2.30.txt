@@ -1,0 +1,1 @@
+0.2.30 (35): update check throttle reduced from 24 h to 15 min on app open and the banner no longer hides on the updates screen; verified by code review and the host test suite, no device was connected.
