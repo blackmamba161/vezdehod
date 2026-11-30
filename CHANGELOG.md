@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.35
+
+- Networks: the backup server is now chosen right on the Networks tab. Wi-Fi and cellular each get a card with two rows of the usual kind, Primary and Backup, with the same live ping and radar as everywhere else; the picker lists the server used by the other slot but does not allow choosing it (a backup equal to the main server used to silently mean "no backup"). The two backup rows are removed from Settings → Connection; a one-line note under the cards says when the backup takes over.
+
 ## 0.2.34
 
 - Updates: the check on app open now follows the result of the previous one. No banner yet means a check runs at the next open; once the banner is showing it stays until the update is installed and nothing is requested, and the next open after installing checks again; a check that reported "you have the latest version" holds for two hours before the next one; a check that failed (network, GitHub) is retried at the next open. Before, any attempt — including a failed one — silenced the next opens for the throttle period, so a release published meanwhile stayed unnoticed. Opening the updates screen (or tapping the banner) always re-checks first, so if several releases were published while the banner was up, the download offers the newest of them. The check outcome is logged (`VezdehodUpdate`).

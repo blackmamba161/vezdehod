@@ -472,4 +472,7 @@
     <string name="msg_c2f668e54f" formatted="false">"更新"</string>
     <string name="msg_ec66400fda" formatted="false">"トンネルを再起動しました：アプリが接続できませんでした"</string>
     <string name="msg_429b420d4f" formatted="false">"アプリがトンネル経由で接続できません"</string>
+    <string name="msg_6659789552" formatted="false">"メイン"</string>
+    <string name="msg_80bd8bdf15" formatted="false">"バックアップ"</string>
+    <string name="msg_92250813ce" formatted="false">"未選択"</string>
 </resources>

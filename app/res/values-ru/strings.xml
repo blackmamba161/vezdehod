@@ -472,4 +472,7 @@
     <string name="msg_c2f668e54f" formatted="false">"Обновить"</string>
     <string name="msg_ec66400fda" formatted="false">"Туннель перезапущен: приложения не могли подключиться"</string>
     <string name="msg_429b420d4f" formatted="false">"Приложения не могут подключиться через туннель"</string>
+    <string name="msg_6659789552" formatted="false">"Основной"</string>
+    <string name="msg_80bd8bdf15" formatted="false">"Резерв"</string>
+    <string name="msg_92250813ce" formatted="false">"Не выбран"</string>
 </resources>

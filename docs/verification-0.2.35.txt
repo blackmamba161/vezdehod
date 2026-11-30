@@ -1,0 +1,1 @@
+0.2.35 (40): the Networks tab shows Primary/Backup rows per network (mockup .build/mock-networks.png approved by the maintainer); the picker blocks the server holding the other slot. Verified by code review, the localization test (475 x 12) and the release build; no device was connected, the maintainer checks the screen on his phone via the update banner.

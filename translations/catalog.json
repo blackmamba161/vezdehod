@@ -6606,5 +6606,47 @@
     "ar": "لا يمكن للتطبيقات الاتصال عبر النفق",
     "hi": "ऐप्स टनल के माध्यम से कनेक्ट नहीं हो सकते",
     "bn": "অ্যাপগুলি টানেলের মাধ্যমে সংযোগ করতে পারে না"
+  },
+  "msg_6659789552": {
+    "ru": "Основной",
+    "en": "Primary",
+    "zh": "主服务器",
+    "es": "Principal",
+    "fr": "Principal",
+    "de": "Primär",
+    "pt": "Principal",
+    "id": "Utama",
+    "ja": "メイン",
+    "ar": "الرئيسي",
+    "hi": "मुख्य",
+    "bn": "প্রধান"
+  },
+  "msg_80bd8bdf15": {
+    "ru": "Резерв",
+    "en": "Backup",
+    "zh": "备用",
+    "es": "Reserva",
+    "fr": "Secours",
+    "de": "Reserve",
+    "pt": "Reserva",
+    "id": "Cadangan",
+    "ja": "バックアップ",
+    "ar": "احتياطي",
+    "hi": "बैकअप",
+    "bn": "ব্যাকআপ"
+  },
+  "msg_92250813ce": {
+    "ru": "Не выбран",
+    "en": "Not selected",
+    "zh": "未选择",
+    "es": "Sin seleccionar",
+    "fr": "Non sélectionné",
+    "de": "Nicht ausgewählt",
+    "pt": "Não selecionado",
+    "id": "Belum dipilih",
+    "ja": "未選択",
+    "ar": "غير محدد",
+    "hi": "नहीं चुना गया",
+    "bn": "নির্বাচিত নয়"
   }
 }

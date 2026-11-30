@@ -473,4 +473,7 @@ case R.string.sort_source:return "Порядок подписки";
 case R.string.msg_c2f668e54f:return "Обновить";
 case R.string.msg_ec66400fda:return "Туннель перезапущен: приложения не могли подключиться";
 case R.string.msg_429b420d4f:return "Приложения не могут подключиться через туннель";
+case R.string.msg_6659789552:return "Основной";
+case R.string.msg_80bd8bdf15:return "Резерв";
+case R.string.msg_92250813ce:return "Не выбран";
 default:throw new IllegalArgumentException("Unknown string resource: "+id);}}}

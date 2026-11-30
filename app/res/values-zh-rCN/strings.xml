@@ -472,4 +472,7 @@
     <string name="msg_c2f668e54f" formatted="false">"更新"</string>
     <string name="msg_ec66400fda" formatted="false">"隧道已重启：应用无法连接"</string>
     <string name="msg_429b420d4f" formatted="false">"应用无法通过隧道连接"</string>
+    <string name="msg_6659789552" formatted="false">"主服务器"</string>
+    <string name="msg_80bd8bdf15" formatted="false">"备用"</string>
+    <string name="msg_92250813ce" formatted="false">"未选择"</string>
 </resources>

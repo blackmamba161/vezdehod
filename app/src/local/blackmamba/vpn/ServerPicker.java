@@ -12,7 +12,7 @@ final class ServerPicker {
  final MainActivity a;
  final String title,initial;
  String selected;
- final boolean optional;
+ final boolean optional;String blocked="";
  final Consumer<String> chosen;
  final Runnable back;
  final LinearLayout list;
@@ -70,7 +70,10 @@ final class ServerPicker {
    // Put ping text below the name, not in a fixed-width column competing with long translations.
    TextView delay=a.text("",12,MainActivity.MUTED);labels.addView(delay);delays.put(id,delay);
    PingRadar radar=a.makeRadar(id,name);radar.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);row.addView(radar,a.lp(48,48));radars.put(id,radar);
-   markers.put(id,on->{label.setText((on?"✓  ":"")+name);row.setSelected(on);row.setBackground(a.selectionSurface(on));});mark(id,marked);row.setOnClickListener(v->choose(id));group.addView(row);a.divider(group);
+   /* The server holding the other slot of the same network is listed but not selectable: a backup equal to the main server would silently mean "no backup". */
+   final boolean blockedId=id.equals(blocked);
+   markers.put(id,on->{label.setText((on?"✓  ":"")+name+(blockedId?" · "+L10n.s(R.string.msg_6659789552):""));row.setSelected(on);row.setBackground(a.selectionSurface(on));});mark(id,marked);
+   if(blockedId){row.setEnabled(false);row.setAlpha(.45f);}else row.setOnClickListener(v->choose(id));group.addView(row);a.divider(group);
    list.addView(group);sorting.add(id,name,group);
   }
   refresh();

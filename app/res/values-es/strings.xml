@@ -472,4 +472,7 @@
     <string name="msg_c2f668e54f" formatted="false">"Actualizar"</string>
     <string name="msg_ec66400fda" formatted="false">"Túnel reiniciado: las apps no podían conectarse"</string>
     <string name="msg_429b420d4f" formatted="false">"Las apps no pueden conectarse a través del túnel"</string>
+    <string name="msg_6659789552" formatted="false">"Principal"</string>
+    <string name="msg_80bd8bdf15" formatted="false">"Reserva"</string>
+    <string name="msg_92250813ce" formatted="false">"Sin seleccionar"</string>
 </resources>

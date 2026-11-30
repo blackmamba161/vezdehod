@@ -63,12 +63,10 @@ final class SettingsScreen {
   choice(c,L10n.s(R.string.msg_a4f5a37bae),"failOpen",new String[]{L10n.s(R.string.msg_166e251ca1),L10n.s(R.string.msg_e481dedaf2)},new Object[]{true,false},true,L10n.s(R.string.msg_a3e8600cee));
   toggle(c,L10n.s(R.string.msg_058e67308f),L10n.s(R.string.msg_hide_vpn_hint),"appScope",true);
   a.item(c,"DNS",DnsSettings.summary(store.data),()->dnsSettings());
-  fallback(c,L10n.s(R.string.msg_e83d7ce312),"fallbackWifi");fallback(c,L10n.s(R.string.msg_fbf3611c53),"fallbackCellular");
 
   a.item(host,L10n.s(R.string.msg_ca20e76c0c),L10n.s(R.string.msg_d26aec38b1),()->a.startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,android.net.Uri.parse("package:"+a.getPackageName()))));
   a.item(host,L10n.s(R.string.msg_a9d9fc2d46),L10n.s(R.string.msg_8a6ceef063),()->a.startActivity(new Intent(Settings.ACTION_VPN_SETTINGS)));
  }
- void fallback(LinearLayout c,String title,String key){String id=store.data.optString(key);a.item(c,title,id.isEmpty()?L10n.s(R.string.msg_2d8f7570e1):a.serverName(id),()->new ServerPicker(a,title,store.data.optString(key),value->set(key,value,true),null,true).show());}
  void advanced(){
   a.title(L10n.s(R.string.msg_d7907f4d43),"");LinearLayout c=a.card(host);
   TunnelService tunnel=TunnelService.instance;String now=tunnel==null?L10n.s(R.string.msg_c8243322dc):tunnel.nativeIpv6()?"IPv4 + IPv6":"IPv4";

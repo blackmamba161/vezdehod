@@ -472,4 +472,7 @@
     <string name="msg_c2f668e54f" formatted="false">"Mettre à jour"</string>
     <string name="msg_ec66400fda" formatted="false">"Tunnel redémarré : les applications ne pouvaient pas se connecter"</string>
     <string name="msg_429b420d4f" formatted="false">"Les applications ne peuvent pas se connecter via le tunnel"</string>
+    <string name="msg_6659789552" formatted="false">"Principal"</string>
+    <string name="msg_80bd8bdf15" formatted="false">"Secours"</string>
+    <string name="msg_92250813ce" formatted="false">"Non sélectionné"</string>
 </resources>

@@ -472,4 +472,7 @@
     <string name="msg_c2f668e54f" formatted="false">"تحديث"</string>
     <string name="msg_ec66400fda" formatted="false">"تمت إعادة تشغيل النفق: تعذّر على التطبيقات الاتصال"</string>
     <string name="msg_429b420d4f" formatted="false">"لا يمكن للتطبيقات الاتصال عبر النفق"</string>
+    <string name="msg_6659789552" formatted="false">"الرئيسي"</string>
+    <string name="msg_80bd8bdf15" formatted="false">"احتياطي"</string>
+    <string name="msg_92250813ce" formatted="false">"غير محدد"</string>
 </resources>

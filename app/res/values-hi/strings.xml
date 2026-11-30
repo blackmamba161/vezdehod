@@ -472,4 +472,7 @@
     <string name="msg_c2f668e54f" formatted="false">"अपडेट करें"</string>
     <string name="msg_ec66400fda" formatted="false">"टनल पुनः आरंभ किया गया: ऐप्स कनेक्ट नहीं हो सके"</string>
     <string name="msg_429b420d4f" formatted="false">"ऐप्स टनल के माध्यम से कनेक्ट नहीं हो सकते"</string>
+    <string name="msg_6659789552" formatted="false">"मुख्य"</string>
+    <string name="msg_80bd8bdf15" formatted="false">"बैकअप"</string>
+    <string name="msg_92250813ce" formatted="false">"नहीं चुना गया"</string>
 </resources>
