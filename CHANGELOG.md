@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.36
+
+- Fix: on HiOS (TECNO/Infinix/itel) the system hibernator froze the whole VPN process about 16 seconds after the app was swiped away from Recents — with a live tunnel, alarms and jobs proxied and ignored — so a network change in that state left the notification at "Connecting…" for minutes (observed: 198 s, until an unrelated system call thawed the process). The app no longer appears in Recents, so there is nothing to swipe; the VPN keeps running when the app is left with Home.
+
 ## 0.2.35
 
 - Networks: the backup server is now chosen right on the Networks tab. Wi-Fi and cellular each get a card with two rows of the usual kind, Primary and Backup, with the same live ping and radar as everywhere else; the picker lists the server used by the other slot but does not allow choosing it (a backup equal to the main server used to silently mean "no backup"). The two backup rows are removed from Settings → Connection; a one-line note under the cards says when the backup takes over.
