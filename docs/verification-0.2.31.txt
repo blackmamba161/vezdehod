@@ -1,0 +1,1 @@
+0.2.31 (36): maybeCheck() skips the request while an update is already announced; verified by code review and the host test suite, no device was connected.

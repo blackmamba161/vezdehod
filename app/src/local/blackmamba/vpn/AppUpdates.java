@@ -22,7 +22,7 @@ final class AppUpdates {
   prefs(c).edit().putBoolean("auto",(Boolean)value).apply();
   failure="";schedule(c);
  }
- static void maybeCheck(Context c){schedule(c);if(prefs(c).getBoolean("auto",true)&&UpdateRelease.repositoryValid(repository(c))&&System.currentTimeMillis()-prefs(c).getLong("lastAttempt",0)>=RECHECK)check(c,false,null);}
+ static void maybeCheck(Context c){schedule(c);if(available(c)!=null)return;/* The banner is already up: no more requests until the user updates. */if(prefs(c).getBoolean("auto",true)&&UpdateRelease.repositoryValid(repository(c))&&System.currentTimeMillis()-prefs(c).getLong("lastAttempt",0)>=RECHECK)check(c,false,null);}
  static synchronized void check(Context context,boolean manual,Done callback){
   Context c=context.getApplicationContext();if(checking){if(callback!=null)callback.done(null);return;}
   if(!manual&&!prefs(c).getBoolean("auto",true)){if(callback!=null)callback.done(null);return;}

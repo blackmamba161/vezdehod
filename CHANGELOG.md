@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.31
+
+- Updates: once the banner is showing, the app stops re-checking until the update is installed; before that it only throttles to one request per 15 min.
+
 ## 0.2.30
 
 - Updates: the check now runs on every app open (throttled to once per 15 minutes instead of once a day), so a published release shows up in the home banner right away; the banner also stays on the updates screen instead of hiding there.
