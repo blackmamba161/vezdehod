@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.37
+
+- The Recents exclusion from 0.2.36 now applies only on Transsion devices (TECNO, Infinix, itel — HiOS), where swiping the task away freezes the VPN process; on every other phone the app stays in Recents as usual, since swiping does not stop a foreground VPN service there.
+
 ## 0.2.36
 
 - Fix: on HiOS (TECNO/Infinix/itel) the system hibernator froze the whole VPN process about 16 seconds after the app was swiped away from Recents — with a live tunnel, alarms and jobs proxied and ignored — so a network change in that state left the notification at "Connecting…" for minutes (observed: 198 s, until an unrelated system call thawed the process). The app no longer appears in Recents, so there is nothing to swipe; the VPN keeps running when the app is left with Home.
