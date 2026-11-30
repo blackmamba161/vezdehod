@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.33
+
+- Updates: the automatic check on app open is throttled to once per 2 minutes instead of 15, so a release published shortly after the previous check shows up at the next open; the 2 minutes only collapse rapid re-opens (at most 30 requests per hour per device), and no request is made while the banner is already showing.
+
 ## 0.2.32
 
 - Home: the ping badge radar no longer pulses for the routine 30-second health probe of a healthy tunnel (it did since 0.2.29); it pulses only while connecting, retrying without a VPN, recovering, or when the probe decides on the reserve.

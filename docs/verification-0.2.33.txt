@@ -1,0 +1,1 @@
+0.2.33 (38): RECHECK lowered from 15 to 2 minutes so every app open re-checks GitHub unless the banner is already showing; verified by code review and the host test suite, no device was connected.

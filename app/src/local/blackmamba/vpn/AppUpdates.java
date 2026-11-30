@@ -2,7 +2,7 @@ package local.blackmamba.vpn;
 import android.app.*;import android.app.job.*;import android.content.*;import android.content.pm.*;import android.net.Uri;import android.os.*;import java.io.*;import java.net.*;import java.security.MessageDigest;import java.util.*;import java.util.concurrent.*;import org.json.*;
 
 final class AppUpdates {
- static final int JOB=7415;static final long DAY=24*60*60*1000L;/* A new release must surface at the next app open, not a day later; the throttle only keeps GitHub requests bounded. */static final long RECHECK=15*60*1000L;
+ static final int JOB=7415;static final long DAY=24*60*60*1000L;/* A new release must surface at the next app open: the throttle only collapses rapid re-opens (2 min = at most 30 requests per hour per device against the GitHub limit of 60), and nothing is requested while the banner is up. */static final long RECHECK=2*60*1000L;
  static final ExecutorService IO=Executors.newSingleThreadExecutor(), DOWNLOADS=Executors.newSingleThreadExecutor();
  static final int RUNNING=2,SUCCESSFUL=8,FAILED=16;static volatile UpdateDownload transfer;static volatile boolean checking,verifying;static volatile String failure="";
  interface Done{void done(String error);}
