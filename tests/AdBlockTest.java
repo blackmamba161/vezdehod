@@ -6,14 +6,14 @@ public class AdBlockTest {
   d.put("adBlock",false);JSONObject unfiltered=new JSONObject(Configuration.build(d,"wifi",Map.of(),"").singbox);d.put("adBlock",true);
   for(String net:new String[]{"wifi","cellular"}){
    JSONObject c=new JSONObject(Configuration.build(d,net,Map.of(),"").singbox);
-   if(!c.getJSONObject("route").getJSONArray("rules").getJSONObject(2).optString("action").equals("reject"))throw new AssertionError("ad blocking must precede app routing");
+   if(!c.getJSONObject("route").getJSONArray("rules").getJSONObject(3).optString("action").equals("reject"))throw new AssertionError("ad blocking must precede app routing");
    if(!c.getJSONObject("dns").getJSONArray("rules").getJSONObject(0).optString("action").equals("reject"))throw new AssertionError("DNS filtering missing");
    Files.writeString(Path.of(args[1]+"-"+net+".json"),c.toString());
   }
   d.put("adBlockAllow","ADS.Example.COM\nads.example.com");
   if(AdBlock.exceptions(d.getString("adBlockAllow")).length()!=1)throw new AssertionError("duplicate exception");
   JSONObject c=new JSONObject(Configuration.build(d,"wifi",Map.of(),"").singbox);
-  JSONObject reject=c.getJSONObject("route").getJSONArray("rules").getJSONObject(2);
+  JSONObject reject=c.getJSONObject("route").getJSONArray("rules").getJSONObject(3);
   if(!reject.getString("mode").equals("and")||!reject.getJSONArray("rules").getJSONObject(1).getBoolean("invert"))throw new AssertionError("exception logic");
   Files.writeString(Path.of(args[1]+"-exceptions.json"),c.toString());
   for(String bad:new String[]{"https://example.com","example.com/path","*.com","example.com:443",".com"}){try{AdBlock.exceptions(bad);throw new AssertionError("accepted invalid exception");}catch(Exception expected){}}

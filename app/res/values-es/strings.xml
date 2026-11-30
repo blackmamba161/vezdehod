@@ -470,4 +470,6 @@
     <string name="sort_name" formatted="false">"Por nombre"</string>
     <string name="sort_source" formatted="false">"Orden de la suscripción"</string>
     <string name="msg_c2f668e54f" formatted="false">"Actualizar"</string>
+    <string name="msg_ec66400fda" formatted="false">"Túnel reiniciado: las apps no podían conectarse"</string>
+    <string name="msg_429b420d4f" formatted="false">"Las apps no pueden conectarse a través del túnel"</string>
 </resources>

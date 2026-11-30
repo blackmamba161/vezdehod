@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.28
+
+- Fix: the selector probe bypasses routing, so the tunnel could stay "connected" for every app while each app connection died (observed on a POCO C65 for 18 minutes until an unrelated reload). A burst of failed connection setups on a "connected" tunnel now restarts the engine (at most three times per 10 minutes) and logs the event; after the third futile restart the home screen says apps cannot connect through the tunnel.
+- Fix: DNS over TCP sent to the tunnel resolver (172.19.0.2:53) was routed into the tunnel instead of being hijacked, so the Android resolver's TCP fallback timed out. Every port-53 stream is now treated as DNS.
+- Diagnostics: `adb shell dumpsys activity service local.blackmamba.vpn/.TunnelService` also reports the last probe, connection-setup failures per 30 s and the socket-owner lookup latency (the app-side TCP handshake waits for that binder call).
+
 ## 0.2.27
 
 - Home: a thin tinted banner under the header announces an available update with an "Update" link, replacing the plain text line.

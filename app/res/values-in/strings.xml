@@ -470,4 +470,6 @@
     <string name="sort_name" formatted="false">"Menurut nama"</string>
     <string name="sort_source" formatted="false">"Urutan langganan"</string>
     <string name="msg_c2f668e54f" formatted="false">"Perbarui"</string>
+    <string name="msg_ec66400fda" formatted="false">"Tunnel dimulai ulang: aplikasi tidak dapat terhubung"</string>
+    <string name="msg_429b420d4f" formatted="false">"Aplikasi tidak dapat terhubung melalui tunnel"</string>
 </resources>

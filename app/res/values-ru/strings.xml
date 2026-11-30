@@ -470,4 +470,6 @@
     <string name="sort_name" formatted="false">"По названию"</string>
     <string name="sort_source" formatted="false">"Порядок подписки"</string>
     <string name="msg_c2f668e54f" formatted="false">"Обновить"</string>
+    <string name="msg_ec66400fda" formatted="false">"Туннель перезапущен: приложения не могли подключиться"</string>
+    <string name="msg_429b420d4f" formatted="false">"Приложения не могут подключиться через туннель"</string>
 </resources>

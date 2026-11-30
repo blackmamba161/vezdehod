@@ -471,4 +471,6 @@ case R.string.sort_ping:return "По пингу";
 case R.string.sort_name:return "По названию";
 case R.string.sort_source:return "Порядок подписки";
 case R.string.msg_c2f668e54f:return "Обновить";
+case R.string.msg_ec66400fda:return "Туннель перезапущен: приложения не могли подключиться";
+case R.string.msg_429b420d4f:return "Приложения не могут подключиться через туннель";
 default:throw new IllegalArgumentException("Unknown string resource: "+id);}}}

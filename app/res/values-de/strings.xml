@@ -470,4 +470,6 @@
     <string name="sort_name" formatted="false">"Nach Namen"</string>
     <string name="sort_source" formatted="false">"Abo-Reihenfolge"</string>
     <string name="msg_c2f668e54f" formatted="false">"Aktualisieren"</string>
+    <string name="msg_ec66400fda" formatted="false">"Tunnel neu gestartet: Apps konnten sich nicht verbinden"</string>
+    <string name="msg_429b420d4f" formatted="false">"Apps können sich nicht über den Tunnel verbinden"</string>
 </resources>

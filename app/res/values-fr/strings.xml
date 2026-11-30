@@ -470,4 +470,6 @@
     <string name="sort_name" formatted="false">"Par nom"</string>
     <string name="sort_source" formatted="false">"Ordre de l’abonnement"</string>
     <string name="msg_c2f668e54f" formatted="false">"Mettre à jour"</string>
+    <string name="msg_ec66400fda" formatted="false">"Tunnel redémarré : les applications ne pouvaient pas se connecter"</string>
+    <string name="msg_429b420d4f" formatted="false">"Les applications ne peuvent pas se connecter via le tunnel"</string>
 </resources>

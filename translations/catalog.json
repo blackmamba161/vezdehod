@@ -6578,5 +6578,33 @@
     "ar": "تحديث",
     "hi": "अपडेट करें",
     "bn": "আপডেট করুন"
+  },
+  "msg_ec66400fda": {
+    "ru": "Туннель перезапущен: приложения не могли подключиться",
+    "en": "Tunnel restarted: apps could not connect",
+    "zh": "隧道已重启：应用无法连接",
+    "es": "Túnel reiniciado: las apps no podían conectarse",
+    "fr": "Tunnel redémarré : les applications ne pouvaient pas se connecter",
+    "de": "Tunnel neu gestartet: Apps konnten sich nicht verbinden",
+    "pt": "Túnel reiniciado: os apps não conseguiam conectar",
+    "id": "Tunnel dimulai ulang: aplikasi tidak dapat terhubung",
+    "ja": "トンネルを再起動しました：アプリが接続できませんでした",
+    "ar": "تمت إعادة تشغيل النفق: تعذّر على التطبيقات الاتصال",
+    "hi": "टनल पुनः आरंभ किया गया: ऐप्स कनेक्ट नहीं हो सके",
+    "bn": "টানেল পুনরায় চালু হয়েছে: অ্যাপগুলি সংযোগ করতে পারেনি"
+  },
+  "msg_429b420d4f": {
+    "ru": "Приложения не могут подключиться через туннель",
+    "en": "Apps cannot connect through the tunnel",
+    "zh": "应用无法通过隧道连接",
+    "es": "Las apps no pueden conectarse a través del túnel",
+    "fr": "Les applications ne peuvent pas se connecter via le tunnel",
+    "de": "Apps können sich nicht über den Tunnel verbinden",
+    "pt": "Os apps não conseguem conectar através do túnel",
+    "id": "Aplikasi tidak dapat terhubung melalui tunnel",
+    "ja": "アプリがトンネル経由で接続できません",
+    "ar": "لا يمكن للتطبيقات الاتصال عبر النفق",
+    "hi": "ऐप्स टनल के माध्यम से कनेक्ट नहीं हो सकते",
+    "bn": "অ্যাপগুলি টানেলের মাধ্যমে সংযোগ করতে পারে না"
   }
 }

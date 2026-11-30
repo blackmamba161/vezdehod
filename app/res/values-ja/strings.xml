@@ -470,4 +470,6 @@
     <string name="sort_name" formatted="false">"名前順"</string>
     <string name="sort_source" formatted="false">"サブスクリプション順"</string>
     <string name="msg_c2f668e54f" formatted="false">"更新"</string>
+    <string name="msg_ec66400fda" formatted="false">"トンネルを再起動しました：アプリが接続できませんでした"</string>
+    <string name="msg_429b420d4f" formatted="false">"アプリがトンネル経由で接続できません"</string>
 </resources>
