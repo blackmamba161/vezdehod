@@ -2,7 +2,7 @@ package local.blackmamba.vpn;
 import android.app.*;import android.app.job.*;import android.content.*;import android.content.pm.*;import android.net.Uri;import android.os.*;import java.io.*;import java.net.*;import java.security.MessageDigest;import java.util.*;import java.util.concurrent.*;import org.json.*;
 
 final class AppUpdates {
- static final int JOB=7415;static final long DAY=24*60*60*1000L;/* A new release must surface at the next app open: the throttle only collapses rapid re-opens (2 min = at most 30 requests per hour per device against the GitHub limit of 60), and nothing is requested while the banner is up. */static final long RECHECK=2*60*1000L;
+ static final int JOB=7415;static final long DAY=24*60*60*1000L;/* A new release must surface at the next app open. A completed check that found nothing newer holds for RECHECK; a failed one is retried at the next open after RETRY; nothing is requested while the banner is up. */static final long RECHECK=2*60*60*1000L,RETRY=2*60*1000L;
  static final ExecutorService IO=Executors.newSingleThreadExecutor(), DOWNLOADS=Executors.newSingleThreadExecutor();
  static final int RUNNING=2,SUCCESSFUL=8,FAILED=16;static volatile UpdateDownload transfer;static volatile boolean checking,verifying;static volatile String failure="";
  interface Done{void done(String error);}
@@ -22,7 +22,13 @@ final class AppUpdates {
   prefs(c).edit().putBoolean("auto",(Boolean)value).apply();
   failure="";schedule(c);
  }
- static void maybeCheck(Context c){schedule(c);if(available(c)!=null)return;/* The banner is already up: no more requests until the user updates. */if(prefs(c).getBoolean("auto",true)&&UpdateRelease.repositoryValid(repository(c))&&System.currentTimeMillis()-prefs(c).getLong("lastAttempt",0)>=RECHECK)check(c,false,null);}
+ static void maybeCheck(Context c){schedule(c);SharedPreferences p=prefs(c);if(available(c)!=null)return;/* The banner is already up: no more requests until the user updates. */
+  /* A stored release that is already installed (or unusable) is a spent banner: forget it instead of letting the check that found it hold the next one. */
+  if(p.contains("release"))p.edit().remove("release").remove("lastCheck").apply();
+  if(!p.getBoolean("auto",true)||!UpdateRelease.repositoryValid(repository(c)))return;
+  long now=System.currentTimeMillis(),checked=p.getLong("lastCheck",0),failed=p.getLong("lastFailure",0);
+  /* Only a completed "up to date" check holds for RECHECK; a failed attempt is retried at the next open once RETRY has passed. */
+  if(now-failed<RETRY||now-checked<RECHECK)return;check(c,false,null);}
  static synchronized void check(Context context,boolean manual,Done callback){
   Context c=context.getApplicationContext();if(checking){if(callback!=null)callback.done(null);return;}
   if(!manual&&!prefs(c).getBoolean("auto",true)){if(callback!=null)callback.done(null);return;}
@@ -32,8 +38,11 @@ final class AppUpdates {
    android.net.Network updateNetwork=ProbeManager.physical(c);if(updateNetwork==null)throw new IOException("Physical network unavailable");HttpURLConnection connection=(HttpURLConnection)updateNetwork.openConnection(new URL("https://api.github.com/repos/"+repository(c)+"/releases?per_page=100"));connection.setConnectTimeout(12000);connection.setReadTimeout(12000);connection.setInstanceFollowRedirects(false);connection.setRequestProperty("Accept","application/vnd.github+json");connection.setRequestProperty("User-Agent","Vezdehod/"+version(c));
    String body;try{int status=connection.getResponseCode();if(status!=200)throw new IOException("HTTP "+status);try(InputStream in=connection.getInputStream();ByteArrayOutputStream out=new ByteArrayOutputStream()){byte[] buffer=new byte[8192];int n;while((n=in.read(buffer))!=-1){if(out.size()+n>2*1024*1024)throw new IOException("Response too large");out.write(buffer,0,n);}body=out.toString("UTF-8");}}finally{connection.disconnect();}
    UpdateRelease release=UpdateRelease.select(new JSONArray(body),repository(c),false,installed(c),Build.SUPPORTED_ABIS);
-   if(manual||prefs(c).getBoolean("auto",true)){SharedPreferences.Editor e=prefs(c).edit().putLong("lastCheck",System.currentTimeMillis());if(release==null)e.remove("release");else e.putString("release",release.json().toString());e.apply();}
-  }catch(Exception e){error=L10n.s(R.string.update_check_failed);}finally{failure=error==null?"":error;checking=false;if(callback!=null){String result=error;new Handler(Looper.getMainLooper()).post(()->callback.done(result));}}});
+   android.util.Log.i("VezdehodUpdate","check manual="+manual+" result="+(release==null?"latest":release.version)+" installed="+version(c));
+   if(manual||prefs(c).getBoolean("auto",true)){SharedPreferences.Editor e=prefs(c).edit();
+    /* "Same version" starts the two-hour hold; a found release only raises the banner, so the next open after installing it checks again. */
+    if(release==null)e.putLong("lastCheck",System.currentTimeMillis()).remove("release");else e.putString("release",release.json().toString()).remove("lastCheck");e.apply();}
+  }catch(Exception e){error=L10n.s(R.string.update_check_failed);prefs(c).edit().putLong("lastFailure",System.currentTimeMillis()).apply();android.util.Log.w("VezdehodUpdate","check manual="+manual+" failed: "+e);}finally{failure=error==null?"":error;checking=false;if(callback!=null){String result=error;new Handler(Looper.getMainLooper()).post(()->callback.done(result));}}});
  }
  static File target(Context c,UpdateRelease r)throws IOException{File dir=c.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);if(dir==null)throw new IOException("Download storage unavailable");return new File(dir,r.name);}
  static synchronized void download(Context context,UpdateRelease release)throws Exception{

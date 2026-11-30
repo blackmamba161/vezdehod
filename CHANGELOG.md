@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.34
+
+- Updates: the check on app open now follows the result of the previous one. No banner yet means a check runs at the next open; once the banner is showing it stays until the update is installed and nothing is requested, and the next open after installing checks again; a check that reported "you have the latest version" holds for two hours before the next one; a check that failed (network, GitHub) is retried at the next open. Before, any attempt — including a failed one — silenced the next opens for the throttle period, so a release published meanwhile stayed unnoticed. Opening the updates screen (or tapping the banner) always re-checks first, so if several releases were published while the banner was up, the download offers the newest of them. The check outcome is logged (`VezdehodUpdate`).
+
 ## 0.2.33
 
 - Updates: the automatic check on app open is throttled to once per 2 minutes instead of 15, so a release published shortly after the previous check shows up at the next open; the 2 minutes only collapse rapid re-opens (at most 30 requests per hour per device), and no request is made while the banner is already showing.

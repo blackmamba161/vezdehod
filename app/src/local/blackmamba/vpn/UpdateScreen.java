@@ -11,6 +11,8 @@ final class UpdateScreen {
   cancel=a.button(L10n.s(R.string.msg_0ec753be8d),()->{AppUpdates.cancelDownload(a);refresh();});card.addView(cancel,a.lp(-1,48));
   notes=a.button(L10n.s(R.string.update_notes),this::notes);card.addView(notes,a.lp(-1,48));
   LinearLayout settings=a.card(a.content);LinearLayout row=a.row();row.addView(a.bold(L10n.s(R.string.update_auto),14),new LinearLayout.LayoutParams(0,-2,1));Switch auto=a.switchControl();auto.setContentDescription(L10n.s(R.string.update_auto));auto.setChecked(AppUpdates.prefs(a).getBoolean("auto",true));auto.setOnCheckedChangeListener((v,on)->{AppUpdates.configure(a,"auto",on);a.render();});row.addView(auto);settings.addView(row);
+  /* The banner may be showing an older release while newer ones were published since: opening this screen is a user action, so re-check and offer the latest; never switch versions under a running download. */
+  if(AppUpdates.transfer==null)AppUpdates.check(a,false,error->{if(!a.isDestroyed())refresh();});
   refresh();
  }
  AlertDialog confirmInstall(){
