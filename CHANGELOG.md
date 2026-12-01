@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.38
+
+- Battery: the health probe backs off from 30 s to 60 / 120 / 300 s while the tunnel keeps answering (an idle modem can sleep again), and jumps back in as soon as app connections fail through the tunnel or the network changes. A failing server backs off 10 → 20 → 40 → 60 s instead of a flat 10 s, and a fail-open probes the main server 15 → 30 → 60 → 120 s instead of every 15 s.
+- Battery: one health probe makes at most two bounded attempts instead of starting a new URL test every 150 ms for 8 seconds (dozens of overlapping TLS handshakes against a dead server).
+- Battery: the 45-second wake alarm is armed only on firmware whose freezers need it (Transsion, Xiaomi, Huawei, Oppo, Vivo, Meizu, OnePlus); elsewhere it only kept the CPU awake.
+- Battery: a system DNS question that just timed out or errored fails fast for 20 s instead of being re-sent with every app retry, and system lookups are capped at 8 per second.
+- Diagnostics: `dumpsys activity service local.blackmamba.vpn/.TunnelService` also reports the health-cadence counters.
+
 ## 0.2.37
 
 - The Recents exclusion from 0.2.36 now applies only on Transsion devices (TECNO, Infinix, itel — HiOS), where swiping the task away freezes the VPN process; on every other phone the app stays in Recents as usual, since swiping does not stop a foreground VPN service there.

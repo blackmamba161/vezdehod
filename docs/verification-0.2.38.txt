@@ -1,0 +1,1 @@
+0.2.38 (43): adaptive health cadence, bounded probe attempts, fail-open back-off, OEM-only wake alarm, DNS negative cache and rate cap. Verified by the host tests (VpnRecoveryTest with the new back-off cases, FailoverTest, localization 475 x 12) and the release build; the cadence counters are exposed via dumpsys for an on-device check.
