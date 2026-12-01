@@ -1,0 +1,1 @@
+0.2.41 (46): server picker rows use the Servers-tab geometry (ping left of a 44 dp radar, 8 dp end padding). Verified by the release build; the arm64 APK was installed on the POCO C65 for the maintainer to check the look.

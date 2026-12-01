@@ -66,13 +66,13 @@ final class ServerPicker {
   JSONArray nodes=a.store.data.optJSONArray("servers");visible=new JSONArray();
   for(int i=0;i<nodes.length();i++){JSONObject n=nodes.optJSONObject(i);if(!scope.equals("all")&&!scope.equals(n.optString("profile")))continue;
    visible.put(n);String id=n.optString("id"),name=n.optString("name");boolean marked=selected.equals(id);
-   LinearLayout group=a.vertical(),row=a.row(),labels=a.vertical();row.setPaddingRelative(a.dp(8),a.dp(4),a.dp(4),a.dp(4));row.setMinimumHeight(a.dp(64));
+   LinearLayout group=a.vertical(),row=a.row(),labels=a.vertical();row.setPaddingRelative(a.dp(8),a.dp(4),a.dp(8),a.dp(4));row.setMinimumHeight(a.dp(64));
    TextView label=a.bold(name,15);labels.addView(label);String detail=n.optString("description");
    if(scope.equals("all"))detail=a.profileName(n.optString("profile"))+(Compat.blank(detail)?"":" · "+detail);
    labels.addView(a.text((Compat.blank(detail)?"":detail+" · ")+ServerProtocol.details(n),12,MainActivity.MUTED));row.addView(labels,new LinearLayout.LayoutParams(0,-2,1));
-   // Put ping text below the name, not in a fixed-width column competing with long translations.
-   TextView delay=a.text("",12,MainActivity.MUTED);labels.addView(delay);delays.put(id,delay);
-   PingRadar radar=a.makeRadar(id,name);radar.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);row.addView(radar,a.lp(48,48));radars.put(id,radar);
+   // Ping text sits left of the radar with the same geometry as the Servers tab rows.
+   TextView delay=a.text("",12,MainActivity.MUTED);delay.setPaddingRelative(a.dp(8),0,a.dp(6),0);delays.put(id,delay);
+   PingRadar radar=a.makeRadar(id,name);radar.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);row.addView(delay);row.addView(radar,a.lp(44,44));radars.put(id,radar);
    /* The server holding the other slot of the same network is listed but not selectable: a backup equal to the main server would silently mean "no backup". */
    final boolean blockedId=id.equals(blocked);
    markers.put(id,on->{label.setText((on?"✓  ":"")+name+(blockedId?" · "+L10n.s(R.string.msg_6659789552):""));row.setSelected(on);row.setBackground(a.selectionSurface(on));});mark(id,marked);

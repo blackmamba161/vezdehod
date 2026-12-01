@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.41
+
+- Server picker: each row shows the ping next to the radar, with the same geometry and spacing as the Servers tab, instead of the ping line under the name.
+
 ## 0.2.40
 
 - Server picker (Networks, reserve, rules): opens on the subscription of the currently chosen server instead of the full list; "All" remains available in the filter.
