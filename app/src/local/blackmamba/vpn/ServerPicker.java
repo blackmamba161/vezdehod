@@ -35,6 +35,9 @@ final class ServerPicker {
   summary=a.bold("",14);source=a.text("",12,MainActivity.MUTED);summary.setPadding(0,0,0,0);source.setPaddingRelative(0,a.dp(2),0,0);info.addView(summary);info.addView(source);LinearLayout.LayoutParams textLayout=new LinearLayout.LayoutParams(0,-2,1);textLayout.setMarginStart(a.dp(10));selection.addView(info,textLayout);selection.setPaddingRelative(0,0,0,a.dp(12));box.addView(selection);
   JSONArray profiles=a.store.data.optJSONArray("profiles");String[] ids=new String[profiles.length()+1];ids[0]="all";
   for(int i=1;i<ids.length;i++)ids[i]=profiles.optJSONObject(i-1).optString("id");
+  /* Open on the subscription of the current choice, not on the whole pile; "All" stays one spin away. */
+  JSONObject current=Store.find(a.store.data.optJSONArray("servers"),selected);String start="all";
+  if(current!=null){String profile=current.optString("profile");for(int i=0;i<ids.length;i++)if(ids[i].equals(profile)){start=profile;break;}}
   filter=a.spinner(a.profileNames(),0);if(profiles.length()>0){LinearLayout.LayoutParams fp=(LinearLayout.LayoutParams)filter.getLayoutParams();fp.height=-2;fp.bottomMargin=a.dp(8);box.addView(filter,fp);}
   check=a.button(L10n.s(R.string.msg_4ecfcffd55),()->probe.accept(visible));
   if(optional){
@@ -46,7 +49,7 @@ final class ServerPicker {
   dialog=a.new DialogBuilder(a).setView(box).setPositiveButton(L10n.s(R.string.msg_4864057d62),(d,w)->{if(!selected.equals(initial))chosen.accept(selected);}).create();
   if(back!=null)dialog.setOnCancelListener(d->back.run());
   dialog.setOnDismissListener(d->{if(a.serverPicker==this)a.serverPicker=null;});
-  a.serverPicker=this;a.sheet(dialog);draw("all");
+  if(!start.equals("all"))filter.setSelection(Math.max(0,Arrays.asList(ids).indexOf(start)));a.serverPicker=this;a.sheet(dialog);draw(start);
   filter.setOnItemSelectedListener(a.listener(()->{int pos=filter.getSelectedItemPosition();if(a.serverPicker==this&&pos>=0&&pos<ids.length)draw(ids[pos]);}));
  }
  int wordWidth(Button b){float width=0;for(String word:b.getText().toString().split("\\s+"))width=Math.max(width,b.getPaint().measureText(word));return (int)Math.ceil(width)+b.getCompoundPaddingLeft()+b.getCompoundPaddingRight()+a.dp(1);}

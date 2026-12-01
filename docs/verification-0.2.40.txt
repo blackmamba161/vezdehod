@@ -1,0 +1,1 @@
+0.2.40 (45): the server picker opens on the subscription of the current choice. Verified by the release build; the arm64 APK was installed on the POCO C65 for the maintainer to check the picker on his subscriptions.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.40
+
+- Server picker (Networks, reserve, rules): opens on the subscription of the currently chosen server instead of the full list; "All" remains available in the filter.
+
 ## 0.2.39
 
 - Servers: "Check" probes up to 16 servers at once with a 5 s budget each, instead of 4 at a time with 8 s per dead server — the list fills in seconds on long subscriptions and dead servers no longer hold the rest back. The background sweep after connecting runs 4 servers at a time instead of 2.
