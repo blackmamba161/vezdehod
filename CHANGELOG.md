@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.43
+
+- Subscriptions: the size of the downloaded configuration is shown before saving and in the subscription list after an import or refresh.
+- Adding a subscription now shows the review and any security warning in the same sheet. Unsafe settings still require explicit confirmation before saving.
+
 ## 0.2.42
 
 - Subscriptions: raised the download and parsing size limit from 4 MiB to 20 MiB, including for Clash / Mihomo YAML. The 512-server limit is unchanged.

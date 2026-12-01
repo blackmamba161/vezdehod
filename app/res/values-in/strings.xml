@@ -378,6 +378,7 @@
     <string name="msg_04d374e07a" formatted="false">"Gagal mulai otomatis — buka aplikasi"</string>
     <string name="subscription_used" formatted="false">"Terpakai: %s"</string>
     <string name="subscription_updated" formatted="false">"Diperbarui: %s"</string>
+    <string name="subscription_size" formatted="false">"Ukuran langganan: %s"</string>
     <string name="ping_no_response" formatted="false">"Tidak merespons"</string>
     <string name="connection_unavailable" formatted="false">"Tidak ada koneksi melalui server ini. Pilih server lain."</string>
     <string name="connection_choose" formatted="false">"Server lain"</string>
@@ -406,6 +407,7 @@
     <string name="profile_remove_last" formatted="false">"Tidak ada server lain. Penetapan jaringan dikosongkan, aturan terkait dinonaktifkan, dan rute bawaan terkait menjadi langsung."</string>
     <string name="profile_remove_changed" formatted="false">"Penetapan berubah. Buka kembali dialog penghapusan."</string>
     <string name="security_import_title" formatted="false">"Pengaturan tidak aman"</string>
+    <string name="security_accept_risk" formatted="false">"Saya memahami risikonya"</string>
     <string name="security_certificate" formatted="false">"Beberapa koneksi menonaktifkan verifikasi sertifikat. Identitas server tidak diperiksa. Lanjutkan hanya jika Anda memercayai pengaturan ini."</string>
     <string name="security_plaintext" formatted="false">"Konfigurasi mencakup koneksi tanpa TLS/Reality. Koneksi ini mungkin bagian dari rantai aman; perlindungan jalur tidak terjamin jika digunakan sendiri."</string>
     <string name="security_review_required" formatted="false">"Keamanan langganan berubah. Segarkan secara manual di Langganan."</string>

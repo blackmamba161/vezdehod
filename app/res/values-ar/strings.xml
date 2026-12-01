@@ -378,6 +378,7 @@
     <string name="msg_04d374e07a" formatted="false">"فشل التشغيل التلقائي — افتح التطبيق"</string>
     <string name="subscription_used" formatted="false">"المستخدم: %s"</string>
     <string name="subscription_updated" formatted="false">"آخر تحديث: %s"</string>
+    <string name="subscription_size" formatted="false">"حجم الاشتراك: %s"</string>
     <string name="ping_no_response" formatted="false">"لا استجابة"</string>
     <string name="connection_unavailable" formatted="false">"لا يوجد اتصال عبر هذا الخادم. اختر خادمًا آخر."</string>
     <string name="connection_choose" formatted="false">"خادم آخر"</string>
@@ -406,6 +407,7 @@
     <string name="profile_remove_last" formatted="false">"لا توجد خوادم أخرى. ستُمسح تعيينات الشبكات وتُعطّل القواعد المرتبطة ويصبح المسار الافتراضي المرتبط مباشراً."</string>
     <string name="profile_remove_changed" formatted="false">"تغيرت التعيينات. افتح نافذة الحذف مجدداً."</string>
     <string name="security_import_title" formatted="false">"إعدادات غير آمنة"</string>
+    <string name="security_accept_risk" formatted="false">"أفهم المخاطر"</string>
     <string name="security_certificate" formatted="false">"بعض الاتصالات تعطل التحقق من الشهادة. لن تُتحقق هوية الخادم. تابع فقط إذا كنت تثق بهذه الإعدادات."</string>
     <string name="security_plaintext" formatted="false">"يتضمن التكوين اتصالات دون حماية TLS/Reality. قد تكون ضمن سلسلة آمنة؛ لا تُضمن حماية القناة عند استخدامها منفردة."</string>
     <string name="security_review_required" formatted="false">"تغيرت إعدادات أمان الاشتراك. حدّثه يدوياً في الاشتراكات."</string>

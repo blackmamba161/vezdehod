@@ -378,6 +378,7 @@
     <string name="msg_04d374e07a" formatted="false">"ऑटोस्टार्ट विफल — ऐप खोलें"</string>
     <string name="subscription_used" formatted="false">"इस्तेमाल: %s"</string>
     <string name="subscription_updated" formatted="false">"अपडेट: %s"</string>
+    <string name="subscription_size" formatted="false">"सदस्यता का आकार: %s"</string>
     <string name="ping_no_response" formatted="false">"जवाब नहीं"</string>
     <string name="connection_unavailable" formatted="false">"इस सर्वर से कनेक्शन नहीं हो रहा है। दूसरा सर्वर चुनें।"</string>
     <string name="connection_choose" formatted="false">"दूसरा सर्वर"</string>
@@ -406,6 +407,7 @@
     <string name="profile_remove_last" formatted="false">"अन्य सर्वर नहीं हैं। नेटवर्क चयन हटेंगे, संबंधित नियम बंद होंगे और संबंधित सामान्य मार्ग सीधा हो जाएगा।"</string>
     <string name="profile_remove_changed" formatted="false">"चयन बदल गए हैं। हटाने का संवाद फिर खोलें।"</string>
     <string name="security_import_title" formatted="false">"असुरक्षित सेटिंग"</string>
+    <string name="security_accept_risk" formatted="false">"मैं जोखिम समझता हूँ"</string>
     <string name="security_certificate" formatted="false">"कुछ कनेक्शन प्रमाणपत्र नहीं जाँचते। सर्वर की पहचान सत्यापित नहीं होगी। इन सेटिंग पर भरोसा हो तभी आगे बढ़ें।"</string>
     <string name="security_plaintext" formatted="false">"कॉन्फ़िगरेशन में TLS/Reality के बिना कनेक्शन हैं। वे सुरक्षित शृंखला का हिस्सा हो सकते हैं; अकेले उपयोग में चैनल की सुरक्षा सुनिश्चित नहीं है।"</string>
     <string name="security_review_required" formatted="false">"सदस्यता की सुरक्षा सेटिंग बदली हैं। सदस्यताएँ में मैन्युअल अपडेट करें।"</string>

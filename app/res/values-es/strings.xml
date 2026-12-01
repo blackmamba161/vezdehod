@@ -378,6 +378,7 @@
     <string name="msg_04d374e07a" formatted="false">"Falló el inicio automático; abre la aplicación"</string>
     <string name="subscription_used" formatted="false">"Usado: %s"</string>
     <string name="subscription_updated" formatted="false">"Actualizado: %s"</string>
+    <string name="subscription_size" formatted="false">"Tamaño de la suscripción: %s"</string>
     <string name="ping_no_response" formatted="false">"Sin respuesta"</string>
     <string name="connection_unavailable" formatted="false">"No hay conexión a través de este servidor. Elige otro."</string>
     <string name="connection_choose" formatted="false">"Otro servidor"</string>
@@ -406,6 +407,7 @@
     <string name="profile_remove_last" formatted="false">"No quedan otros servidores. Se borrarán las asignaciones, se desactivarán las reglas vinculadas y la ruta predeterminada vinculada pasará a ser directa."</string>
     <string name="profile_remove_changed" formatted="false">"Las asignaciones cambiaron. Vuelve a abrir la eliminación."</string>
     <string name="security_import_title" formatted="false">"Ajustes inseguros"</string>
+    <string name="security_accept_risk" formatted="false">"Entiendo los riesgos"</string>
     <string name="security_certificate" formatted="false">"Algunas conexiones desactivan la verificación del certificado. No se comprueba la identidad del servidor. Continúa solo si confías en estos ajustes."</string>
     <string name="security_plaintext" formatted="false">"La configuración incluye conexiones sin TLS/Reality. Pueden formar parte de una cadena segura; por separado no se garantiza la protección del canal."</string>
     <string name="security_review_required" formatted="false">"Cambió la seguridad de la suscripción. Actualízala manualmente en Suscripciones."</string>

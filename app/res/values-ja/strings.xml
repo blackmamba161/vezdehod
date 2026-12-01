@@ -378,6 +378,7 @@
     <string name="msg_04d374e07a" formatted="false">"自動起動に失敗しました。アプリを開いてください"</string>
     <string name="subscription_used" formatted="false">"使用量：%s"</string>
     <string name="subscription_updated" formatted="false">"更新：%s"</string>
+    <string name="subscription_size" formatted="false">"サブスクリプションのサイズ：%s"</string>
     <string name="ping_no_response" formatted="false">"応答なし"</string>
     <string name="connection_unavailable" formatted="false">"このサーバー経由では接続できません。別のサーバーを選んでください。"</string>
     <string name="connection_choose" formatted="false">"別のサーバー"</string>
@@ -406,6 +407,7 @@
     <string name="profile_remove_last" formatted="false">"他のサーバーがありません。ネットワーク割り当てを消去し、関連ルールを無効にし、関連する既定の経路を直接接続に変更します。"</string>
     <string name="profile_remove_changed" formatted="false">"割り当てが変更されました。削除画面をもう一度開いてください。"</string>
     <string name="security_import_title" formatted="false">"安全でない設定"</string>
+    <string name="security_accept_risk" formatted="false">"リスクを理解しました"</string>
     <string name="security_certificate" formatted="false">"一部の接続では証明書の検証が無効です。サーバーの身元は確認されません。信頼できる設定の場合のみ続行してください。"</string>
     <string name="security_plaintext" formatted="false">"TLS/Reality 保護のない接続が含まれます。安全な接続チェーンの一部の場合もありますが、単独使用時の通信保護は保証されません。"</string>
     <string name="security_review_required" formatted="false">"サブスクリプションの安全設定が変わりました。サブスクリプション画面で手動更新してください。"</string>

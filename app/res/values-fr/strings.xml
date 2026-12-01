@@ -378,6 +378,7 @@
     <string name="msg_04d374e07a" formatted="false">"Échec du démarrage automatique — ouvrez l’application"</string>
     <string name="subscription_used" formatted="false">"Utilisé : %s"</string>
     <string name="subscription_updated" formatted="false">"Mis à jour : %s"</string>
+    <string name="subscription_size" formatted="false">"Taille de l’abonnement : %s"</string>
     <string name="ping_no_response" formatted="false">"Sans réponse"</string>
     <string name="connection_unavailable" formatted="false">"Aucune connexion via ce serveur. Choisissez-en un autre."</string>
     <string name="connection_choose" formatted="false">"Autre serveur"</string>
@@ -406,6 +407,7 @@
     <string name="profile_remove_last" formatted="false">"Aucun autre serveur. Les affectations seront effacées, les règles liées désactivées et la route par défaut liée passera en connexion directe."</string>
     <string name="profile_remove_changed" formatted="false">"Les affectations ont changé. Rouvrez la suppression."</string>
     <string name="security_import_title" formatted="false">"Paramètres non sécurisés"</string>
+    <string name="security_accept_risk" formatted="false">"Je comprends les risques"</string>
     <string name="security_certificate" formatted="false">"Certaines connexions désactivent la vérification du certificat. L’identité du serveur n’est pas vérifiée. Continuez uniquement si ces paramètres sont fiables."</string>
     <string name="security_plaintext" formatted="false">"La configuration contient des connexions sans TLS/Reality. Elles peuvent appartenir à une chaîne sécurisée ; utilisées seules, leur canal n’est pas nécessairement protégé."</string>
     <string name="security_review_required" formatted="false">"La sécurité de l’abonnement a changé. Actualisez-le manuellement dans Abonnements."</string>

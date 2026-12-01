@@ -379,6 +379,7 @@ case R.string.msg_04926ac15c:return "Автозапуск после загру�
 case R.string.msg_04d374e07a:return "Автозапуск не выполнен — открой приложение";
 case R.string.subscription_used:return "Использовано: %s";
 case R.string.subscription_updated:return "Обновлено: %s";
+case R.string.subscription_size:return "Размер подписки: %s";
 case R.string.ping_no_response:return "Нет ответа";
 case R.string.connection_unavailable:return "Через этот сервер нет связи. Выбери другой сервер.";
 case R.string.connection_choose:return "Другой сервер";
@@ -407,6 +408,7 @@ case R.string.profile_replacement:return "Выбрать замену";
 case R.string.profile_remove_last:return "Других серверов нет. Назначения сетей будут очищены, связанные правила отключены, привязанный маршрут остального трафика заменён на прямой.";
 case R.string.profile_remove_changed:return "Назначения изменились. Откройте удаление ещё раз.";
 case R.string.security_import_title:return "Небезопасные настройки";
+case R.string.security_accept_risk:return "Понимаю риски";
 case R.string.security_certificate:return "В части подключений отключена проверка сертификата. Подлинность сервера не проверяется. Продолжайте только если доверяете этим настройкам.";
 case R.string.security_plaintext:return "В конфигурации есть соединения без защиты TLS/Reality. Они могут быть частью защищённой цепочки; для отдельного подключения защита канала не гарантирована.";
 case R.string.security_review_required:return "Изменились настройки защиты подписки. Обновите её вручную во вкладке «Подписки».";

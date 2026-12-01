@@ -33,7 +33,7 @@ public final class SubscriptionHwidTest {
   @Override public String getHeaderField(String name){
    switch(name){case "Location":return location;case "Subscription-Userinfo":return "total=10";case "Profile-Title":return "Fixture";default:return null;}
   }
-  @Override public InputStream getInputStream(){return new ByteArrayInputStream(bodySize<0?"subscription".getBytes(StandardCharsets.UTF_8):new byte[bodySize]);}
+  @Override public InputStream getInputStream(){return new ByteArrayInputStream(bodySize<0?"подписка".getBytes(StandardCharsets.UTF_8):new byte[bodySize]);}
  }
 
  public static void main(String[] args)throws Exception{
@@ -59,7 +59,8 @@ public final class SubscriptionHwidTest {
    check(id!=null&&id.matches("[0-9a-f]{32}")&&id.equals(requests.get(1).hwid),"stable HWID on same-origin redirect");
    check(requests.get(2).hwid==null,"HWID sent to redirect target on another origin");
    check(requests.stream().allMatch(r->r.closed&&"FixtureUA".equals(r.agent)),"connections closed and User-Agent preserved");
-   check(result.body.equals("subscription")&&result.usage.equals("total=10")&&result.title.equals("Fixture"),"body and metadata preserved");
+   check(result.body.equals("подписка")&&result.usage.equals("total=10")&&result.title.equals("Fixture"),"body and metadata preserved");
+   check(result.bodyBytes==16,"response size must count UTF-8 bytes, not text characters");
    check(id.equals(SubscriptionDeviceId.forOrigin(dir.toFile(),origin)),"persisted ID changed");
    for(String other:List.of("https://elsewhere.example/","https://provider.example:8443/")){
     check(!id.equals(SubscriptionDeviceId.forOrigin(dir.toFile(),SubscriptionDeviceId.origin(new URL(other)))),"distinct origins share an ID");

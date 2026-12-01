@@ -42,11 +42,13 @@ public final class Subscriptions {
  }
  public static JSONObject fetch(JSONObject p)throws Exception {return fetch(p,(File)null);}
  private static JSONObject fetch(JSONObject p,File noBackupDir)throws Exception {
-  String source=p.getString("source"),body=source,usage="",providerTitle="";
+  String source=p.getString("source"),body=source,usage="",providerTitle="";int bodyBytes=0;
   if(p.optString("type","subscription").equals("subscription")){
    SubscriptionDownload downloaded=SubscriptionDownload.fetch(new URL(source),p.optString("userAgent","v2rayNG/1.10"),noBackupDir,url->(HttpURLConnection)url.openConnection());
-   body=downloaded.body;usage=downloaded.usage;providerTitle=downloaded.title;
+   body=downloaded.body;usage=downloaded.usage;providerTitle=downloaded.title;bodyBytes=downloaded.bodyBytes;
   }
-  SubscriptionFormats.Result parsed=SubscriptionFormats.parse(body,p.getString("id"),Subscriptions::node);if(parsed.skipped>0&&p.has("updated"))throw new Exception(L10n.s(R.string.msg_8478b68ef9));JSONArray nodes=parsed.nodes;JSONObject updated=new JSONObject(p.toString());if(providerTitle!=null&&!Compat.blank(providerTitle)&&p.optString("type").equals("subscription")&&p.optString("name").equals(new URI(source).getHost())){try{String title=providerTitle.startsWith("base64:")?decoded(providerTitle.substring(7)):providerTitle;title=title.replaceAll("[\\p{Cntrl}]","").trim();if(!title.isEmpty())updated.put("name",title.substring(0,Math.min(80,title.length())));}catch(Exception ignored){}}SubscriptionMetadata.apply(updated,usage);updated.put("updated",System.currentTimeMillis()).put("format",parsed.format).put("importSkipped",parsed.skipped);return obj("profile",updated,"servers",nodes,"warnings",parsed.warnings,"skipped",parsed.skipped,"format",parsed.format);
+  SubscriptionFormats.Result parsed=SubscriptionFormats.parse(body,p.getString("id"),Subscriptions::node);if(parsed.skipped>0&&p.has("updated"))throw new Exception(L10n.s(R.string.msg_8478b68ef9));JSONArray nodes=parsed.nodes;JSONObject updated=new JSONObject(p.toString());if(providerTitle!=null&&!Compat.blank(providerTitle)&&p.optString("type").equals("subscription")&&p.optString("name").equals(new URI(source).getHost())){try{String title=providerTitle.startsWith("base64:")?decoded(providerTitle.substring(7)):providerTitle;title=title.replaceAll("[\\p{Cntrl}]","").trim();if(!title.isEmpty())updated.put("name",title.substring(0,Math.min(80,title.length())));}catch(Exception ignored){}}
+  if(bodyBytes>0)updated.put(SubscriptionMetadata.BODY_BYTES,bodyBytes);else updated.remove(SubscriptionMetadata.BODY_BYTES);
+  SubscriptionMetadata.apply(updated,usage);updated.put("updated",System.currentTimeMillis()).put("format",parsed.format).put("importSkipped",parsed.skipped);return obj("profile",updated,"servers",nodes,"warnings",parsed.warnings,"skipped",parsed.skipped,"format",parsed.format);
  }
 }

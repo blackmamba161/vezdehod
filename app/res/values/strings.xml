@@ -378,6 +378,7 @@
     <string name="msg_04d374e07a" formatted="false">"Auto-start failed — open the app"</string>
     <string name="subscription_used" formatted="false">"Used: %s"</string>
     <string name="subscription_updated" formatted="false">"Updated: %s"</string>
+    <string name="subscription_size" formatted="false">"Subscription size: %s"</string>
     <string name="ping_no_response" formatted="false">"No response"</string>
     <string name="connection_unavailable" formatted="false">"No connection through this server. Choose another server."</string>
     <string name="connection_choose" formatted="false">"Change server"</string>
@@ -406,6 +407,7 @@
     <string name="profile_remove_last" formatted="false">"No other servers remain. Network assignments will be cleared, linked rules disabled, and any linked default route changed to direct."</string>
     <string name="profile_remove_changed" formatted="false">"Assignments changed. Open the removal dialog again."</string>
     <string name="security_import_title" formatted="false">"Unsafe settings"</string>
+    <string name="security_accept_risk" formatted="false">"I understand the risks"</string>
     <string name="security_certificate" formatted="false">"Some connections disable certificate verification. Server identity is not verified. Continue only if you trust these settings."</string>
     <string name="security_plaintext" formatted="false">"The configuration includes connections without TLS/Reality protection. They may belong to a secure chain; channel protection is not guaranteed when used on their own."</string>
     <string name="security_review_required" formatted="false">"Subscription security settings changed. Refresh it manually in Subscriptions."</string>

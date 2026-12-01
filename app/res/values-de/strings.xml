@@ -378,6 +378,7 @@
     <string name="msg_04d374e07a" formatted="false">"Autostart fehlgeschlagen — App öffnen"</string>
     <string name="subscription_used" formatted="false">"Verbraucht: %s"</string>
     <string name="subscription_updated" formatted="false">"Aktualisiert: %s"</string>
+    <string name="subscription_size" formatted="false">"Größe des Abonnements: %s"</string>
     <string name="ping_no_response" formatted="false">"Keine Antwort"</string>
     <string name="connection_unavailable" formatted="false">"Keine Verbindung über diesen Server. Wähle einen anderen."</string>
     <string name="connection_choose" formatted="false">"Anderer Server"</string>
@@ -406,6 +407,7 @@
     <string name="profile_remove_last" formatted="false">"Keine weiteren Server. Netzwerkzuweisungen werden gelöscht, verknüpfte Regeln deaktiviert und die verknüpfte Standardroute auf direkt gesetzt."</string>
     <string name="profile_remove_changed" formatted="false">"Zuweisungen geändert. Löschdialog erneut öffnen."</string>
     <string name="security_import_title" formatted="false">"Unsichere Einstellungen"</string>
+    <string name="security_accept_risk" formatted="false">"Ich verstehe die Risiken"</string>
     <string name="security_certificate" formatted="false">"Einige Verbindungen deaktivieren die Zertifikatsprüfung. Die Serveridentität wird nicht geprüft. Nur mit vertrauenswürdigen Einstellungen fortfahren."</string>
     <string name="security_plaintext" formatted="false">"Die Konfiguration enthält Verbindungen ohne TLS/Reality. Sie können Teil einer sicheren Kette sein; einzeln ist der Kanalschutz nicht gewährleistet."</string>
     <string name="security_review_required" formatted="false">"Sicherheitseinstellungen geändert. Unter Abonnements manuell aktualisieren."</string>

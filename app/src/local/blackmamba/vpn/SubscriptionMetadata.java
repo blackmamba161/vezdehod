@@ -2,8 +2,9 @@ package local.blackmamba.vpn;
 import org.json.*;
 import java.util.*;
 
-/** Missing limits do not imply missing traffic statistics. Values come only from the provider. */
+/** Subscription metadata; missing traffic limits do not imply missing usage statistics. */
 public final class SubscriptionMetadata {
+ static final String BODY_BYTES="subscriptionBytes";
  public static void apply(JSONObject profile,String header)throws JSONException {
   for(String key:new String[]{"upload","download","total","expire"})profile.remove(key);
   if(header==null)return;

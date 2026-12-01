@@ -160,8 +160,10 @@ public class MainActivity extends Activity {
  String date(long seconds){return java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM,L10n.locale()).format(new Date(seconds*1000));}String bytes(long b){return String.format(L10n.locale(),L10n.s(R.string.msg_9a01e7088d),b/1073741824.0);}
  int profileCount(JSONObject profile){int count=0;JSONArray nodes=store.data.optJSONArray("servers");for(int i=0;i<nodes.length();i++)if(nodes.optJSONObject(i).optString("profile").equals(profile.optString("id")))count++;return count;}
  String profileValidity(JSONObject profile){long expire=profile.optLong("expire");return expire>0?(expire*1000<System.currentTimeMillis()?L10n.s(R.string.msg_504d29a40f):L10n.s(R.string.msg_2c285a5142)+date(expire)):L10n.s(R.string.msg_a7989c9ed0);}
+ String subscriptionSize(JSONObject profile){long size=profile.optLong(SubscriptionMetadata.BODY_BYTES);return size>0?String.format(L10n.locale(),L10n.s(R.string.subscription_size),android.text.format.Formatter.formatShortFileSize(this,size)):"";}
  void profileInfo(LinearLayout labels,JSONObject profile,boolean updated){
   labels.addView(text(L10n.s(R.string.msg_92ce2819af)+profileCount(profile)+" · "+profileValidity(profile),11,MUTED));
+  String size=subscriptionSize(profile);if(!size.isEmpty())labels.addView(text(size,11,MUTED));
   if(SubscriptionMetadata.hasUsage(profile)){long total=profile.optLong("total");String amount=bytes(SubscriptionMetadata.used(profile));if(total>0)amount+=" / "+bytes(total);labels.addView(text(String.format(L10n.locale(),L10n.s(R.string.subscription_used),amount),11,MUTED));}
   if(updated&&profile.optLong("updated")>0){String time=java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT,java.text.DateFormat.SHORT,L10n.locale()).format(new Date(profile.optLong("updated")));labels.addView(text(String.format(L10n.locale(),L10n.s(R.string.subscription_updated),time),10,MUTED));}
  }

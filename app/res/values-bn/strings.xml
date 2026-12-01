@@ -378,6 +378,7 @@
     <string name="msg_04d374e07a" formatted="false">"স্বয়ংক্রিয় চালু ব্যর্থ — অ্যাপ খুলুন"</string>
     <string name="subscription_used" formatted="false">"ব্যবহৃত: %s"</string>
     <string name="subscription_updated" formatted="false">"আপডেট: %s"</string>
+    <string name="subscription_size" formatted="false">"সাবস্ক্রিপশনের আকার: %s"</string>
     <string name="ping_no_response" formatted="false">"সাড়া নেই"</string>
     <string name="connection_unavailable" formatted="false">"এই সার্ভারের মাধ্যমে সংযোগ হচ্ছে না। অন্য সার্ভার বেছে নিন।"</string>
     <string name="connection_choose" formatted="false">"অন্য সার্ভার"</string>
@@ -406,6 +407,7 @@
     <string name="profile_remove_last" formatted="false">"অন্য সার্ভার নেই। নেটওয়ার্ক বরাদ্দ মুছবে, সংশ্লিষ্ট নিয়ম বন্ধ হবে এবং সংশ্লিষ্ট ডিফল্ট রুট সরাসরি হবে।"</string>
     <string name="profile_remove_changed" formatted="false">"বরাদ্দ বদলেছে। মুছে ফেলার সংলাপ আবার খুলুন।"</string>
     <string name="security_import_title" formatted="false">"অনিরাপদ সেটিংস"</string>
+    <string name="security_accept_risk" formatted="false">"আমি ঝুঁকিগুলি বুঝি"</string>
     <string name="security_certificate" formatted="false">"কিছু সংযোগে সার্টিফিকেট যাচাই বন্ধ। সার্ভারের পরিচয় যাচাই হবে না। সেটিংস বিশ্বাসযোগ্য হলেই চালিয়ে যান।"</string>
     <string name="security_plaintext" formatted="false">"কনফিগারেশনে TLS/Reality ছাড়া সংযোগ আছে। এগুলি নিরাপদ শৃঙ্খলের অংশ হতে পারে; আলাদা ব্যবহারে চ্যানেলের সুরক্ষা নিশ্চিত নয়।"</string>
     <string name="security_review_required" formatted="false">"সাবস্ক্রিপশনের নিরাপত্তা সেটিং বদলেছে। সাবস্ক্রিপশনে গিয়ে নিজে রিফ্রেশ করুন।"</string>

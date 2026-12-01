@@ -5291,6 +5291,20 @@
     "ja": "更新：%s",
     "id": "Diperbarui: %s"
   },
+  "subscription_size": {
+    "ru": "Размер подписки: %s",
+    "en": "Subscription size: %s",
+    "zh": "订阅大小：%s",
+    "es": "Tamaño de la suscripción: %s",
+    "hi": "सदस्यता का आकार: %s",
+    "ar": "حجم الاشتراك: %s",
+    "pt": "Tamanho da assinatura: %s",
+    "fr": "Taille de l’abonnement : %s",
+    "bn": "সাবস্ক্রিপশনের আকার: %s",
+    "de": "Größe des Abonnements: %s",
+    "ja": "サブスクリプションのサイズ：%s",
+    "id": "Ukuran langganan: %s"
+  },
   "ping_no_response": {
     "ru": "Нет ответа",
     "en": "No response",
@@ -5682,6 +5696,20 @@
     "de": "Unsichere Einstellungen",
     "ja": "安全でない設定",
     "id": "Pengaturan tidak aman"
+  },
+  "security_accept_risk": {
+    "ru": "Понимаю риски",
+    "en": "I understand the risks",
+    "zh": "我了解风险",
+    "es": "Entiendo los riesgos",
+    "hi": "मैं जोखिम समझता हूँ",
+    "ar": "أفهم المخاطر",
+    "pt": "Entendo os riscos",
+    "fr": "Je comprends les risques",
+    "bn": "আমি ঝুঁকিগুলি বুঝি",
+    "de": "Ich verstehe die Risiken",
+    "ja": "リスクを理解しました",
+    "id": "Saya memahami risikonya"
   },
   "security_certificate": {
     "ru": "В части подключений отключена проверка сертификата. Подлинность сервера не проверяется. Продолжайте только если доверяете этим настройкам.",

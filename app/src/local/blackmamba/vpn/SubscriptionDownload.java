@@ -11,7 +11,8 @@ final class SubscriptionDownload {
  static final int MAX_BODY_BYTES=20*1024*1024;
  interface Open {HttpURLConnection connection(URL url) throws IOException;}
  final String body,usage,title;
- private SubscriptionDownload(String body,String usage,String title){this.body=body;this.usage=usage;this.title=title;}
+ final int bodyBytes;
+ private SubscriptionDownload(String body,String usage,String title,int bodyBytes){this.body=body;this.usage=usage;this.title=title;this.bodyBytes=bodyBytes;}
 
  static SubscriptionDownload fetch(URL url,String userAgent,File noBackupDir,Open open) throws Exception {
   String initialOrigin=SubscriptionDeviceId.origin(url);
@@ -34,7 +35,7 @@ final class SubscriptionDownload {
     try(InputStream in=c.getInputStream();ByteArrayOutputStream b=new ByteArrayOutputStream()){
      byte[] buf=new byte[16384];int n;
      while((n=in.read(buf))!=-1){if(b.size()+n>MAX_BODY_BYTES)throw new IOException(L10n.s(R.string.msg_7344ead1f2));b.write(buf,0,n);}
-     return new SubscriptionDownload(b.toString("UTF-8"),usage,title);
+     return new SubscriptionDownload(b.toString("UTF-8"),usage,title,b.size());
     }
    }finally{c.disconnect();}
   }

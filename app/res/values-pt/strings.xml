@@ -378,6 +378,7 @@
     <string name="msg_04d374e07a" formatted="false">"Falha no início automático — abra o aplicativo"</string>
     <string name="subscription_used" formatted="false">"Usado: %s"</string>
     <string name="subscription_updated" formatted="false">"Atualizado: %s"</string>
+    <string name="subscription_size" formatted="false">"Tamanho da assinatura: %s"</string>
     <string name="ping_no_response" formatted="false">"Sem resposta"</string>
     <string name="connection_unavailable" formatted="false">"Sem conexão por este servidor. Escolha outro."</string>
     <string name="connection_choose" formatted="false">"Outro servidor"</string>
@@ -406,6 +407,7 @@
     <string name="profile_remove_last" formatted="false">"Não há outros servidores. As atribuições serão limpas, as regras vinculadas desativadas e a rota padrão vinculada será direta."</string>
     <string name="profile_remove_changed" formatted="false">"As atribuições mudaram. Abra a exclusão novamente."</string>
     <string name="security_import_title" formatted="false">"Configurações inseguras"</string>
+    <string name="security_accept_risk" formatted="false">"Entendo os riscos"</string>
     <string name="security_certificate" formatted="false">"Algumas conexões desativam a verificação do certificado. A identidade do servidor não é verificada. Continue apenas se confiar nessas configurações."</string>
     <string name="security_plaintext" formatted="false">"A configuração inclui conexões sem TLS/Reality. Podem integrar uma cadeia segura; isoladamente, a proteção do canal não é garantida."</string>
     <string name="security_review_required" formatted="false">"A segurança da assinatura mudou. Atualize manualmente em Assinaturas."</string>

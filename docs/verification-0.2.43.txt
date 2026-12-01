@@ -1,0 +1,1 @@
+0.2.43 (48): both release APKs built. Host tests verified response byte counts for UTF-8 data, the 20 MiB boundary, and subscription security detection and consent fingerprints. Localization tests passed (477 messages, 12 languages). Import UI was not exercised on a device.
