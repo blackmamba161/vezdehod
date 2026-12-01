@@ -1,0 +1,1 @@
+0.2.42 (47): host tests checked that the downloader accepts exactly 20 MiB and rejects 20 MiB plus one byte, and that Clash YAML above the previous 4 MiB limit parses. Both release APKs built. No device installation was performed.

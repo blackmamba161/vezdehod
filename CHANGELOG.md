@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.42
+
+- Subscriptions: raised the download and parsing size limit from 4 MiB to 20 MiB, including for Clash / Mihomo YAML. The 512-server limit is unchanged.
+
 ## 0.2.41
 
 - Server picker: each row shows the ping next to the radar, with the same geometry and spacing as the Servers tab, instead of the ping line under the name.
