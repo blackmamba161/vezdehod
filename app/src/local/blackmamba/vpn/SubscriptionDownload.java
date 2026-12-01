@@ -8,6 +8,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 
 final class SubscriptionDownload {
+ static final int MAX_BODY_BYTES=20*1024*1024;
  interface Open {HttpURLConnection connection(URL url) throws IOException;}
  final String body,usage,title;
  private SubscriptionDownload(String body,String usage,String title){this.body=body;this.usage=usage;this.title=title;}
@@ -32,7 +33,7 @@ final class SubscriptionDownload {
     String usage=c.getHeaderField("Subscription-Userinfo"),title=c.getHeaderField("Profile-Title");
     try(InputStream in=c.getInputStream();ByteArrayOutputStream b=new ByteArrayOutputStream()){
      byte[] buf=new byte[16384];int n;
-     while((n=in.read(buf))!=-1){if(b.size()+n>4*1024*1024)throw new IOException(L10n.s(R.string.msg_7344ead1f2));b.write(buf,0,n);}
+     while((n=in.read(buf))!=-1){if(b.size()+n>MAX_BODY_BYTES)throw new IOException(L10n.s(R.string.msg_7344ead1f2));b.write(buf,0,n);}
      return new SubscriptionDownload(b.toString("UTF-8"),usage,title);
     }
    }finally{c.disconnect();}

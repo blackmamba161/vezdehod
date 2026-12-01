@@ -19,6 +19,7 @@ public final class SubscriptionHwidTest {
   final int status;
   final String location;
   String hwid,agent;
+  int bodySize=-1;
   boolean closed;
   Response(URL url,int status,String location){super(url);this.status=status;this.location=location;}
   @Override public void connect(){}
@@ -32,7 +33,7 @@ public final class SubscriptionHwidTest {
   @Override public String getHeaderField(String name){
    switch(name){case "Location":return location;case "Subscription-Userinfo":return "total=10";case "Profile-Title":return "Fixture";default:return null;}
   }
-  @Override public InputStream getInputStream(){return new ByteArrayInputStream("subscription".getBytes(StandardCharsets.UTF_8));}
+  @Override public InputStream getInputStream(){return new ByteArrayInputStream(bodySize<0?"subscription".getBytes(StandardCharsets.UTF_8):new byte[bodySize]);}
  }
 
  public static void main(String[] args)throws Exception{
@@ -75,6 +76,14 @@ public final class SubscriptionHwidTest {
     SubscriptionDownload.fetch(first,"FixtureUA",dir.toFile(),url->{Response r=new Response(url,302,"/loop");requests.add(r);return r;});
     throw new AssertionError("redirect loop accepted");
    }catch(IOException expected){check(requests.size()==6&&requests.stream().allMatch(r->r.closed),"redirect limit or cleanup missing");}
+   int limit=20*1024*1024;
+   Response large=new Response(first,200,null);large.bodySize=limit;
+   check(SubscriptionDownload.fetch(first,"FixtureUA",null,url->large).body.length()==limit&&large.closed,"body at 20 MiB must download in full");
+   Response oversized=new Response(first,200,null);oversized.bodySize=limit+1;
+   try{
+    SubscriptionDownload.fetch(first,"FixtureUA",null,url->oversized);
+    throw new AssertionError("body over 20 MiB accepted");
+   }catch(IOException expected){check(oversized.closed,"oversized response connection left open");}
    System.out.println("PASS HWID opt-in, stable private seed, origin isolation, redirect policy and subscription response");
   }finally{
    try(var files=Files.walk(dir)){for(Path path:files.sorted(Comparator.reverseOrder()).toArray(Path[]::new))Files.delete(path);}

@@ -11,6 +11,8 @@ import static local.blackmamba.vpn.Store.*;
 
 /** Imports server definitions only. Provider routes, listeners and scripts never replace app settings. */
 public final class SubscriptionFormats {
+ // A valid UTF-8 response cannot contain more characters than bytes.
+ private static final int MAX_TEXT_LENGTH=SubscriptionDownload.MAX_BODY_BYTES;
  public interface LinkParser {JSONObject parse(String link,String profile)throws Exception;}
  public static final class Result {
   public final JSONArray nodes=new JSONArray(),warnings=new JSONArray();public String format=L10n.s(R.string.msg_e8d9cd7b4e);public int skipped=0;
@@ -22,7 +24,7 @@ public final class SubscriptionFormats {
   if(parser.result.nodes.length()==0)throw new Exception(parser.result.skipped>0?L10n.s(R.string.msg_9794aef624)+parser.result.warnings.optString(0):L10n.s(R.string.msg_e7e42a2acf));return parser.result;
  }
  void read(String source,int depth)throws Exception {
-  if(depth>2)throw new Exception(L10n.s(R.string.msg_999986e004));String raw=source.replace("\uFEFF","").trim();if(raw.length()>4*1024*1024)throw new Exception(L10n.s(R.string.msg_6c21351bc9));
+  if(depth>2)throw new Exception(L10n.s(R.string.msg_999986e004));if(source.length()>MAX_TEXT_LENGTH)throw new Exception(L10n.s(R.string.msg_7344ead1f2));String raw=source.replace("\uFEFF","").trim();
   if(raw.isEmpty())throw new Exception(L10n.s(R.string.msg_6153e34d0c));
   if(raw.startsWith("<"))throw new Exception(L10n.s(R.string.msg_0432186247));
   if(raw.startsWith("{")||raw.startsWith("[")){
@@ -32,7 +34,7 @@ public final class SubscriptionFormats {
    try{String compact=raw.replaceAll("\\s","");String decoded=new String(java.util.Base64.getDecoder().decode(compact.replace('-','+').replace('_','/')),StandardCharsets.UTF_8);read(decoded,depth+1);if(result.format.equals(L10n.s(R.string.msg_e8d9cd7b4e)))result.format="Base64";return;}catch(IllegalArgumentException ignored){}
   }
   if(raw.contains("proxies:")||raw.startsWith("---")||raw.startsWith("- name:")){
-   try{LoaderOptions options=new LoaderOptions();options.setMaxAliasesForCollections(20);options.setNestingDepthLimit(30);options.setCodePointLimit(4*1024*1024);options.setAllowDuplicateKeys(false);Object loaded=new Yaml(new SafeConstructor(options)).load(raw);Object json=loaded instanceof Map?new JSONObject((Map<?,?>)loaded):loaded instanceof List?new JSONArray((List<?>)loaded):null;result.format="Clash / Mihomo";json(json,"");return;}catch(org.yaml.snakeyaml.error.YAMLException e){throw new Exception(L10n.s(R.string.msg_c14abc64af));}
+   try{LoaderOptions options=new LoaderOptions();options.setMaxAliasesForCollections(20);options.setNestingDepthLimit(30);options.setCodePointLimit(MAX_TEXT_LENGTH);options.setAllowDuplicateKeys(false);Object loaded=new Yaml(new SafeConstructor(options)).load(raw);Object json=loaded instanceof Map?new JSONObject((Map<?,?>)loaded):loaded instanceof List?new JSONArray((List<?>)loaded):null;result.format="Clash / Mihomo";json(json,"");return;}catch(org.yaml.snakeyaml.error.YAMLException e){throw new Exception(L10n.s(R.string.msg_c14abc64af));}
   }
   result.format=L10n.s(R.string.msg_e8d9cd7b4e);int index=0;for(String line:raw.split("\\r?\\n")){line=line.trim();if(line.isEmpty()||line.startsWith("#"))continue;index++;try{if(!line.matches("^[A-Za-z0-9+.-]+://.*"))throw new Exception(L10n.s(R.string.msg_79be6ca6bc));JSONObject node=links.parse(line,profile);if(node!=null)add(node);}catch(Exception e){skip(L10n.s(R.string.msg_30d9e094e4)+index+": "+safeReason(e));}}
  }
