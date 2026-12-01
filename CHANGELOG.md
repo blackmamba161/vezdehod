@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.39
+
+- Servers: "Check" probes up to 16 servers at once with a 5 s budget each, instead of 4 at a time with 8 s per dead server — the list fills in seconds on long subscriptions and dead servers no longer hold the rest back. The background sweep after connecting runs 4 servers at a time instead of 2.
+
 ## 0.2.38
 
 - Battery: the health probe backs off from 30 s to 60 / 120 / 300 s while the tunnel keeps answering (an idle modem can sleep again), and jumps back in as soon as app connections fail through the tunnel or the network changes. A failing server backs off 10 → 20 → 40 → 60 s instead of a flat 10 s, and a fail-open probes the main server 15 → 30 → 60 → 120 s instead of every 15 s.

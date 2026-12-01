@@ -1,0 +1,1 @@
+0.2.39 (44): the manual probe batch runs up to 16 workers with a 5 s budget per server; the background sweep uses 4 workers. Verified by the release build; the arm64 APK was installed on the POCO C65 for the maintainer to time the check on his subscription.
