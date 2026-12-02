@@ -1,0 +1,1 @@
+0.2.54 (59): real-device screenshots on POCO for both states. The Full Auto label, switch and refresh action form one centered group (group center x≈605 vs power button center x≈610 on a 1220 px wide screen); standard app switch and secondary button; subscription name and expiry are shown while Full Auto is still choosing a server instead of placeholders.

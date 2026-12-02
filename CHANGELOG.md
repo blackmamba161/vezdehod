@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.54
+
+- Home: while Full Auto is still choosing a server, the subscription name and expiry come from the saved network choice instead of the placeholders "Подписка" and "нет данных".
+
+## 0.2.53
+
+- Home: the Full Auto row is a single centered group using the standard app switch and secondary button; even spacing, 16 dp below the row.
+
 ## 0.2.50
 
 - Home: center the Full Auto label and switch directly beneath Power, independently of refresh and progress. When space is tight the action moves below instead of pushing the mode aside. Remove the Networks subtitle in both modes.
