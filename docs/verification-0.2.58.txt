@@ -1,0 +1,1 @@
+0.2.58 (63): verified on POCO by screenshot: label, switch and round refresh button are one centered group under the power button; the counter appears inside the button during a survey and the button never disappears. No routing changes.

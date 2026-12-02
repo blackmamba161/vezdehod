@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.2.58
+
+- Home: the Full Auto label sits right next to its switch; the round refresh button stays in the row while a survey runs, with the counter drawn inside it.
+
+## 0.2.57
+
+- Home: the Full Auto row is always the label, the switch and a round refresh button with an icon beside them, the same kind as the settings button. The button is dimmed while the action is unavailable and is replaced by the survey counter only while a survey runs; the row keeps one shape whether the mode is on or off.
+
+## 0.2.56
+
+- Home: the Full Auto row keeps the refresh action beside the switch so its meaning is clear, but it is now a compact text action at the switch height instead of a framed button; the pair is centered under the power button and does not shift between states.
+
+## 0.2.55
+
+- Home: the Full Auto row is only the label and switch, centered under the power button and identical whether the mode is on or off. The refresh action is a separate quiet text link below it; the survey counter replaces the link in place, so nothing shifts.
+
 ## 0.2.54
 
 - Home: while Full Auto is still choosing a server, the subscription name and expiry come from the saved network choice instead of the placeholders "Подписка" and "нет данных".
