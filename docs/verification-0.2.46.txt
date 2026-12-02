@@ -1,0 +1,1 @@
+0.2.46 (51): Android instrumentation on POCO verified identical Full Auto toggle bounds with the mode off, on, and progress at 1/52 and 512/512, plus the 48 dp minimum touch height, inset face and normal-contrast off label. Both release APKs built from the staged change only.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.46
+
+- The Full Auto toggle stays next to Settings in all states. Its compact outline remains visible when off; the larger touch target is unchanged in position while the refresh icon and progress counter swap in a separate slot. The Russian UI now uses the name “Full Auto”.
+
 ## 0.2.45
 
 - Full Auto is an optional header toggle. It measures the servers across all subscriptions and selects the fastest responding one whose exit is confirmed outside Russia. The adjacent refresh action repeats the survey without changing the saved primary or backup settings.
