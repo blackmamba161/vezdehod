@@ -1,0 +1,1 @@
+0.2.44 (49): on a TECNO CL6 with HiOS, the original system log showed Wi-Fi disconnecting, followed by the VPN disconnecting and the OS freezing the service. The maintainer tried the Wi-Fi-to-LTE transition with a preview of the handover change and reported that it appeared to work. This was a manual check, not a long-duration test or a guarantee for other devices.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.44
+
+- When switching between Wi-Fi and mobile data requires rebuilding the tunnel, the app keeps the existing Android VPN interface open until the replacement is established. This addresses a case on TECNO HiOS where the VPN disappeared during handover and the notification stayed on “Connecting…”. Stopping the VPN still closes the interface immediately.
+
 ## 0.2.43
 
 - Subscriptions: the size of the downloaded configuration is shown before saving and in the subscription list after an import or refresh.
