@@ -1,0 +1,1 @@
+{"version":"0.2.50","scope":"Home layout and release packaging","checks":["Release signatures match the previous release","16 KiB APK alignment verified","No routing or diagnostic changes included"]}

@@ -1,0 +1,1 @@
+0.2.50 (55): measured the real Home layout on POCO in three states (off, on, 512/512 progress): switch center x=610 px, aligned with Power within one pixel in every state. Active action is adjacent at 6 dp. No changes to the VPN engine.

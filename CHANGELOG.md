@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.50
+
+- Home: center the Full Auto label and switch directly beneath Power, independently of refresh and progress. When space is tight the action moves below instead of pushing the mode aside. Remove the Networks subtitle in both modes.
+
 ## 0.2.49
 
 - Home: Full Auto has a compact switch and an adjacent labeled refresh button. Progress stays in the same slot and the mode name is no longer repeated under Networks or used as a placeholder for the server.
