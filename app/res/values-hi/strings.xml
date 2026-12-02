@@ -477,4 +477,8 @@
     <string name="msg_6659789552" formatted="false">"मुख्य"</string>
     <string name="msg_80bd8bdf15" formatted="false">"बैकअप"</string>
     <string name="msg_92250813ce" formatted="false">"नहीं चुना गया"</string>
+    <string name="full_auto" formatted="false">"पूर्ण ऑटो"</string>
+    <string name="full_rescan" formatted="false">"अभी सबसे अच्छा सर्वर चुनें"</string>
+    <string name="full_periodic" formatted="false">"हर 2 घंटे में जाँचें"</string>
+    <string name="full_explain" formatted="false">"सभी सदस्यताओं से रूस के बाहर निकास वाला सबसे तेज़ उपलब्ध सर्वर चुना जाता है। मुख्य और बैकअप सर्वर की सेटिंग बनी रहती है।"</string>
 </resources>

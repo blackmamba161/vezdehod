@@ -477,4 +477,8 @@
     <string name="msg_6659789552" formatted="false">"Principal"</string>
     <string name="msg_80bd8bdf15" formatted="false">"Secours"</string>
     <string name="msg_92250813ce" formatted="false">"Non sélectionné"</string>
+    <string name="full_auto" formatted="false">"Tout auto"</string>
+    <string name="full_rescan" formatted="false">"Choisir le meilleur serveur maintenant"</string>
+    <string name="full_periodic" formatted="false">"Vérifier toutes les 2 heures"</string>
+    <string name="full_explain" formatted="false">"Utilise le serveur disponible le plus rapide de tous les abonnements dont la sortie est hors de Russie. Vos choix principal et de secours sont conservés."</string>
 </resources>

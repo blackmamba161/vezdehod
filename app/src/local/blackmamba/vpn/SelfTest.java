@@ -34,6 +34,24 @@ public class SelfTest extends Instrumentation {
  }
  public void onStart(){Bundle r=new Bundle();try{android.content.Context c=getTargetContext();Store s=Store.get(c);JSONObject data=s.snapshot();String mode=args==null?"ui":args.getString("mode","ui");
   if(mode.equals("theme-020")){themeQuality(c,s,r);}
+  else if(mode.equals("full-auto-live")){
+   JSONObject original=s.data;
+   try{
+    s.data=new JSONObject(original.toString()).put(FullAutoPolicy.KEY,true).put("failOpen",true);
+    JSONArray profiles=s.data.getJSONArray("profiles");for(int i=0;i<profiles.length();i++)profiles.getJSONObject(i).put("auto",false);
+    TunnelService.start(c);
+    waitForState(()->TunnelService.status.equals("error")||TunnelService.status.equals("connected"),180000,"survey did not finish");
+    check(!TunnelService.status.equals("error"),"engine: "+TunnelService.error);
+    String selected=TunnelService.server;check(!selected.isEmpty(),"no selection");r.putString("live",selected.equals("direct")?"direct fallback":"verified foreign winner; ping="+TunnelService.lastPing);
+    TunnelService service=TunnelService.instance;
+    if(!selected.equals("direct")){service.rescan();waitForState(()->!service.surveyProgress().isEmpty(),5000,"manual refresh not started");check(selected.equals(TunnelService.server),"manual refresh interrupted current selection");}
+    s.data.put(FullAutoPolicy.KEY,false);service.applyFullMode();waitForState(()->!service.canRescan()&&service.surveyProgress().isEmpty()&&TunnelService.server.equals(s.selected(TunnelService.network)),30000,"manual choice not restored");
+    for(int i=0;i<s.data.getJSONArray("servers").length();i++)s.data.getJSONArray("servers").getJSONObject(i).put("name","RU");
+    s.data.put(FullAutoPolicy.KEY,true);service.applyFullMode();waitForState(()->service.directRecovery()!=null,35000,"no direct fallback");check(service.directRecovery().remainingSeconds(SystemClock.elapsedRealtime())>800,"legacy short retry in full auto");
+    s.data.put("failOpen",false);TunnelService.reload();waitForState(()->service.directRecovery()==null&&TunnelService.status.equals("retrying")&&!TunnelService.server.equals("direct"),35000,"direct fallback not suppressed");
+    r.putString("result","PASS start, mode toggle, manual settings preserved, empty survey direct fallback and prohibited direct fallback");
+   }finally{TunnelService.stop(c);s.data=original;}
+  }
   else if(mode.equals("install-dialog")){verifyInstallDialog(c,r);}
   else if(mode.equals("adaptive-dialogs")){verifyAdaptiveDialogs(c,s,r);}
   else if(mode.equals("server-picker")){verifyServerPicker(c,s,r);}

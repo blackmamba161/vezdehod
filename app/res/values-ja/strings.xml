@@ -477,4 +477,8 @@
     <string name="msg_6659789552" formatted="false">"メイン"</string>
     <string name="msg_80bd8bdf15" formatted="false">"バックアップ"</string>
     <string name="msg_92250813ce" formatted="false">"未選択"</string>
+    <string name="full_auto" formatted="false">"フルオート"</string>
+    <string name="full_rescan" formatted="false">"最適なサーバーを今すぐ選ぶ"</string>
+    <string name="full_periodic" formatted="false">"2時間ごとに確認"</string>
+    <string name="full_explain" formatted="false">"すべての購読からロシア国外に出口がある最速のサーバーを選びます。メインと予備の設定は保持されます。"</string>
 </resources>

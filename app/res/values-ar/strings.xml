@@ -477,4 +477,8 @@
     <string name="msg_6659789552" formatted="false">"الرئيسي"</string>
     <string name="msg_80bd8bdf15" formatted="false">"احتياطي"</string>
     <string name="msg_92250813ce" formatted="false">"غير محدد"</string>
+    <string name="full_auto" formatted="false">"تلقائي بالكامل"</string>
+    <string name="full_rescan" formatted="false">"اختيار أفضل خادم الآن"</string>
+    <string name="full_periodic" formatted="false">"تحقق كل ساعتين"</string>
+    <string name="full_explain" formatted="false">"يختار أسرع خادم متاح بمخرج خارج روسيا من جميع الاشتراكات. تُحفظ خيارات الخادم الأساسي والاحتياطي."</string>
 </resources>

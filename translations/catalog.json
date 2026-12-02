@@ -6676,5 +6676,61 @@
     "ar": "غير محدد",
     "hi": "नहीं चुना गया",
     "bn": "নির্বাচিত নয়"
+  },
+  "full_auto": {
+    "ru": "Фулл авто",
+    "en": "Full Auto",
+    "zh": "全自动",
+    "es": "Auto total",
+    "hi": "पूर्ण ऑटो",
+    "ar": "تلقائي بالكامل",
+    "pt": "Auto total",
+    "fr": "Tout auto",
+    "bn": "সম্পূর্ণ অটো",
+    "de": "Vollautomatik",
+    "ja": "フルオート",
+    "id": "Otomatis penuh"
+  },
+  "full_rescan": {
+    "ru": "Выбрать лучший сервер сейчас",
+    "en": "Find the best server now",
+    "zh": "立即选择最佳服务器",
+    "es": "Elegir el mejor servidor ahora",
+    "hi": "अभी सबसे अच्छा सर्वर चुनें",
+    "ar": "اختيار أفضل خادم الآن",
+    "pt": "Escolher o melhor servidor agora",
+    "fr": "Choisir le meilleur serveur maintenant",
+    "bn": "এখনই সেরা সার্ভার বেছে নিন",
+    "de": "Jetzt besten Server wählen",
+    "ja": "最適なサーバーを今すぐ選ぶ",
+    "id": "Pilih server terbaik sekarang"
+  },
+  "full_periodic": {
+    "ru": "Плановая проверка каждые 2 часа",
+    "en": "Check every 2 hours",
+    "zh": "每两小时检查一次",
+    "es": "Comprobar cada 2 horas",
+    "hi": "हर 2 घंटे में जाँचें",
+    "ar": "تحقق كل ساعتين",
+    "pt": "Verificar a cada 2 horas",
+    "fr": "Vérifier toutes les 2 heures",
+    "bn": "প্রতি ২ ঘণ্টায় পরীক্ষা করুন",
+    "de": "Alle 2 Stunden prüfen",
+    "ja": "2時間ごとに確認",
+    "id": "Periksa setiap 2 jam"
+  },
+  "full_explain": {
+    "ru": "Используется самый быстрый доступный сервер с выходом вне России из всех подписок. Настройки основного и резервного серверов сохранены.",
+    "en": "Uses the fastest available server with an exit outside Russia across all subscriptions. Your primary and backup choices are preserved.",
+    "zh": "从所有订阅中选择出口不在俄罗斯且延迟最低的可用服务器。保留主服务器和备用服务器的设置。",
+    "es": "Usa el servidor disponible de menor latencia con salida fuera de Rusia entre todas las suscripciones. Se conservan tus servidores principal y de reserva.",
+    "hi": "सभी सदस्यताओं से रूस के बाहर निकास वाला सबसे तेज़ उपलब्ध सर्वर चुना जाता है। मुख्य और बैकअप सर्वर की सेटिंग बनी रहती है।",
+    "ar": "يختار أسرع خادم متاح بمخرج خارج روسيا من جميع الاشتراكات. تُحفظ خيارات الخادم الأساسي والاحتياطي.",
+    "pt": "Usa o servidor disponível de menor latência com saída fora da Rússia entre todas as assinaturas. As escolhas principal e reserva são mantidas.",
+    "fr": "Utilise le serveur disponible le plus rapide de tous les abonnements dont la sortie est hors de Russie. Vos choix principal et de secours sont conservés.",
+    "bn": "সমস্ত সাবস্ক্রিপশন থেকে রাশিয়ার বাইরে প্রস্থানসহ দ্রুততম সচল সার্ভার বেছে নেয়। প্রধান ও ব্যাকআপ সার্ভারের সেটিংস সংরক্ষিত থাকে।",
+    "de": "Wählt aus allen Abos den schnellsten erreichbaren Server mit Ausgang außerhalb Russlands. Haupt- und Ersatzserver bleiben gespeichert.",
+    "ja": "すべての購読からロシア国外に出口がある最速のサーバーを選びます。メインと予備の設定は保持されます。",
+    "id": "Memilih server aktif tercepat dari semua langganan dengan lokasi keluar di luar Rusia. Pilihan utama dan cadangan tetap tersimpan."
   }
 }

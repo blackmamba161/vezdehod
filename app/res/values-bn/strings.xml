@@ -477,4 +477,8 @@
     <string name="msg_6659789552" formatted="false">"প্রধান"</string>
     <string name="msg_80bd8bdf15" formatted="false">"ব্যাকআপ"</string>
     <string name="msg_92250813ce" formatted="false">"নির্বাচিত নয়"</string>
+    <string name="full_auto" formatted="false">"সম্পূর্ণ অটো"</string>
+    <string name="full_rescan" formatted="false">"এখনই সেরা সার্ভার বেছে নিন"</string>
+    <string name="full_periodic" formatted="false">"প্রতি ২ ঘণ্টায় পরীক্ষা করুন"</string>
+    <string name="full_explain" formatted="false">"সমস্ত সাবস্ক্রিপশন থেকে রাশিয়ার বাইরে প্রস্থানসহ দ্রুততম সচল সার্ভার বেছে নেয়। প্রধান ও ব্যাকআপ সার্ভারের সেটিংস সংরক্ষিত থাকে।"</string>
 </resources>

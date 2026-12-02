@@ -477,4 +477,8 @@
     <string name="msg_6659789552" formatted="false">"Utama"</string>
     <string name="msg_80bd8bdf15" formatted="false">"Cadangan"</string>
     <string name="msg_92250813ce" formatted="false">"Belum dipilih"</string>
+    <string name="full_auto" formatted="false">"Otomatis penuh"</string>
+    <string name="full_rescan" formatted="false">"Pilih server terbaik sekarang"</string>
+    <string name="full_periodic" formatted="false">"Periksa setiap 2 jam"</string>
+    <string name="full_explain" formatted="false">"Memilih server aktif tercepat dari semua langganan dengan lokasi keluar di luar Rusia. Pilihan utama dan cadangan tetap tersimpan."</string>
 </resources>

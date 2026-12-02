@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.45
+
+- Full Auto is an optional header toggle. It measures the servers across all subscriptions and selects the fastest responding one whose exit is confirmed outside Russia. The adjacent refresh action repeats the survey without changing the saved primary or backup settings.
+- A network change checks the current winner first. Scheduled surveys run at most once every two hours while healthy and can be disabled under Networks. Repeated outages back off for 15, 30 and then 60 minutes. The existing direct fallback setting and routing rules still apply.
+
 ## 0.2.44
 
 - When switching between Wi-Fi and mobile data requires rebuilding the tunnel, the app keeps the existing Android VPN interface open until the replacement is established. This addresses a case on TECNO HiOS where the VPN disappeared during handover and the notification stayed on “Connecting…”. Stopping the VPN still closes the interface immediately.

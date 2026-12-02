@@ -477,4 +477,8 @@
     <string name="msg_6659789552" formatted="false">"Principal"</string>
     <string name="msg_80bd8bdf15" formatted="false">"Reserva"</string>
     <string name="msg_92250813ce" formatted="false">"Não selecionado"</string>
+    <string name="full_auto" formatted="false">"Auto total"</string>
+    <string name="full_rescan" formatted="false">"Escolher o melhor servidor agora"</string>
+    <string name="full_periodic" formatted="false">"Verificar a cada 2 horas"</string>
+    <string name="full_explain" formatted="false">"Usa o servidor disponível de menor latência com saída fora da Rússia entre todas as assinaturas. As escolhas principal e reserva são mantidas."</string>
 </resources>

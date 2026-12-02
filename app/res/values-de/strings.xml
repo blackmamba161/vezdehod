@@ -477,4 +477,8 @@
     <string name="msg_6659789552" formatted="false">"Primär"</string>
     <string name="msg_80bd8bdf15" formatted="false">"Reserve"</string>
     <string name="msg_92250813ce" formatted="false">"Nicht ausgewählt"</string>
+    <string name="full_auto" formatted="false">"Vollautomatik"</string>
+    <string name="full_rescan" formatted="false">"Jetzt besten Server wählen"</string>
+    <string name="full_periodic" formatted="false">"Alle 2 Stunden prüfen"</string>
+    <string name="full_explain" formatted="false">"Wählt aus allen Abos den schnellsten erreichbaren Server mit Ausgang außerhalb Russlands. Haupt- und Ersatzserver bleiben gespeichert."</string>
 </resources>

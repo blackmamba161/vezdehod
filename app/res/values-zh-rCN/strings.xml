@@ -477,4 +477,8 @@
     <string name="msg_6659789552" formatted="false">"主服务器"</string>
     <string name="msg_80bd8bdf15" formatted="false">"备用"</string>
     <string name="msg_92250813ce" formatted="false">"未选择"</string>
+    <string name="full_auto" formatted="false">"全自动"</string>
+    <string name="full_rescan" formatted="false">"立即选择最佳服务器"</string>
+    <string name="full_periodic" formatted="false">"每两小时检查一次"</string>
+    <string name="full_explain" formatted="false">"从所有订阅中选择出口不在俄罗斯且延迟最低的可用服务器。保留主服务器和备用服务器的设置。"</string>
 </resources>

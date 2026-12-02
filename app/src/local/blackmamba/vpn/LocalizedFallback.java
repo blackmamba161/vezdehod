@@ -478,4 +478,8 @@ case R.string.msg_429b420d4f:return "Приложения не могут под
 case R.string.msg_6659789552:return "Основной";
 case R.string.msg_80bd8bdf15:return "Резерв";
 case R.string.msg_92250813ce:return "Не выбран";
+case R.string.full_auto:return "Фулл авто";
+case R.string.full_rescan:return "Выбрать лучший сервер сейчас";
+case R.string.full_periodic:return "Плановая проверка каждые 2 часа";
+case R.string.full_explain:return "Используется самый быстрый доступный сервер с выходом вне России из всех подписок. Настройки основного и резервного серверов сохранены.";
 default:throw new IllegalArgumentException("Unknown string resource: "+id);}}}

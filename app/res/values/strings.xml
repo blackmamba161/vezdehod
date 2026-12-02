@@ -477,4 +477,8 @@
     <string name="msg_6659789552" formatted="false">"Primary"</string>
     <string name="msg_80bd8bdf15" formatted="false">"Backup"</string>
     <string name="msg_92250813ce" formatted="false">"Not selected"</string>
+    <string name="full_auto" formatted="false">"Full Auto"</string>
+    <string name="full_rescan" formatted="false">"Find the best server now"</string>
+    <string name="full_periodic" formatted="false">"Check every 2 hours"</string>
+    <string name="full_explain" formatted="false">"Uses the fastest available server with an exit outside Russia across all subscriptions. Your primary and backup choices are preserved."</string>
 </resources>

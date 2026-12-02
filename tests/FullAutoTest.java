@@ -1,0 +1,27 @@
+package local.blackmamba.vpn;
+
+import java.util.*;import java.util.concurrent.*;import org.json.*;import static local.blackmamba.vpn.Store.*;
+
+public final class FullAutoTest {
+ static void check(boolean ok,String message){if(!ok)throw new AssertionError(message);}
+ public static void main(String[] args)throws Exception{
+  JSONArray nodes=arr(obj("id","a","name","Fast","profile","first"),obj("id","b","name","Slower","profile","second"),obj("id","c","name","🇷🇺 RU"),obj("id","d","name","🇷🇺 → 🇩🇪"),obj("id","e","name","Offline"));
+  FullAutoSurvey scan=new FullAutoSurvey(nodes);List<String> geo=new ArrayList<>();
+  FullAutoSurvey.Engine engine=new FullAutoSurvey.Engine(){public int ping(String id){return Map.of("a",5,"b",60,"d",20,"e",-1).get(id);}public String country(String id){check(scan.done.get()==4,"rank only after full survey");geo.add(id);return Map.of("a","RU","d","XX","b","DE").get(id);}};
+  check("b".equals(scan.run(engine,""))&&geo.equals(Arrays.asList("a","d","b")),"filter, measure all profiles and check exits in fresh ping order");
+  check(FullAutoPolicy.russianLabel("Exit: Россия")&&!FullAutoPolicy.russianLabel("Brussels"),"RU word boundaries");
+  check(FullAutoPolicy.rank(Map.of("a",10,"b",10),"b").get(0).equals("b"),"do not switch on a tie");
+  scan.cancelled=true;check(scan.run(engine,"")==null,"cancel before dispatch");
+  FullAutoSurvey interrupted=new FullAutoSurvey(nodes);check(interrupted.run(new FullAutoSurvey.Engine(){public int ping(String id){interrupted.cancelled=true;return 10;}public String country(String id){throw new AssertionError("checked stale network");}},"")==null,"discard cancelled measurements");
+  FullAutoPolicy policy=new FullAutoPolicy();long now=100;for(int mins:new int[]{15,30,60,60}){check(policy.backoff(now)==now+mins*60000L,"incident cooldown");now=policy.incidentAllowed;}
+  policy.success(now);check(policy.next-now==7200000,"two-hour cadence");policy.stable(now);check(policy.backoff(now)==now+900000,"reset after stability");
+  VpnRecovery recovery=VpnRecovery.until(now,now+3600000);check(recovery.remainingSeconds(now)==3600&&recovery.isDue(now+3600000),"use full-auto deadline in existing direct UI");
+  check("NL".equals(FullAutoExit.parse("HTTP/1.1 200 OK\r\nX: loc=RU\r\n\r\nip=x\nloc=NL\n")),"use response body only");
+  for(String trace:new String[]{"HTTP/1.1 301 Moved\r\n\r\nloc=NL","HTTP/1.0 200 OK\r\n\r\nloc=RU\nloc=NL"})check(!FullAutoPolicy.foreign(FullAutoExit.parse(trace)),"reject ambiguous trace or redirect");
+  JSONObject cfg=obj("inbounds",arr(obj("tag","tun-in")),"route",obj("rules",arr(obj("action","reject")),"final","auto"));FullAutoExit.configure(cfg,nodes,25252,"secret");
+  JSONObject local=cfg.getJSONArray("inbounds").getJSONObject(1);check(local.getString("listen").equals("127.0.0.1")&&local.getJSONArray("users").length()==5,"loopback auth");JSONArray rules=cfg.getJSONObject("route").getJSONArray("rules");
+  check(rules.getJSONObject(0).getString("inbound").equals("tun-in")&&rules.getJSONObject(1).getString("outbound").equals("auto"),"preserve app rules and final");
+  for(int i=2;i<rules.length()-1;i++){JSONObject rule=rules.getJSONObject(i);check(rule.getString("auth_user").equals(rule.getString("outbound"))&&rule.getInt("port")==443&&rule.getString("ip_cidr").equals("1.1.1.1/32"),"restricted verifier");}check(rules.getJSONObject(rules.length()-1).getString("action").equals("reject"),"no verifier fallback");
+  System.out.println("PASS full-auto survey, ranking, RU/unknown, cancellation, cooldown, timer and scoped exit verification");
+ }
+}
