@@ -1,0 +1,1 @@
+0.2.49 (54): reviewed Home mode row layout and duplicate labels. Both release APKs built; localization passed for 481 messages across 12 languages. No on-device visual acceptance test.

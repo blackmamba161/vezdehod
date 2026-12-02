@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.49
+
+- Home: Full Auto has a compact switch and an adjacent labeled refresh button. Progress stays in the same slot and the mode name is no longer repeated under Networks or used as a placeholder for the server.
+
 ## 0.2.48
 
 - Home: Full Auto is now a labeled switch below the power button, not a header button. Refresh and survey progress share a separate slot beside it.
