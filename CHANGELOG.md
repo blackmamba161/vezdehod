@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.48
+
+- Home: Full Auto is now a labeled switch below the power button, not a header button. Refresh and survey progress share a separate slot beside it.
+
 ## 0.2.47
 
 - The Russian label for Full Auto is now “Полный авто”. Other languages and mode behavior are unchanged.

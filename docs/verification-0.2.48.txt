@@ -1,0 +1,1 @@
+0.2.48 (53): reviewed Home layout order and reset of scan controls on tab changes; both release APKs built. Localization passed for 481 messages in 12 languages. No device visual test performed.
