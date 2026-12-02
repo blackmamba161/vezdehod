@@ -1,0 +1,1 @@
+0.2.47 (52): Russian Full Auto translation updated in both the generated resources and the fallback. No layout or runtime logic changes. Release checks cover the localization catalog and both APK variants.

@@ -477,7 +477,7 @@
     <string name="msg_6659789552" formatted="false">"Основной"</string>
     <string name="msg_80bd8bdf15" formatted="false">"Резерв"</string>
     <string name="msg_92250813ce" formatted="false">"Не выбран"</string>
-    <string name="full_auto" formatted="false">"Full Auto"</string>
+    <string name="full_auto" formatted="false">"Полный авто"</string>
     <string name="full_rescan" formatted="false">"Выбрать лучший сервер сейчас"</string>
     <string name="full_periodic" formatted="false">"Плановая проверка каждые 2 часа"</string>
     <string name="full_explain" formatted="false">"Используется самый быстрый доступный сервер с выходом вне России из всех подписок. Настройки основного и резервного серверов сохранены."</string>

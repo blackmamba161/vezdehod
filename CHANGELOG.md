@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.47
+
+- The Russian label for Full Auto is now “Полный авто”. Other languages and mode behavior are unchanged.
+
 ## 0.2.46
 
 - The Full Auto toggle stays next to Settings in all states. Its compact outline remains visible when off; the larger touch target is unchanged in position while the refresh icon and progress counter swap in a separate slot. The Russian UI now uses the name “Full Auto”.
