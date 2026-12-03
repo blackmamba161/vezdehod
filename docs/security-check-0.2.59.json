@@ -1,0 +1,1 @@
+{"version":"0.2.59","scope":"Subscription device labels","checks":["Existing origin-specific HWID derivation unchanged","Model and OS headers subject to the same opt-out and origin restrictions as HWID","No IMEI, serial number or user-defined device nickname collected"]}

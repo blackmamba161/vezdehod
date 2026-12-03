@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.59
+
+- Subscription providers can now display the phone model and Android version when Send HWID is enabled. Existing IDs stay the same. Device details are not sent when the setting is off or when a redirect goes to another origin.
+
 ## 0.2.58
 
 - Home: the Full Auto label sits right next to its switch; the round refresh button stays in the row while a survey runs, with the counter drawn inside it.
