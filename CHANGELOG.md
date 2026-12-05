@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.61
+
+- Manual Telegram and YouTube checks now run only over mobile data. Wi-Fi and other non-cellular connections use the standard ping without contacting those services. The setting is still on by default.
+
 ## 0.2.60
 
 - Tapping a single server's radar now shows separate results for the standard ping, Telegram's data center, and the YouTube website. Service checks are on by default and can be turned off in Settings → Connection.

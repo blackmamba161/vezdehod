@@ -1,0 +1,1 @@
+0.2.61 (66): release builds and ServiceProbeTest verify default preference, response criteria, routing scope and packaging. Manual Wi-Fi/LTE comparison is not part of the host tests.

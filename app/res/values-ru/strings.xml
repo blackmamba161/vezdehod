@@ -482,7 +482,7 @@
     <string name="full_periodic" formatted="false">"Плановая проверка каждые 2 часа"</string>
     <string name="full_explain" formatted="false">"Используется самый быстрый доступный сервер с выходом вне России из всех подписок. Настройки основного и резервного серверов сохранены."</string>
     <string name="probe_services" formatted="false">"Проверять Telegram и YouTube"</string>
-    <string name="probe_services_hint" formatted="false">"При нажатии на радар одного сервера дополнительно проверяется отклик Telegram и сайта YouTube. Массовый замер и «Полный авто» не меняются."</string>
+    <string name="probe_services_hint" formatted="false">"Только через мобильную сеть: нажатие на радар одного сервера дополнительно проверяет Telegram и сайт YouTube. На Wi-Fi — обычный пинг."</string>
     <string name="probe_services_busy" formatted="false">"Дождись окончания текущей проверки."</string>
     <string name="probe_services_failed" formatted="false">"Не удалось запустить проверку этого сервера."</string>
 </resources>

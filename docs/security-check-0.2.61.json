@@ -1,0 +1,1 @@
+{"version": "0.2.61", "scope": "Cellular-only manual service probes", "checks": ["Service probes use the captured cellular network and skip Wi-Fi", "No change to the loopback authentication, endpoint allowlist, or timeout policy", "In-flight results are discarded if the selected network changes"]}

@@ -482,7 +482,7 @@
     <string name="full_periodic" formatted="false">"हर 2 घंटे में जाँचें"</string>
     <string name="full_explain" formatted="false">"सभी सदस्यताओं से रूस के बाहर निकास वाला सबसे तेज़ उपलब्ध सर्वर चुना जाता है। मुख्य और बैकअप सर्वर की सेटिंग बनी रहती है।"</string>
     <string name="probe_services" formatted="false">"Telegram और YouTube की जाँच करें"</string>
-    <string name="probe_services_hint" formatted="false">"किसी एक सर्वर के रडार पर टैप करने से Telegram और YouTube वेबसाइट की भी जाँच होती है। सामूहिक जाँच और पूर्ण ऑटो नहीं बदलते।"</string>
+    <string name="probe_services_hint" formatted="false">"केवल मोबाइल डेटा पर किसी सर्वर के रडार पर टैप करने से Telegram और YouTube वेबसाइट की भी जाँच होती है। Wi-Fi पर सिर्फ़ सामान्य पिंग चलता है।"</string>
     <string name="probe_services_busy" formatted="false">"मौजूदा जाँच पूरी होने तक प्रतीक्षा करें।"</string>
     <string name="probe_services_failed" formatted="false">"इस सर्वर की जाँच शुरू नहीं हो सकी।"</string>
 </resources>

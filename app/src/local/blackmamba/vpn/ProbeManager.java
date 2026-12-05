@@ -13,6 +13,9 @@ final class ProbeManager {
  /** A batch is not extensible (its config is fixed), so extra taps queue up and run right after it. */
  synchronized void start(Context context,JSONArray source)throws Exception{
   if(source.length()==0)return;Context c=context.getApplicationContext();Network n=physical(c);if(n==null)throw new IOException(L10n.s(R.string.msg_f0a50c59fc));
+  startOn(c,n,source);
+ }
+ private void startOn(Context c,Network n,JSONArray source)throws Exception{
   Batch live=current;
   if(live!=null){
    /* Same network: queue. Different network: the old batch is stale, cancel it and start fresh. */
@@ -22,9 +25,14 @@ final class ProbeManager {
   launch(c,n,source,null);
  }
  synchronized boolean startWithServices(Context context,JSONObject node,java.util.function.Consumer<ServiceProbe.Result> report)throws Exception{
-  if(current!=null)return false;
   Context c=context.getApplicationContext();Network n=physical(c);if(n==null)throw new IOException(L10n.s(R.string.msg_f0a50c59fc));
+  if(!cellular(c,n)){startOn(c,n,arr(node));return true;}
+  if(current!=null)return false;
   launch(c,n,arr(node),report);return true;
+ }
+ private static boolean cellular(Context c,Network n){
+  NetworkCapabilities caps=c.getSystemService(ConnectivityManager.class).getNetworkCapabilities(n);
+  return caps!=null&&caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)&&!caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI);
  }
  private void launch(Context c,Network n,JSONArray source,java.util.function.Consumer<ServiceProbe.Result> report)throws Exception{JSONArray nodes=new JSONArray(source.toString());Batch b=new Batch(nodes.length(),n,report);for(int i=0;i<nodes.length();i++){String id=nodes.getJSONObject(i).getString("id");b.pending.add(id);TunnelService.pings.remove(id);}error="";resultNetwork=n;current=b;coordinator.execute(()->run(c,b,nodes));}
  /** Schedule one node on a running batch. The caller has already counted it in. */
@@ -35,7 +43,7 @@ final class ProbeManager {
   try{
    if(b.canceled.get())return;if(!b.network.equals(physical(c)))throw new IOException("Network changed");b.processes.ensure(id);
    try{ping=measurePing(b,id,b.built);}catch(Exception problem){b.errors.put(id,TunnelService.safeError(problem));NetworkErrors.record("probe",id,problem.toString());}
-   if(b.report!=null&&!b.canceled.get()&&b.network.equals(physical(c)))b.serviceResult=ServiceProbe.measure(b.servicePort,b.serviceSecret,ping,b.canceled::get);
+   if(b.report!=null&&!b.canceled.get()&&b.network.equals(physical(c))&&cellular(c,b.network))b.serviceResult=ServiceProbe.measure(b.servicePort,b.serviceSecret,ping,()->b.canceled.get()||!b.network.equals(physical(c))||!cellular(c,b.network));
   }catch(Exception problem){b.errors.put(id,TunnelService.safeError(problem));NetworkErrors.record("probe",id,problem.toString());}
   finally{if(!b.canceled.get()&&b.network.equals(physical(c)))TunnelService.pings.put(id,ping);b.pending.remove(id);b.completed.incrementAndGet();b.processes.release(id);}
  }
@@ -57,7 +65,7 @@ final class ProbeManager {
   if(b.workers!=null)b.workers.shutdownNow();if(b.box!=null)try{b.box.close();}catch(Exception ignored){}if(b.processes!=null)b.processes.close();probeCache.delete();for(ServerSocket ss:held)try{ss.close();}catch(Exception ignored){}b.pending.clear();
   /* Drain the queue: anything tapped during this batch starts now as its own batch. */
   JSONArray next=new JSONArray();Network keep=b.network;synchronized(this){if(current==b)current=null;if(!queued.isEmpty()&&keep!=null&&keep.equals(physical(c))){for(JSONObject node:queued.values())next.put(node);queued.clear();}}
-  if(b.report!=null&&!b.canceled.get()&&keep.equals(physical(c)))b.report.accept(b.serviceResult);
+  if(b.report!=null&&!b.canceled.get()&&keep.equals(physical(c))&&cellular(c,keep))b.report.accept(b.serviceResult);
   if(next.length()>0)try{launch(c,keep,next,null);}catch(Exception ignored){}
  }}
 }

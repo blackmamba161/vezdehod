@@ -482,7 +482,7 @@
     <string name="full_periodic" formatted="false">"2時間ごとに確認"</string>
     <string name="full_explain" formatted="false">"すべての購読からロシア国外に出口がある最速のサーバーを選びます。メインと予備の設定は保持されます。"</string>
     <string name="probe_services" formatted="false">"Telegram と YouTube をチェック"</string>
-    <string name="probe_services_hint" formatted="false">"サーバー1台のレーダーをタップすると、Telegram と YouTube のサイトもチェックします。一括チェックと全自動モードは変わりません。"</string>
+    <string name="probe_services_hint" formatted="false">"モバイルデータ通信時のみ、サーバーのレーダーをタップすると Telegram と YouTube のサイトもチェックします。Wi-Fi では通常の Ping のみ測定します。"</string>
     <string name="probe_services_busy" formatted="false">"現在のチェックが完了するまでお待ちください。"</string>
     <string name="probe_services_failed" formatted="false">"このサーバーのチェックを開始できませんでした。"</string>
 </resources>

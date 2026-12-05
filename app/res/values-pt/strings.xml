@@ -482,7 +482,7 @@
     <string name="full_periodic" formatted="false">"Verificar a cada 2 horas"</string>
     <string name="full_explain" formatted="false">"Usa o servidor disponível de menor latência com saída fora da Rússia entre todas as assinaturas. As escolhas principal e reserva são mantidas."</string>
     <string name="probe_services" formatted="false">"Testar Telegram e YouTube"</string>
-    <string name="probe_services_hint" formatted="false">"Ao tocar no radar de um servidor, o Telegram e o site do YouTube também são testados. A verificação em massa e o modo totalmente automático não mudam."</string>
+    <string name="probe_services_hint" formatted="false">"Somente com dados móveis, tocar no radar de um servidor também testa o Telegram e o site do YouTube. No Wi-Fi, só é feito o ping normal."</string>
     <string name="probe_services_busy" formatted="false">"Aguarde a conclusão do teste atual."</string>
     <string name="probe_services_failed" formatted="false">"Não foi possível iniciar o teste deste servidor."</string>
 </resources>

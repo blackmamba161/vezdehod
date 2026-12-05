@@ -6748,18 +6748,18 @@
     "id": "Periksa Telegram dan YouTube"
   },
   "probe_services_hint": {
-    "ru": "При нажатии на радар одного сервера дополнительно проверяется отклик Telegram и сайта YouTube. Массовый замер и «Полный авто» не меняются.",
-    "en": "Tapping a single server’s radar also checks Telegram and the YouTube website. Bulk scans and Full Auto are unchanged.",
-    "zh": "点击单个服务器的雷达时，也会检测 Telegram 和 YouTube 网站。批量检测和全自动模式不变。",
-    "es": "Al tocar el radar de un servidor, también se comprueban Telegram y el sitio web de YouTube. El escaneo masivo y el modo totalmente automático no cambian.",
-    "hi": "किसी एक सर्वर के रडार पर टैप करने से Telegram और YouTube वेबसाइट की भी जाँच होती है। सामूहिक जाँच और पूर्ण ऑटो नहीं बदलते।",
-    "ar": "عند الضغط على رادار خادم واحد، يُفحص أيضًا Telegram وموقع YouTube. لا يتغير المسح الجماعي أو الوضع التلقائي الكامل.",
-    "pt": "Ao tocar no radar de um servidor, o Telegram e o site do YouTube também são testados. A verificação em massa e o modo totalmente automático não mudam.",
-    "fr": "Toucher le radar d’un serveur teste aussi Telegram et le site YouTube. Le test groupé et le mode tout automatique ne changent pas.",
-    "bn": "একটি সার্ভারের রাডারে চাপলে Telegram ও YouTube ওয়েবসাইটও পরীক্ষা করা হয়। একসঙ্গে অনেক সার্ভার পরীক্ষা ও সম্পূর্ণ স্বয়ংক্রিয় মোড অপরিবর্তিত থাকে।",
-    "de": "Beim Antippen des Radars eines Servers werden auch Telegram und die YouTube-Website geprüft. Massentest und Vollautomatik bleiben unverändert.",
-    "ja": "サーバー1台のレーダーをタップすると、Telegram と YouTube のサイトもチェックします。一括チェックと全自動モードは変わりません。",
-    "id": "Mengetuk radar satu server juga memeriksa Telegram dan situs YouTube. Pemindaian massal dan mode otomatis penuh tidak berubah."
+    "ru": "Только через мобильную сеть: нажатие на радар одного сервера дополнительно проверяет Telegram и сайт YouTube. На Wi-Fi — обычный пинг.",
+    "en": "On mobile data only, tapping a single server’s radar also checks Telegram and the YouTube website. On Wi-Fi it only runs the standard ping.",
+    "zh": "仅在使用移动数据时，点击单个服务器的雷达才会额外检测 Telegram 和 YouTube 网站。Wi-Fi 下仅进行常规延迟检测。",
+    "es": "Solo con datos móviles, al tocar el radar de un servidor también se comprueban Telegram y el sitio web de YouTube. Por Wi-Fi solo se mide el ping habitual.",
+    "hi": "केवल मोबाइल डेटा पर किसी सर्वर के रडार पर टैप करने से Telegram और YouTube वेबसाइट की भी जाँच होती है। Wi-Fi पर सिर्फ़ सामान्य पिंग चलता है।",
+    "ar": "عند استخدام بيانات الهاتف فقط، يؤدي الضغط على رادار خادم إلى فحص Telegram وموقع YouTube أيضًا. على Wi-Fi يُجرى اختبار زمن الاستجابة العادي فقط.",
+    "pt": "Somente com dados móveis, tocar no radar de um servidor também testa o Telegram e o site do YouTube. No Wi-Fi, só é feito o ping normal.",
+    "fr": "Uniquement sur le réseau mobile, toucher le radar d’un serveur teste aussi Telegram et le site YouTube. En Wi-Fi, seul le ping standard est effectué.",
+    "bn": "শুধু মোবাইল ডেটায় কোনো সার্ভারের রাডারে চাপলে Telegram ও YouTube ওয়েবসাইটও পরীক্ষা করা হয়। Wi-Fi-তে শুধু সাধারণ পিং চলে।",
+    "de": "Nur über Mobilfunk prüft das Antippen des Radars eines Servers auch Telegram und die YouTube-Website. Im WLAN läuft nur der normale Ping-Test.",
+    "ja": "モバイルデータ通信時のみ、サーバーのレーダーをタップすると Telegram と YouTube のサイトもチェックします。Wi-Fi では通常の Ping のみ測定します。",
+    "id": "Hanya saat memakai data seluler, mengetuk radar server juga memeriksa Telegram dan situs YouTube. Di Wi-Fi hanya ping biasa yang dijalankan."
   },
   "probe_services_busy": {
     "ru": "Дождись окончания текущей проверки.",
