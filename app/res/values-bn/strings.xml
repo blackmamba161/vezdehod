@@ -481,4 +481,8 @@
     <string name="full_rescan" formatted="false">"এখনই সেরা সার্ভার বেছে নিন"</string>
     <string name="full_periodic" formatted="false">"প্রতি ২ ঘণ্টায় পরীক্ষা করুন"</string>
     <string name="full_explain" formatted="false">"সমস্ত সাবস্ক্রিপশন থেকে রাশিয়ার বাইরে প্রস্থানসহ দ্রুততম সচল সার্ভার বেছে নেয়। প্রধান ও ব্যাকআপ সার্ভারের সেটিংস সংরক্ষিত থাকে।"</string>
+    <string name="probe_services" formatted="false">"Telegram ও YouTube পরীক্ষা করুন"</string>
+    <string name="probe_services_hint" formatted="false">"একটি সার্ভারের রাডারে চাপলে Telegram ও YouTube ওয়েবসাইটও পরীক্ষা করা হয়। একসঙ্গে অনেক সার্ভার পরীক্ষা ও সম্পূর্ণ স্বয়ংক্রিয় মোড অপরিবর্তিত থাকে।"</string>
+    <string name="probe_services_busy" formatted="false">"চলমান পরীক্ষা শেষ হওয়া পর্যন্ত অপেক্ষা করুন।"</string>
+    <string name="probe_services_failed" formatted="false">"এই সার্ভারের পরীক্ষা শুরু করা যায়নি।"</string>
 </resources>

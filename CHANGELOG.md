@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.60
+
+- Tapping a single server's radar now shows separate results for the standard ping, Telegram's data center, and the YouTube website. Service checks are on by default and can be turned off in Settings → Connection.
+- Bulk pings and Full Auto are unchanged. The service checks do not sign in to Telegram, send messages, or download YouTube video.
+
 ## 0.2.59
 
 - Subscription providers can now display the phone model and Android version when Send HWID is enabled. Existing IDs stay the same. Device details are not sent when the setting is off or when a redirect goes to another origin.

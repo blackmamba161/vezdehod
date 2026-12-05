@@ -482,4 +482,8 @@ case R.string.full_auto:return "Полный авто";
 case R.string.full_rescan:return "Выбрать лучший сервер сейчас";
 case R.string.full_periodic:return "Плановая проверка каждые 2 часа";
 case R.string.full_explain:return "Используется самый быстрый доступный сервер с выходом вне России из всех подписок. Настройки основного и резервного серверов сохранены.";
+case R.string.probe_services:return "Проверять Telegram и YouTube";
+case R.string.probe_services_hint:return "При нажатии на радар одного сервера дополнительно проверяется отклик Telegram и сайта YouTube. Массовый замер и «Полный авто» не меняются.";
+case R.string.probe_services_busy:return "Дождись окончания текущей проверки.";
+case R.string.probe_services_failed:return "Не удалось запустить проверку этого сервера.";
 default:throw new IllegalArgumentException("Unknown string resource: "+id);}}}

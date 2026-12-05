@@ -165,7 +165,18 @@ public class MainActivity extends Activity {
  void serverMenu(JSONObject n){LinearLayout box=vertical();AlertDialog dialog=new DialogBuilder(this).setTitle(n.optString("name")).setView(box).setNegativeButton(L10n.s(R.string.msg_0ec753be8d),null).create();serverAction(box,"wifi","Wi-Fi",null,()->{dialog.dismiss();change("wifi",n.optString("id"));});serverAction(box,"cellular",L10n.s(R.string.msg_6679cdceb0),null,()->{dialog.dismiss();change("cellular",n.optString("id"));});sheet(dialog);}
  void serverAction(LinearLayout parent,String icon,String title,String subtitle,Runnable action){LinearLayout line=row();line.setMinimumHeight(dp(56));line.setPaddingRelative(dp(12),dp(8),dp(12),dp(8));GradientDrawable background=bg(FIELD,14);background.setStroke(dp(1),CONTROL_BORDER);line.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(light?0x18000000:0x30ffffff),background,null));Icons symbol=new Icons(this,icon,ACCENT);LinearLayout.LayoutParams symbolLayout=lp(24,24);symbolLayout.setMarginEnd(dp(14));line.addView(symbol,symbolLayout);LinearLayout labels=vertical();labels.addView(bold(title,15));if(subtitle!=null&&!subtitle.isEmpty())labels.addView(text(subtitle,12,MUTED));line.addView(labels,new LinearLayout.LayoutParams(0,-2,1));line.addView(new Icons(this,"chevron",MUTED),lp(16,16));line.setOnClickListener(v->action.run());line.setContentDescription(title);LinearLayout.LayoutParams params=lp(-1,-2);params.bottomMargin=dp(8);parent.addView(line,params);}
  String homePingTarget(){String active=TunnelService.server;return !fullAuto()&&(active.isEmpty()||active.equals("direct"))?store.selected(currentNetwork()):active;}
- void ping(String id){JSONObject node=Store.find(store.data.optJSONArray("servers"),id);if(node==null)return;try{ProbeManager.INSTANCE.start(this,arr(node));updatePings();}catch(Exception e){message(TunnelService.safeError(e));}}
+ void ping(String id){JSONObject node=Store.find(store.data.optJSONArray("servers"),id);if(node==null)return;try{
+  if(store.data.optBoolean(Preferences.CHECK_SERVICES)){
+   if(!ProbeManager.INSTANCE.startWithServices(this,node,result->main.post(()->showServiceProbe(node.optString("name"),result)))){message(L10n.s(R.string.probe_services_busy));return;}
+  }else ProbeManager.INSTANCE.start(this,arr(node));
+  updatePings();
+ }catch(Exception e){message(TunnelService.safeError(e));}}
+ void showServiceProbe(String name,ServiceProbe.Result result){
+  if(isFinishing()||isDestroyed())return;updatePings();
+  String text=result==null?L10n.s(R.string.probe_services_failed):"Google / Cloudflare: "+serviceProbeTime(result.ping)+"\nTelegram: "+serviceProbeTime(result.telegram)+"\nYouTube: "+serviceProbeTime(result.youtube);
+  new DialogBuilder(this).setTitle(name).setMessage(text).setPositiveButton(L10n.s(R.string.msg_4ae50d3073),null).show();
+ }
+ private String serviceProbeTime(int ms){return ms<0?L10n.s(R.string.ping_no_response):ms+L10n.s(R.string.msg_5160aea6bb);}
  void pingAll(){JSONArray nodes=new JSONArray(),all=store.data.optJSONArray("servers");for(int i=0;i<all.length();i++){JSONObject n=all.optJSONObject(i);if(pingScope.equals("all")||pingScope.equals(n.optString("profile")))nodes.put(n);}pingAll(nodes);}
  void pingAll(JSONArray nodes){try{if(ProbeManager.INSTANCE.running())ProbeManager.INSTANCE.cancel();else ProbeManager.INSTANCE.start(this,nodes);updatePings();}catch(Exception e){message(TunnelService.safeError(e));}}
  void speed(){LinearLayout l=vertical();note(l,L10n.s(R.string.msg_ab9e23850b));speedInfo=bold(speedResult==null?L10n.s(R.string.msg_69e5535d66):speedText(speedResult),18);l.addView(speedInfo);speedButton=primary(L10n.s(R.string.msg_03297c6b07),()->runSpeed());l.addView(speedButton,lp(-1,52));speedDialog=new DialogBuilder(this).setTitle(L10n.s(R.string.msg_a554b1e8fe)).setView(l).setNegativeButton(L10n.s(R.string.msg_4ae50d3073),null).create();sheet(speedDialog);}

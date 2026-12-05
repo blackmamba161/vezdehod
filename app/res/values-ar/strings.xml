@@ -481,4 +481,8 @@
     <string name="full_rescan" formatted="false">"اختيار أفضل خادم الآن"</string>
     <string name="full_periodic" formatted="false">"تحقق كل ساعتين"</string>
     <string name="full_explain" formatted="false">"يختار أسرع خادم متاح بمخرج خارج روسيا من جميع الاشتراكات. تُحفظ خيارات الخادم الأساسي والاحتياطي."</string>
+    <string name="probe_services" formatted="false">"فحص Telegram وYouTube"</string>
+    <string name="probe_services_hint" formatted="false">"عند الضغط على رادار خادم واحد، يُفحص أيضًا Telegram وموقع YouTube. لا يتغير المسح الجماعي أو الوضع التلقائي الكامل."</string>
+    <string name="probe_services_busy" formatted="false">"انتظر حتى ينتهي الفحص الحالي."</string>
+    <string name="probe_services_failed" formatted="false">"تعذر بدء فحص هذا الخادم."</string>
 </resources>

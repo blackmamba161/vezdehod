@@ -6732,5 +6732,61 @@
     "de": "Wählt aus allen Abos den schnellsten erreichbaren Server mit Ausgang außerhalb Russlands. Haupt- und Ersatzserver bleiben gespeichert.",
     "ja": "すべての購読からロシア国外に出口がある最速のサーバーを選びます。メインと予備の設定は保持されます。",
     "id": "Memilih server aktif tercepat dari semua langganan dengan lokasi keluar di luar Rusia. Pilihan utama dan cadangan tetap tersimpan."
+  },
+  "probe_services": {
+    "ru": "Проверять Telegram и YouTube",
+    "en": "Check Telegram and YouTube",
+    "zh": "检测 Telegram 和 YouTube",
+    "es": "Comprobar Telegram y YouTube",
+    "hi": "Telegram और YouTube की जाँच करें",
+    "ar": "فحص Telegram وYouTube",
+    "pt": "Testar Telegram e YouTube",
+    "fr": "Tester Telegram et YouTube",
+    "bn": "Telegram ও YouTube পরীক্ষা করুন",
+    "de": "Telegram und YouTube prüfen",
+    "ja": "Telegram と YouTube をチェック",
+    "id": "Periksa Telegram dan YouTube"
+  },
+  "probe_services_hint": {
+    "ru": "При нажатии на радар одного сервера дополнительно проверяется отклик Telegram и сайта YouTube. Массовый замер и «Полный авто» не меняются.",
+    "en": "Tapping a single server’s radar also checks Telegram and the YouTube website. Bulk scans and Full Auto are unchanged.",
+    "zh": "点击单个服务器的雷达时，也会检测 Telegram 和 YouTube 网站。批量检测和全自动模式不变。",
+    "es": "Al tocar el radar de un servidor, también se comprueban Telegram y el sitio web de YouTube. El escaneo masivo y el modo totalmente automático no cambian.",
+    "hi": "किसी एक सर्वर के रडार पर टैप करने से Telegram और YouTube वेबसाइट की भी जाँच होती है। सामूहिक जाँच और पूर्ण ऑटो नहीं बदलते।",
+    "ar": "عند الضغط على رادار خادم واحد، يُفحص أيضًا Telegram وموقع YouTube. لا يتغير المسح الجماعي أو الوضع التلقائي الكامل.",
+    "pt": "Ao tocar no radar de um servidor, o Telegram e o site do YouTube também são testados. A verificação em massa e o modo totalmente automático não mudam.",
+    "fr": "Toucher le radar d’un serveur teste aussi Telegram et le site YouTube. Le test groupé et le mode tout automatique ne changent pas.",
+    "bn": "একটি সার্ভারের রাডারে চাপলে Telegram ও YouTube ওয়েবসাইটও পরীক্ষা করা হয়। একসঙ্গে অনেক সার্ভার পরীক্ষা ও সম্পূর্ণ স্বয়ংক্রিয় মোড অপরিবর্তিত থাকে।",
+    "de": "Beim Antippen des Radars eines Servers werden auch Telegram und die YouTube-Website geprüft. Massentest und Vollautomatik bleiben unverändert.",
+    "ja": "サーバー1台のレーダーをタップすると、Telegram と YouTube のサイトもチェックします。一括チェックと全自動モードは変わりません。",
+    "id": "Mengetuk radar satu server juga memeriksa Telegram dan situs YouTube. Pemindaian massal dan mode otomatis penuh tidak berubah."
+  },
+  "probe_services_busy": {
+    "ru": "Дождись окончания текущей проверки.",
+    "en": "Wait for the current check to finish.",
+    "zh": "请等待当前检测完成。",
+    "es": "Espera a que termine la comprobación actual.",
+    "hi": "मौजूदा जाँच पूरी होने तक प्रतीक्षा करें।",
+    "ar": "انتظر حتى ينتهي الفحص الحالي.",
+    "pt": "Aguarde a conclusão do teste atual.",
+    "fr": "Attendez la fin du test en cours.",
+    "bn": "চলমান পরীক্ষা শেষ হওয়া পর্যন্ত অপেক্ষা করুন।",
+    "de": "Warte, bis die aktuelle Prüfung abgeschlossen ist.",
+    "ja": "現在のチェックが完了するまでお待ちください。",
+    "id": "Tunggu pemeriksaan saat ini selesai."
+  },
+  "probe_services_failed": {
+    "ru": "Не удалось запустить проверку этого сервера.",
+    "en": "Could not start the check for this server.",
+    "zh": "无法启动此服务器的检测。",
+    "es": "No se pudo iniciar la comprobación de este servidor.",
+    "hi": "इस सर्वर की जाँच शुरू नहीं हो सकी।",
+    "ar": "تعذر بدء فحص هذا الخادم.",
+    "pt": "Não foi possível iniciar o teste deste servidor.",
+    "fr": "Impossible de lancer le test de ce serveur.",
+    "bn": "এই সার্ভারের পরীক্ষা শুরু করা যায়নি।",
+    "de": "Die Prüfung dieses Servers konnte nicht gestartet werden.",
+    "ja": "このサーバーのチェックを開始できませんでした。",
+    "id": "Tidak dapat memulai pemeriksaan server ini."
   }
 }

@@ -481,4 +481,8 @@
     <string name="full_rescan" formatted="false">"立即选择最佳服务器"</string>
     <string name="full_periodic" formatted="false">"每两小时检查一次"</string>
     <string name="full_explain" formatted="false">"从所有订阅中选择出口不在俄罗斯且延迟最低的可用服务器。保留主服务器和备用服务器的设置。"</string>
+    <string name="probe_services" formatted="false">"检测 Telegram 和 YouTube"</string>
+    <string name="probe_services_hint" formatted="false">"点击单个服务器的雷达时，也会检测 Telegram 和 YouTube 网站。批量检测和全自动模式不变。"</string>
+    <string name="probe_services_busy" formatted="false">"请等待当前检测完成。"</string>
+    <string name="probe_services_failed" formatted="false">"无法启动此服务器的检测。"</string>
 </resources>

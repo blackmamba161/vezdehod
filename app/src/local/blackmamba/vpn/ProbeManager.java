@@ -1,9 +1,9 @@
 package local.blackmamba.vpn;
 import android.content.Context;import android.net.*;import io.nekohasekai.libbox.*;import org.json.*;import java.io.*;import java.net.*;import java.util.*;import java.util.concurrent.*;import java.util.concurrent.atomic.*;import static local.blackmamba.vpn.Store.*;
-/** A bounded batch independent of the live VPN. Every temporary engine is closed in finally. Up to 16 servers are probed at once with a 5 s budget each (as in other clients): live ones answer in about a second, dead ones never block the rest. */
+/** A bounded batch independent of the live VPN. Batches run up to 16 probes at once. */
 final class ProbeManager {
  static final ProbeManager INSTANCE=new ProbeManager();private final ExecutorService coordinator=Executors.newSingleThreadExecutor();volatile Batch current;volatile Network resultNetwork;volatile String error="";
- static final class Batch {final Map<String,String> errors=new ConcurrentHashMap<>();final Set<String> pending=ConcurrentHashMap.newKeySet();volatile int total;final AtomicInteger completed=new AtomicInteger();final AtomicBoolean canceled=new AtomicBoolean();final Network network;volatile BoxService box;volatile XrayProcesses processes;volatile ExecutorService workers;volatile Configuration.Result built;Batch(int total,Network n){this.total=total;network=n;}}
+ static final class Batch {final Map<String,String> errors=new ConcurrentHashMap<>();final Set<String> pending=ConcurrentHashMap.newKeySet();volatile int total;final AtomicInteger completed=new AtomicInteger();final AtomicBoolean canceled=new AtomicBoolean();final Network network;final java.util.function.Consumer<ServiceProbe.Result> report;int servicePort;String serviceSecret;volatile ServiceProbe.Result serviceResult;volatile BoxService box;volatile XrayProcesses processes;volatile ExecutorService workers;volatile Configuration.Result built;Batch(int total,Network n,java.util.function.Consumer<ServiceProbe.Result> report){this.total=total;network=n;this.report=report;}}
  boolean running(){return current!=null;}boolean pending(String id){Batch b=current;return b!=null&&b.pending.contains(id);}String progress(){Batch b=current;return b==null?"":b.completed.get()+"/"+b.total;}
  synchronized void checkNetwork(Context c){Network next=physical(c);if(resultNetwork!=null&&!resultNetwork.equals(next)){cancel();TunnelService.pings.clear();resultNetwork=next;}}
  synchronized void cancel(){Batch b=current;if(b==null)return;b.canceled.set(true);b.pending.clear();if(b.box!=null)try{b.box.mobileCancel();}catch(Exception ignored){}if(b.workers!=null)b.workers.shutdownNow();}
@@ -19,16 +19,35 @@ final class ProbeManager {
    if(live.network.equals(n)&&!live.canceled.get()){for(int i=0;i<source.length();i++){JSONObject node=source.getJSONObject(i);String id=node.getString("id");if(live.pending.contains(id))continue;queued.put(id,node);live.pending.add(id);live.total++;TunnelService.pings.remove(id);}return;}
    cancel();
   }
-  launch(c,n,source);
+  launch(c,n,source,null);
  }
- private void launch(Context c,Network n,JSONArray source)throws Exception{JSONArray nodes=new JSONArray(source.toString());Batch b=new Batch(nodes.length(),n);for(int i=0;i<nodes.length();i++){String id=nodes.getJSONObject(i).getString("id");b.pending.add(id);TunnelService.pings.remove(id);}error="";resultNetwork=n;current=b;coordinator.execute(()->run(c,b,nodes));}
+ synchronized boolean startWithServices(Context context,JSONObject node,java.util.function.Consumer<ServiceProbe.Result> report)throws Exception{
+  if(current!=null)return false;
+  Context c=context.getApplicationContext();Network n=physical(c);if(n==null)throw new IOException(L10n.s(R.string.msg_f0a50c59fc));
+  launch(c,n,arr(node),report);return true;
+ }
+ private void launch(Context c,Network n,JSONArray source,java.util.function.Consumer<ServiceProbe.Result> report)throws Exception{JSONArray nodes=new JSONArray(source.toString());Batch b=new Batch(nodes.length(),n,report);for(int i=0;i<nodes.length();i++){String id=nodes.getJSONObject(i).getString("id");b.pending.add(id);TunnelService.pings.remove(id);}error="";resultNetwork=n;current=b;coordinator.execute(()->run(c,b,nodes));}
  /** Schedule one node on a running batch. The caller has already counted it in. */
  void submit(Context c,Batch b,JSONObject node){b.workers.submit(()->probe(c,b,node));}
  /** Probe a single node on a live batch; every exit path clears its pending flag. */
- void probe(Context c,Batch b,JSONObject node){String id=node.optString("id");int ping=-1;Configuration.Result built=b.built;try{if(b.canceled.get())return;if(!b.network.equals(physical(c)))throw new IOException("Network changed");b.processes.ensure(id);long deadline=System.currentTimeMillis()+5000;while(!b.canceled.get()){long left=deadline-System.currentTimeMillis();if(left<=0)break;try{ping=b.box.mobileDelayFor(id,(int)Math.min(4500,left));b.errors.remove(id);break;}catch(Exception e){b.errors.put(id,TunnelService.safeError(e));if(!built.groups.containsKey(id)||System.currentTimeMillis()>=deadline)throw e;Thread.sleep(150);}}}catch(Exception problem){b.errors.put(id,TunnelService.safeError(problem));NetworkErrors.record("probe",id,problem.toString());}finally{if(!b.canceled.get()&&b.network.equals(physical(c)))TunnelService.pings.put(id,ping);b.pending.remove(id);b.completed.incrementAndGet();b.processes.release(id);}}
+ void probe(Context c,Batch b,JSONObject node){
+  String id=node.optString("id");int ping=-1;
+  try{
+   if(b.canceled.get())return;if(!b.network.equals(physical(c)))throw new IOException("Network changed");b.processes.ensure(id);
+   try{ping=measurePing(b,id,b.built);}catch(Exception problem){b.errors.put(id,TunnelService.safeError(problem));NetworkErrors.record("probe",id,problem.toString());}
+   if(b.report!=null&&!b.canceled.get()&&b.network.equals(physical(c)))b.serviceResult=ServiceProbe.measure(b.servicePort,b.serviceSecret,ping,b.canceled::get);
+  }catch(Exception problem){b.errors.put(id,TunnelService.safeError(problem));NetworkErrors.record("probe",id,problem.toString());}
+  finally{if(!b.canceled.get()&&b.network.equals(physical(c)))TunnelService.pings.put(id,ping);b.pending.remove(id);b.completed.incrementAndGet();b.processes.release(id);}
+ }
+ private int measurePing(Batch b,String id,Configuration.Result built)throws Exception{
+  long deadline=System.currentTimeMillis()+5000;
+  while(!b.canceled.get()){long left=deadline-System.currentTimeMillis();if(left<=0)break;try{int ping=b.box.mobileDelayFor(id,(int)Math.min(4500,left));b.errors.remove(id);return ping;}catch(Exception e){b.errors.put(id,TunnelService.safeError(e));if(!built.groups.containsKey(id)||System.currentTimeMillis()>=deadline)throw e;Thread.sleep(150);}}
+  return -1;
+ }
  void run(Context c,Batch b,JSONArray nodes){List<ServerSocket> held=new ArrayList<>();File probeCache=new File(c.getCacheDir(),"probe-"+UUID.randomUUID()+".db");try{
   if(b.canceled.get())return;String first=nodes.getJSONObject(0).getString("id"),password=UUID.randomUUID().toString();Map<String,Integer> ports=new HashMap<>();for(int i=0;i<nodes.length();i++){String id=nodes.getJSONObject(i).getString("id");ServerSocket ss=new ServerSocket(0,0,InetAddress.getLoopbackAddress());held.add(ss);ports.put(id,ss.getLocalPort());}
   JSONObject data=obj("servers",nodes,"rules",new JSONArray(),"wifi",first,"cellular",first,"auto",true,"defaultTarget","direct");Configuration.Result built=Configuration.build(data,"wifi",ports,password);JSONObject config=new JSONObject(built.singbox);config.put("inbounds",new JSONArray());config.put("experimental",obj("cache_file",obj("enabled",true,"path",probeCache.getAbsolutePath())));config.put("dns",obj("servers",arr(obj("tag","local","address","local","detour","direct")),"final","local","strategy","prefer_ipv4"));config.put("route",obj("final",first,"auto_detect_interface",true,"default_domain_resolver","local"));
+  if(b.report!=null){ServerSocket local=new ServerSocket(0,0,InetAddress.getByAddress(new byte[]{127,0,0,1}));held.add(local);b.servicePort=local.getLocalPort();b.serviceSecret=UUID.randomUUID().toString();ServiceProbe.configure(config,b.servicePort,b.serviceSecret,first);}
   SetupOptions setup=new SetupOptions();setup.setBasePath(c.getFilesDir().getPath());setup.setWorkingPath(c.getFilesDir().getPath());setup.setTempPath(c.getCacheDir().getPath());setup.setFixAndroidStack(true);Libbox.setup(setup);CoreRuntime.configure(c);
   for(ServerSocket ss:held)ss.close();held.clear();Map<String,String> definitions=new LinkedHashMap<>(built.groups);if(built.xray!=null)definitions.put("__single",XrayBootstrap.runtime(built.xray,b.network));b.processes=new XrayProcesses(c,definitions);b.processes.ensure("__single");b.box=Libbox.newService(config.toString(),new ProbePlatform(c,b.network));b.box.start();if(b.canceled.get())return;
   b.built=built;b.workers=Executors.newFixedThreadPool(Math.min(16,Math.max(4,nodes.length())));for(int i=0;i<nodes.length();i++)submit(c,b,nodes.getJSONObject(i));
@@ -38,6 +57,7 @@ final class ProbeManager {
   if(b.workers!=null)b.workers.shutdownNow();if(b.box!=null)try{b.box.close();}catch(Exception ignored){}if(b.processes!=null)b.processes.close();probeCache.delete();for(ServerSocket ss:held)try{ss.close();}catch(Exception ignored){}b.pending.clear();
   /* Drain the queue: anything tapped during this batch starts now as its own batch. */
   JSONArray next=new JSONArray();Network keep=b.network;synchronized(this){if(current==b)current=null;if(!queued.isEmpty()&&keep!=null&&keep.equals(physical(c))){for(JSONObject node:queued.values())next.put(node);queued.clear();}}
-  if(next.length()>0)try{launch(c,keep,next);}catch(Exception ignored){}
+  if(b.report!=null&&!b.canceled.get()&&keep.equals(physical(c)))b.report.accept(b.serviceResult);
+  if(next.length()>0)try{launch(c,keep,next,null);}catch(Exception ignored){}
  }}
 }

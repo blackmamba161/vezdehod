@@ -1,0 +1,1 @@
+0.2.60 (65): host tests cover enabled-by-default behavior, Telegram frame and nonce validation, YouTube status policy, selected-server routing, and unchanged Full Auto behavior. Service-check preview installed on POCO X6 5G; live service availability varies by server and network and is not certified by these tests.

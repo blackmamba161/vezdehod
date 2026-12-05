@@ -481,4 +481,8 @@
     <string name="full_rescan" formatted="false">"Elegir el mejor servidor ahora"</string>
     <string name="full_periodic" formatted="false">"Comprobar cada 2 horas"</string>
     <string name="full_explain" formatted="false">"Usa el servidor disponible de menor latencia con salida fuera de Rusia entre todas las suscripciones. Se conservan tus servidores principal y de reserva."</string>
+    <string name="probe_services" formatted="false">"Comprobar Telegram y YouTube"</string>
+    <string name="probe_services_hint" formatted="false">"Al tocar el radar de un servidor, también se comprueban Telegram y el sitio web de YouTube. El escaneo masivo y el modo totalmente automático no cambian."</string>
+    <string name="probe_services_busy" formatted="false">"Espera a que termine la comprobación actual."</string>
+    <string name="probe_services_failed" formatted="false">"No se pudo iniciar la comprobación de este servidor."</string>
 </resources>
