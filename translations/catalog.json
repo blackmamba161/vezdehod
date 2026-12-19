@@ -6733,6 +6733,34 @@
     "ja": "すべての購読からロシア国外に出口がある最速のサーバーを選びます。メインと予備の設定は保持されます。",
     "id": "Memilih server aktif tercepat dari semua langganan dengan lokasi keluar di luar Rusia. Pilihan utama dan cadangan tetap tersimpan."
   },
+  "slow_batch_ping": {
+    "ru": "Медленная проверка пинга",
+    "en": "Slow ping scans",
+    "zh": "慢速延迟检测",
+    "es": "Comprobación lenta de ping",
+    "hi": "धीमी पिंग जाँच",
+    "ar": "فحص بطيء لزمن الاستجابة",
+    "pt": "Teste lento de ping",
+    "fr": "Test de ping lent",
+    "bn": "ধীর পিং পরীক্ষা",
+    "de": "Langsamer Ping-Test",
+    "ja": "低速 Ping チェック",
+    "id": "Tes ping lambat"
+  },
+  "slow_batch_ping_hint": {
+    "ru": "При массовом замере и в режиме «Полный авто» серверы проверяются по одному, не чаще раза в секунду.",
+    "en": "Bulk scans and Full Auto check one server at a time, starting at most one check per second.",
+    "zh": "批量检测和全自动模式逐个检查服务器，每秒最多启动一次检测。",
+    "es": "El escaneo masivo y el modo totalmente automático comprueban un servidor a la vez e inician como máximo una comprobación por segundo.",
+    "hi": "सामूहिक जाँच और पूर्ण ऑटो में एक बार में एक सर्वर जाँचा जाता है। हर सेकंड अधिकतम एक जाँच शुरू होती है।",
+    "ar": "يفحص المسح الجماعي والوضع التلقائي الكامل الخوادم واحدًا تلو الآخر، ويبدأ فحصًا واحدًا في الثانية على الأكثر.",
+    "pt": "A verificação em massa e o modo totalmente automático verificam um servidor por vez, iniciando no máximo um teste por segundo.",
+    "fr": "Le test groupé et le mode tout automatique testent un serveur à la fois, à raison d’un lancement par seconde au maximum.",
+    "bn": "একসঙ্গে অনেক সার্ভার পরীক্ষা ও সম্পূর্ণ স্বয়ংক্রিয় মোডে একবারে একটি সার্ভার পরীক্ষা করা হয়। প্রতি সেকেন্ডে সর্বোচ্চ একটি পরীক্ষা শুরু হয়।",
+    "de": "Der Massentest und die Vollautomatik prüfen jeweils einen Server und starten höchstens einen Test pro Sekunde.",
+    "ja": "一括チェックと全自動モードではサーバーを1台ずつ調べ、チェックの開始は1秒に1回までです。",
+    "id": "Pemindaian massal dan mode otomatis penuh memeriksa satu server pada satu waktu, maksimal satu pemeriksaan dimulai per detik."
+  },
   "probe_services": {
     "ru": "Проверять Telegram и YouTube",
     "en": "Check Telegram and YouTube",

@@ -5,6 +5,13 @@ import static local.blackmamba.vpn.Store.*;
 public final class Subscriptions {
  static String decoded(String s){return new String(Base64.decode(s.replace('-','+').replace('_','/'),Base64.DEFAULT),StandardCharsets.UTF_8);}
  static String qp(Uri u,String k,String def){String v=u.getQueryParameter(k);return v==null?def:v;}
+ static String certificatePins(String value){
+  if(value.isEmpty())return "";
+  StringJoiner pins=new StringJoiner(",");for(String entry:value.split(",",-1)){
+   String pin=entry.trim().replace(":","");if(!pin.matches("[0-9a-fA-F]{64}"))throw new IllegalArgumentException("Invalid TLS certificate pin");pins.add(pin.toLowerCase(Locale.ROOT));
+  }
+  return pins.toString();
+ }
  static String id(String s)throws Exception{byte[] b=MessageDigest.getInstance("SHA-256").digest(s.getBytes(StandardCharsets.UTF_8));StringBuilder x=new StringBuilder("n");for(int i=0;i<12;i++)x.append(String.format("%02x",b[i]));return x.toString();}
  public static JSONArray parse(String body,String profile)throws Exception{return SubscriptionFormats.parse(body,profile,Subscriptions::node).nodes;}
 
@@ -22,12 +29,14 @@ public final class Subscriptions {
    }else{
    if(type.equals("vless")){o.put("uuid",info);String flow=qp(u,"flow","");if(!flow.isEmpty())o.put("flow",flow);}else o.put("password",info);
    String sec=qp(u,"security",type.equals("vless")?"none":"tls"),net=qp(u,"type","tcp");
+   String pins=type.equals("vless")&&sec.equals("tls")?certificatePins(qp(u,"pcs",qp(u,"pinnedPeerCertSha256",""))):"";
+   if(!pins.isEmpty()&&!Arrays.asList("tcp","raw","xhttp").contains(net))throw new IllegalArgumentException("Unsupported transport for TLS certificate pin");
    /* REALITY over plain TCP goes through Xray: its REALITY client keeps the post-quantum key share that some providers require, while the sing-box one strips it. */
-   boolean xrayTcp=type.equals("vless")&&net.equals("tcp")&&(sec.equals("reality")||!qp(u,"encryption","none").equals("none"));
+   boolean xrayTcp=type.equals("vless")&&(net.equals("tcp")&&(sec.equals("reality")||!qp(u,"encryption","none").equals("none"))||!pins.isEmpty()&&(net.equals("tcp")||net.equals("raw")));
    if(sec.equals("tls")||sec.equals("reality")){JSONObject tls=obj("enabled",true,"server_name",qp(u,"sni",qp(u,"serverName",host)),"utls",obj("enabled",true,"fingerprint",qp(u,"fp","chrome")));String alpn=qp(u,"alpn","");if(!alpn.isEmpty())tls.put("alpn",new JSONArray(Arrays.asList(alpn.split(","))));if(sec.equals("reality"))tls.put("reality",obj("enabled",true,"public_key",qp(u,"pbk",""),"short_id",qp(u,"sid","")));o.put("tls",tls);}
    if(net.equals("xhttp")||xrayTcp){JSONObject user=obj("id",info,"encryption",qp(u,"encryption","none"));String flow=qp(u,"flow","");if(!flow.isEmpty())user.put("flow",flow);JSONObject settings=obj("address",host,"port",port,"users",arr(user));JSONObject stream=obj("network",net,"security",sec);if(net.equals("xhttp"))stream.put("xhttpSettings",obj("path",qp(u,"path","/"),"host",qp(u,"host",""),"mode",qp(u,"mode","auto")));
     String extra=qp(u,"extra","");if(net.equals("xhttp")&&!extra.isEmpty()){JSONObject ex=new JSONObject(extra),xh=stream.getJSONObject("xhttpSettings");Iterator<String> keys=ex.keys();while(keys.hasNext()){String k=keys.next();xh.put(k,ex.get(k));}}
-    JSONObject tls=obj("serverName",qp(u,"sni",qp(u,"serverName",host)),"fingerprint",qp(u,"fp","chrome"),"allowInsecure",false);String alpn=qp(u,"alpn","");if(!alpn.isEmpty())tls.put("alpn",new JSONArray(Arrays.asList(alpn.split(","))));if(sec.equals("tls"))stream.put("tlsSettings",tls);
+    JSONObject tls=obj("serverName",qp(u,"sni",qp(u,"serverName",host)),"fingerprint",qp(u,"fp","chrome"),"allowInsecure",false);String alpn=qp(u,"alpn","");if(!alpn.isEmpty())tls.put("alpn",new JSONArray(Arrays.asList(alpn.split(","))));if(sec.equals("tls")){if(!pins.isEmpty()){tls.put("pinnedPeerCertSha256",pins);String verifyName=qp(u,"vcn",qp(u,"verifyPeerCertByName",""));if(!verifyName.isEmpty())tls.put("verifyPeerCertByName",verifyName);}stream.put("tlsSettings",tls);}
     if(sec.equals("reality")){stream.remove("tlsSettings");stream.put("realitySettings",obj("serverName",qp(u,"sni",host),"fingerprint",qp(u,"fp","chrome"),"publicKey",qp(u,"pbk",""),"shortId",qp(u,"sid",""),"spiderX",qp(u,"spx","")));}
     o=obj("type",xrayTcp?"xray":"xhttp","xray",obj("protocol","vless","settings",obj("vnext",arr(settings)),"streamSettings",stream));
    }else transport(o,net,qp(u,"path","/"),qp(u,"host",""),qp(u,"serviceName",""));

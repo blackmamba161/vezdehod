@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.62
+
+- Full Auto: a network change now always starts a fresh survey while the current server keeps serving traffic; the route changes only when the survey picks a server. If the survey finds nothing, it repeats after 1 minute, then after 3 minutes, and then follows the regular cooldown.
+- Settings → Connection: new "Slow ping scans" switch, off by default. When on, bulk pings and Full Auto check one server at a time, starting at most one check per second.
+- Subscription import: VLESS links with TLS can now carry pinned certificate hashes (pcs or pinnedPeerCertSha256) over tcp, raw or xhttp. Malformed pins and other transports are rejected.
+
 ## 0.2.61
 
 - Manual Telegram and YouTube checks now run only over mobile data. Wi-Fi and other non-cellular connections use the standard ping without contacting those services. The setting is still on by default.

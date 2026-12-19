@@ -15,8 +15,13 @@ final class FullAutoPolicy {
  static List<String> rank(Map<String,Integer> samples,String current){List<String> ids=new ArrayList<>();for(String id:samples.keySet())if(samples.get(id)>=0)ids.add(id);
   ids.sort(Comparator.<String>comparingInt(samples::get).thenComparing(id->!id.equals(current)).thenComparing(Comparator.naturalOrder()));return ids;}
  long next,incidentAllowed;private int strikes;
- void reset(){next=incidentAllowed=0;strikes=0;}
+ /* A network change always demands one fresh survey, even with a live winner; only the retries that follow an empty result are sped up. */
+ boolean forceSurvey;private int fastRetries;
+ void reset(){next=incidentAllowed=0;strikes=0;forceSurvey=false;fastRetries=0;}
+ void networkChanged(){reset();fastRetries=2;forceSurvey=true;}
+ /** An empty survey: 1 min, then 3 min after a network change, afterwards the regular incident cooldown. */
+ long surveyFailed(long now){long until=fastRetries>0?now+(fastRetries--==2?MINUTE:3*MINUTE):backoff(now);forceSurvey=false;return next=until;}
  long backoff(long now){long delay=Math.min(60,15<<Math.min(2,strikes++))*MINUTE;return incidentAllowed=now+delay;}
- void success(long now){next=now+PERIOD;}
+ void success(long now){next=now+PERIOD;forceSurvey=false;fastRetries=0;}
  void stable(long now){if(now>=incidentAllowed)strikes=0;}
 }

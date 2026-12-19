@@ -1,5 +1,6 @@
 package local.blackmamba.vpn;
 import android.app.*;import android.os.*;import android.content.*;import org.json.*;import java.util.*;
+import java.security.cert.CertificateException;import java.security.cert.X509Certificate;import javax.net.ssl.*;
 /** Portable, opt-in instrumentation; excluded from ordinary release APKs. */
 public class SelfTest extends Instrumentation {
  volatile MainActivity currentActivity;Bundle args;public void onCreate(Bundle b){args=b;start();}
@@ -32,8 +33,170 @@ public class SelfTest extends Instrumentation {
   check(service.directRecovery().remainingSeconds(SystemClock.elapsedRealtime())>0,"Retry countdown expired too early");
   result.putString("result","PASS soft retry before fallback, real direct fallback, scheduled countdown, checking state and next attempt");
  }
+ private void probeCertificateAudit(android.content.Context c,Store store,JSONObject data,Bundle result)throws Exception{
+  if("yes".equals(args.getString("compare"))){
+   String pin="aB".repeat(32),certLink="vless://00000000-0000-4000-8000-000000000001@example.invalid:443?security=tls&pcs=";
+   for(String transport:new String[]{"tcp","raw","xhttp"}){
+    JSONObject tls=probeXrayTls(Subscriptions.node(certLink+pin+"&type="+transport,"probe-fixture"));
+    check(tls!=null&&pin.toLowerCase(Locale.ROOT).equals(tls.optString("pinnedPeerCertSha256"))&&!tls.optBoolean("allowInsecure"),"TLS pin lost during import");
+   }
+   check(probeXrayTls(Subscriptions.node(certLink+"&type=xhttp","probe-fixture")).optString("pinnedPeerCertSha256").isEmpty(),"Pin must be opt-in");
+   try{Subscriptions.node(certLink+"bad&"+"type=xhttp","probe-fixture");throw new AssertionError("Malformed certificate pin accepted");}catch(IllegalArgumentException expected){}
+  }
+  Set<String> wanted=new HashSet<>(Arrays.asList(args.getString("nodes","").split(",")));
+  JSONArray servers=data.getJSONArray("servers"),profiles=data.getJSONArray("profiles");
+  JSONArray before=new JSONArray(),after=new JSONArray();
+  Map<String,Set<String>> targets=new LinkedHashMap<>();
+  for(int i=0;i<servers.length();i++){
+   JSONObject node=servers.getJSONObject(i);String hash=Integer.toHexString(node.getString("id").hashCode());
+   if(wanted.contains(hash))targets.computeIfAbsent(node.getString("profile"),k->new HashSet<>()).add(hash);
+  }
+  Map<String,String> audit=new TreeMap<>();
+  for(Map.Entry<String,Set<String>> target:targets.entrySet()){
+   for(String hash:target.getValue())audit.put(hash,"not-found-in-current-response");
+   try{
+    JSONObject profile=Store.find(profiles,target.getKey());if(profile==null)continue;
+    String body=profile.getString("source");
+    if(profile.optString("type").equals("subscription")){
+     body=SubscriptionDownload.fetch(new java.net.URL(body),profile.optString("userAgent","v2rayNG/1.10"),store.sendsSubscriptionHwid()?c.getNoBackupFilesDir():null,url->(java.net.HttpURLConnection)url.openConnection()).body;
+    }
+    Map<String,String> options=new HashMap<>();
+    JSONArray fresh=SubscriptionFormats.parse(body,target.getKey(),(link,id)->{
+     JSONObject node=Subscriptions.node(link,id);if(node==null)return null;
+     android.net.Uri uri=android.net.Uri.parse(link);
+     boolean insecure=false,verifyName=false;List<String> pins=new ArrayList<>();
+     for(String key:new String[]{"allowInsecure","insecure","skip-cert-verify","allow_insecure","skipCertVerify"}){
+      String value=uri.getQueryParameter(key);insecure|="1".equals(value)||"true".equalsIgnoreCase(value);
+     }
+     for(String key:new String[]{"pinSHA256","pinnedPeerCertSha256","pcs"})if(!Subscriptions.qp(uri,key,"").isEmpty())pins.add(key);
+     for(String key:new String[]{"verifyPeerCertByName","vcn"})verifyName|=!Subscriptions.qp(uri,key,"").isEmpty();
+     options.put(node.getString("id"),"URI insecure="+insecure+" pins="+pins+" verifyName="+verifyName);return node;
+    }).nodes;
+    JSONArray matched=SubscriptionIdentity.retainIds(servers,fresh);
+    for(int i=0;i<matched.length();i++){
+     JSONObject node=matched.getJSONObject(i);String hash=Integer.toHexString(node.getString("id").hashCode());if(!target.getValue().contains(hash))continue;
+     JSONObject old=Store.find(servers,node.getString("id")),tls=probeXrayTls(old),freshTls=probeXrayTls(node);
+     String protocol=old.optString("protocol");if(!Arrays.asList("vless","vmess","trojan","hysteria2","hy2").contains(protocol))protocol="other";
+     audit.put(hash,options.getOrDefault(fresh.getJSONObject(i).getString("id"),"structured-config")+" protocol="+protocol+" savedPin="+(tls!=null&&!tls.optString("pinnedPeerCertSha256").isEmpty())+" freshPin="+(freshTls!=null&&!freshTls.optString("pinnedPeerCertSha256").isEmpty()));
+     before.put(old);after.put(node);
+    }
+   }catch(Exception ignored){for(String hash:target.getValue())audit.put(hash,"fetch-or-parse-failed");}
+  }
+  result.putString("result","Matched saved nodes="+targets.values().stream().mapToInt(Set::size).sum()+" of "+wanted.size()+"; "+audit);
+  if("yes".equals(args.getString("compare"))){
+   check(before.length()==wanted.size(),"Not all targeted nodes were available for the A/B probe");
+   result.putString("before",probeCertificateBatch(c,before).toString());result.putString("after",probeCertificateBatch(c,after).toString());
+  }
+  if("yes".equals(args.getString("paths"))){
+   check(after.length()==wanted.size(),"Not all targeted nodes were available for the path probe");
+   result.putString("paths",probeXrayPaths(c,after).toString());
+  }
+ }
+ private static JSONObject probeXrayTls(JSONObject node){
+  JSONObject outbound=node.optJSONObject("outbound"),xray=outbound==null?null:outbound.optJSONObject("xray"),stream=xray==null?null:xray.optJSONObject("streamSettings");
+  return stream==null?null:stream.optJSONObject("tlsSettings");
+ }
+ private Map<String,Integer> probeCertificateBatch(android.content.Context c,JSONArray nodes)throws Exception{
+  ProbeManager.INSTANCE.start(c,nodes);long deadline=SystemClock.elapsedRealtime()+45000;
+  try{
+   while(ProbeManager.INSTANCE.running()&&SystemClock.elapsedRealtime()<deadline)Thread.sleep(100);
+   check(!ProbeManager.INSTANCE.running()&&ProbeManager.INSTANCE.error.isEmpty(),"Batch could not complete");
+   Map<String,Integer> results=new TreeMap<>();for(int i=0;i<nodes.length();i++){
+    String id=nodes.getJSONObject(i).getString("id");results.put(Integer.toHexString(id.hashCode()),TunnelService.pings.getOrDefault(id,-1));
+   }
+   return results;
+  }finally{if(ProbeManager.INSTANCE.running())ProbeManager.INSTANCE.cancel();}
+ }
+ private Map<String,String> probeXrayPaths(Context c,JSONArray nodes)throws Exception{
+  android.net.Network network=ProbeManager.physical(c);check(network!=null,"No physical network");
+  String password=UUID.randomUUID().toString(),first=nodes.getJSONObject(0).getString("id");
+  Map<String,Integer> ports=new HashMap<>();List<java.net.ServerSocket> held=new ArrayList<>();
+  Configuration.Result config;
+  try{
+   for(int i=0;i<nodes.length();i++){
+    java.net.ServerSocket socket=new java.net.ServerSocket(0,0,java.net.InetAddress.getByName("127.0.0.1"));held.add(socket);ports.put(nodes.getJSONObject(i).getString("id"),socket.getLocalPort());
+   }
+   config=Configuration.build(Store.obj("servers",nodes,"rules",new JSONArray(),"wifi",first,"cellular",first,"auto",true,"defaultTarget","direct"),"wifi",ports,password);
+  }finally{for(java.net.ServerSocket socket:held)socket.close();}
+  Map<String,String> definitions=new HashMap<>(config.groups);if(config.xray!=null)definitions.put("__single",XrayBootstrap.runtime(config.xray,network));
+  java.util.concurrent.ExecutorService pool=java.util.concurrent.Executors.newFixedThreadPool(Math.min(nodes.length(),6));
+  try(XrayProcesses processes=new XrayProcesses(c,definitions,true)){
+   processes.ensure("__single");Map<String,java.util.concurrent.Future<String>> pending=new TreeMap<>();
+   for(int i=0;i<nodes.length();i++){
+    JSONObject node=nodes.getJSONObject(i);String id=node.getString("id");
+    pending.put(Integer.toHexString(id.hashCode()),pool.submit(()->{
+     processes.ensure(id);int port=ports.get(id);
+     return "proxy="+probeProxyTls(network,node)+" website="+probeWebPath(port,password,"www.gstatic.com","/generate_204",true)+" http="+probeWebPath(port,password,"www.gstatic.com","/generate_204",false);
+    }));
+   }
+   Map<String,String> result=new TreeMap<>();for(var item:pending.entrySet())try{result.put(item.getKey(),item.getValue().get(26,java.util.concurrent.TimeUnit.SECONDS));}catch(Exception ignored){result.put(item.getKey(),"path-probe-failed");}return result;
+  }finally{pool.shutdownNow();}
+ }
+ private static String probeProxyTls(android.net.Network network,JSONObject node){
+  JSONObject xray=node.optJSONObject("outbound").optJSONObject("xray"),settings=xray==null?null:xray.optJSONObject("settings");JSONArray entries=settings==null?null:settings.optJSONArray("vnext");JSONObject remote=entries==null?null:entries.optJSONObject(0);
+  JSONObject tls=probeXrayTls(node);if(remote==null||tls==null)return "n/a";
+  String transport=xray.optJSONObject("streamSettings").optString("network");JSONArray configured=tls.optJSONArray("alpn");
+  if("xhttp".equals(transport)&&configured!=null&&configured.length()==1&&"h3".equals(configured.optString(0)))return "quic-not-tested";
+  String stage="tcp";DirectPinTrust trust=null;
+  try(java.net.Socket socket=network.getSocketFactory().createSocket()){
+   String host=remote.getString("address"),sni=tls.optString("serverName",host);int port=remote.getInt("port");
+   socket.connect(new java.net.InetSocketAddress(network.getByName(host),port),2500);socket.setSoTimeout(3500);stage="tls";
+   String pins=tls.optString("pinnedPeerCertSha256");SSLSocketFactory factory=(SSLSocketFactory)SSLSocketFactory.getDefault();
+   if(!pins.isEmpty()){trust=new DirectPinTrust(pins);SSLContext ssl=SSLContext.getInstance("TLS");ssl.init(null,new TrustManager[]{trust},null);factory=ssl.getSocketFactory();}
+   try(SSLSocket secure=(SSLSocket)factory.createSocket(socket,sni,port,true)){
+    SSLParameters params=secure.getSSLParameters();if(trust==null)params.setEndpointIdentificationAlgorithm("HTTPS");
+    if(configured!=null&&configured.length()>0){String[] protocols=new String[configured.length()];for(int i=0;i<protocols.length;i++)protocols[i]=configured.getString(i);params.setApplicationProtocols(protocols);}
+    else if("xhttp".equals(transport))params.setApplicationProtocols(new String[]{"h2","http/1.1"});
+    secure.setSSLParameters(params);secure.startHandshake();String alpn=secure.getApplicationProtocol();
+    return "tls-ok/"+("h2".equals(alpn)||"http/1.1".equals(alpn)?alpn:"other-or-none")+(trust==null?"":"/leaf-pin");
+   }
+  }catch(java.net.SocketTimeoutException e){return stage+"-timeout";}catch(SSLException e){return trust!=null&&!trust.result.isEmpty()?"tls-"+trust.result:"tls-rejected";}catch(Exception e){return stage+"-failed";}
+ }
+ private static final class DirectPinTrust implements X509TrustManager{
+  private final Set<String> pins;String result="";
+  DirectPinTrust(String pins){this.pins=new HashSet<>(Arrays.asList(pins.split(",")));}
+  public X509Certificate[] getAcceptedIssuers(){return new X509Certificate[0];}
+  public void checkClientTrusted(X509Certificate[] chain,String auth)throws CertificateException{throw new CertificateException();}
+  public void checkServerTrusted(X509Certificate[] chain,String auth)throws CertificateException{
+   try{
+    java.security.MessageDigest sha=java.security.MessageDigest.getInstance("SHA-256");
+    for(int i=0;i<chain.length;i++){
+     StringBuilder hex=new StringBuilder();for(byte b:sha.digest(chain[i].getEncoded())){hex.append(Character.forDigit((b&255)>>>4,16)).append(Character.forDigit(b&15,16));}
+     if(!pins.contains(hex.toString()))continue;
+     if(i==0){result="pin-matched-handshake-rejected";return;}
+     if(chain[i].getBasicConstraints()>=0){result="ca-pin-not-tested";break;}
+    }
+   }catch(java.security.GeneralSecurityException e){throw new CertificateException();}
+   if(result.isEmpty())result="pin-mismatch";throw new CertificateException();
+  }
+ }
+ private static String probeWebPath(int proxyPort,String password,String host,String path,boolean tls){
+  String stage="socks";
+  try(java.net.Socket socket=new java.net.Socket()){
+   socket.connect(new java.net.InetSocketAddress("127.0.0.1",proxyPort),1500);socket.setSoTimeout(3500);
+   java.io.DataInputStream in=new java.io.DataInputStream(socket.getInputStream());java.io.DataOutputStream out=new java.io.DataOutputStream(socket.getOutputStream());
+   out.write(new byte[]{5,1,2});if(in.readUnsignedByte()!=5||in.readUnsignedByte()!=2)return "socks-auth-method";
+   out.write(new byte[]{1,3,'v','p','n',(byte)password.length()});out.writeBytes(password);if(in.readUnsignedByte()!=1||in.readUnsignedByte()!=0)return "socks-auth-rejected";
+   out.write(new byte[]{5,1,0,3,(byte)host.length()});out.writeBytes(host);out.writeShort(tls?443:80);
+   if(in.readUnsignedByte()!=5)return "socks-invalid-reply";int reply=in.readUnsignedByte();if(reply!=0)return "socks-reply-"+reply;
+   in.readUnsignedByte();int atyp=in.readUnsignedByte();int size=atyp==1?4:atyp==4?16:atyp==3?in.readUnsignedByte():0;if(size==0)return "socks-invalid-address";in.readFully(new byte[size+2]);
+   if(!tls){stage="http";return probeHttpStatus(socket,host,path);}
+   stage="tls";
+   javax.net.ssl.SSLSocketFactory factory=(javax.net.ssl.SSLSocketFactory)javax.net.ssl.SSLSocketFactory.getDefault();
+   try(javax.net.ssl.SSLSocket secure=(javax.net.ssl.SSLSocket)factory.createSocket(socket,host,443,true)){
+    javax.net.ssl.SSLParameters params=secure.getSSLParameters();params.setEndpointIdentificationAlgorithm("HTTPS");secure.setSSLParameters(params);secure.startHandshake();
+    stage="http";return probeHttpStatus(secure,host,path);
+   }
+  }catch(java.net.SocketTimeoutException e){return stage+"-timeout";}catch(javax.net.ssl.SSLException e){return stage+"-failed";}catch(java.io.EOFException e){return stage+"-eof";}catch(Exception e){return stage+"-failed";}
+ }
+ private static String probeHttpStatus(java.net.Socket socket,String host,String path)throws java.io.IOException{
+  socket.getOutputStream().write(("GET "+path+" HTTP/1.1\r\nHost: "+host+"\r\nConnection: close\r\n\r\n").getBytes(java.nio.charset.StandardCharsets.US_ASCII));
+  StringBuilder line=new StringBuilder();for(int i=0;i<96;i++){int b=socket.getInputStream().read();if(b==-1)throw new java.io.EOFException();if(b=='\r'||b=='\n')break;line.append((char)b);}
+  java.util.regex.Matcher status=java.util.regex.Pattern.compile("^HTTP/1\\.[01] ([0-9]{3})(?: |$)").matcher(line);return status.find()?status.group(1):"http-invalid-response";
+ }
  public void onStart(){Bundle r=new Bundle();try{android.content.Context c=getTargetContext();Store s=Store.get(c);JSONObject data=s.snapshot();String mode=args==null?"ui":args.getString("mode","ui");
-  if(mode.equals("theme-020")){themeQuality(c,s,r);}
+  if(mode.equals("probe-cert-audit")){probeCertificateAudit(c,s,data,r);}
+  else if(mode.equals("theme-020")){themeQuality(c,s,r);}
   else if(mode.equals("full-auto-live")){
    JSONObject original=s.data;
    try{

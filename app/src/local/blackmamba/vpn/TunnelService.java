@@ -17,25 +17,26 @@ public class TunnelService extends VpnService implements PlatformInterface {
  void applyFullMode(){try{worker.execute(()->{if(wanted&&!isStopping()&&fullMode!=Store.get(this).data.optBoolean(FullAutoPolicy.KEY))startCore(true);});}catch(RejectedExecutionException ignored){}}
  void rescan(){try{worker.execute(()->{if(wanted&&!isStopping()&&fullMode&&box!=null&&underlying!=null&&survey==null)launchSurvey();});}catch(RejectedExecutionException ignored){}}
  private void cancelSurvey(){FullAutoSurvey old=survey;if(old!=null)old.cancelled=true;survey=null;}
- private void fullNetworkChanged(){cancelSurvey();checkingHealth=false;deadChecks=0;lastHealth=0;steadyChecks=0;revalidateExit=true;epoch++;cancelDelays();pings.clear();}
+ /* The winner keeps serving while the survey the new network demands runs; only its result replaces the route. */
+ private void fullNetworkChanged(){cancelSurvey();checkingHealth=false;deadChecks=0;lastHealth=0;steadyChecks=0;revalidateExit=true;epoch++;cancelDelays();pings.clear();fullPolicy.networkChanged();}
  private void launchSurvey(){
   if(survey!=null||underlying==null||!wanted||isStopping()||!Store.get(this).data.optBoolean(FullAutoPolicy.KEY))return;
   final FullAutoSurvey run;try{run=new FullAutoSurvey(Store.get(this).data.getJSONArray("servers"));}catch(Exception e){fail(e);return;}
   final BoxService engine=box;final XrayProcesses runtime=groups;final Network net=underlying;final long generation=epoch;
-  final String current=fullWinner,secret=password;final int port=exitPort;
+  final String current=fullWinner,secret=password;final int port=exitPort;final boolean slow=Store.get(this).data.optBoolean(Preferences.SLOW_BATCH_PING);
   survey=run;if(recovery!=null)recovery=VpnRecovery.CHECKING;
   fullSurveys.execute(()->{
    String best=null;try{best=run.run(new FullAutoSurvey.Engine(){
     public int ping(String id)throws Exception{if(run.cancelled)return -1;runtime.borrow(id);try{return run.cancelled?-1:engine.mobileDelayFor(id,4500);}finally{runtime.giveBack(id);}}
     public String country(String id)throws Exception{if(run.cancelled)return "";runtime.borrow(id);try{return run.cancelled?"":FullAutoExit.country(port,id,secret);}finally{runtime.giveBack(id);}}
-   },current);}catch(Exception e){NetworkErrors.record("auto-scan","",e.toString());}
+   },current,slow);}catch(Exception e){NetworkErrors.record("auto-scan","",e.toString());}
    final String winner=best;try{worker.execute(()->{
     if(survey!=run)return;survey=null;
     if(run.cancelled||!wanted||isStopping()||box!=engine||epoch!=generation||!net.equals(underlying)||!Store.get(this).data.optBoolean(FullAutoPolicy.KEY))return;
     if(!net.equals(ProbeManager.physical(this))){scheduleNetwork();return;}
     pings.putAll(run.samples);long now=SystemClock.elapsedRealtime();
     try{
-     if(winner==null){fullUnavailable(now);return;}
+     if(winner==null){fullUnavailable(now,true);return;}
      if(!winner.equals(server)){runtime.borrow(winner);try{engine.mobileSelect(winner);}catch(Exception e){runtime.giveBack(winner);throw e;}runtime.giveBack(server);}
      server=primary=fullWinner=winner;deadChecks=errorChecks=0;revalidateExit=false;recovery=null;lastHealth=now;fullPolicy.success(now);
      connectionResult(run.samples.get(winner));notifyStatus(label());
@@ -43,8 +44,10 @@ public class TunnelService extends VpnService implements PlatformInterface {
    });}catch(RejectedExecutionException ignored){}
   });
  }
- private void fullUnavailable(long now){
-  String previous=server;fullWinner="";lastPing=-1;deadChecks=0;fullPolicy.next=now<fullPolicy.incidentAllowed?fullPolicy.incidentAllowed:fullPolicy.backoff(now);
+ private void fullUnavailable(long now){fullUnavailable(now,false);}
+ /* An empty survey retries quickly after a network change; a dead winner keeps the regular cooldown. */
+ private void fullUnavailable(long now,boolean emptySurvey){
+  String previous=server;fullWinner="";lastPing=-1;deadChecks=0;fullPolicy.next=emptySurvey?fullPolicy.surveyFailed(now):now<fullPolicy.incidentAllowed?fullPolicy.incidentAllowed:fullPolicy.backoff(now);
   if(Store.get(this).data.optBoolean("failOpen",true)){
    if(!server.equals("direct"))failOpen(box);
    if(server.equals("direct")){groups.giveBack(previous);recovery=VpnRecovery.until(now,fullPolicy.next);}
@@ -53,6 +56,7 @@ public class TunnelService extends VpnService implements PlatformInterface {
  private void maintainFull(long now){
   if(underlying==null||survey!=null||checkingHealth)return;
   if(fullWinner.isEmpty()){if(now>=fullPolicy.next)launchSurvey();return;}
+  if(fullPolicy.forceSurvey){launchSurvey();return;}
   if(!revalidateExit&&fullPolicy.next!=0&&now>=fullPolicy.next&&Store.get(this).data.optBoolean(FullAutoPolicy.PERIODIC,true)){launchSurvey();return;}
   long interval=deadChecks>0?10000:steadyChecks>=7?300000:steadyChecks>=4?120000:steadyChecks>=2?60000:30000;
   if(lastHealth!=0&&now-lastHealth<interval&&(now-lastHealth<10000||NetworkErrors.failures(now,10000)<6))return;
@@ -128,7 +132,7 @@ public class TunnelService extends VpnService implements PlatformInterface {
   if(direct!=null)n.setContentTitle(L10n.s(R.string.connection_temporary_unavailable)).setContentText(L10n.s(R.string.connection_direct)).setShowWhen(false);
   startForeground(1,n.build());
  }
- void scheduleNetwork(){if(!networkQueued.compareAndSet(false,true))return;try{worker.execute(()->{networkQueued.set(false);if(!wanted)return;try{Network previous=underlying;updateNetwork();boolean changed=!Objects.equals(previous,underlying);if(fullMode&&changed){fullNetworkChanged();if(fullWinner.isEmpty())fullPolicy.next=0;}if(box!=null){if(coreIpv6!=effectiveIpv6()||(xray!=null&&underlying!=null&&!Objects.equals(previous,underlying))){EventLog.add(this,L10n.s(R.string.msg_683f4493ca));startCore(true);return;}if(fullMode){if(changed){box.resetNetwork();status=underlying==null?"waiting":server.equals("direct")?"connected":"connecting";notifyStatus(currentStatusText());}return;}String selected=Store.get(this).selected(network);if(!Objects.equals(previous,underlying)||!selected.equals(primary)){epoch++;cancelDelays();pings.clear();primary=selected;deadChecks=0;recovery=null;if(groups!=null)groups.ensure(selected);box.mobileSelect(selected);server=selected;health=L10n.s(R.string.msg_5f496335d3);lastPing=-1;failover.reset();checkingHealth=false;lastHealth=0;status=underlying==null?"waiting":"connecting";error="";box.resetNetwork();lastTime=0;EventLog.add(this,L10n.s(R.string.msg_b3be92a610)+(network.equals("wifi")?"Wi-Fi":L10n.s(R.string.msg_9dfa170d49)));}if(underlying!=null){if(status.equals("waiting")){status="connecting";lastHealth=0;}notifyStatus(currentStatusText());}else{status="waiting";health=L10n.s(R.string.msg_f0a50c59fc);notifyStatus(L10n.s(R.string.msg_a6ee13c1ee));}}}catch(Exception e){fail(e);}});}catch(RejectedExecutionException ignored){networkQueued.set(false);}}
+ void scheduleNetwork(){if(!networkQueued.compareAndSet(false,true))return;try{worker.execute(()->{networkQueued.set(false);if(!wanted)return;try{Network previous=underlying;updateNetwork();boolean changed=!Objects.equals(previous,underlying);if(fullMode&&changed)fullNetworkChanged();if(box!=null){if(coreIpv6!=effectiveIpv6()||(xray!=null&&underlying!=null&&!Objects.equals(previous,underlying))){EventLog.add(this,L10n.s(R.string.msg_683f4493ca));startCore(true);return;}if(fullMode){if(changed){box.resetNetwork();status=underlying==null?"waiting":server.equals("direct")?"connected":"connecting";notifyStatus(currentStatusText());}return;}String selected=Store.get(this).selected(network);if(!Objects.equals(previous,underlying)||!selected.equals(primary)){epoch++;cancelDelays();pings.clear();primary=selected;deadChecks=0;recovery=null;if(groups!=null)groups.ensure(selected);box.mobileSelect(selected);server=selected;health=L10n.s(R.string.msg_5f496335d3);lastPing=-1;failover.reset();checkingHealth=false;lastHealth=0;status=underlying==null?"waiting":"connecting";error="";box.resetNetwork();lastTime=0;EventLog.add(this,L10n.s(R.string.msg_b3be92a610)+(network.equals("wifi")?"Wi-Fi":L10n.s(R.string.msg_9dfa170d49)));}if(underlying!=null){if(status.equals("waiting")){status="connecting";lastHealth=0;}notifyStatus(currentStatusText());}else{status="waiting";health=L10n.s(R.string.msg_f0a50c59fc);notifyStatus(L10n.s(R.string.msg_a6ee13c1ee));}}}catch(Exception e){fail(e);}});}catch(RejectedExecutionException ignored){networkQueued.set(false);}}
  void updateNetwork() throws Exception {Network best=null;int bestScore=-1;for(Network n:cm.getAllNetworks()){NetworkCapabilities c=cm.getNetworkCapabilities(n);if(c==null||!c.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)||c.hasTransport(NetworkCapabilities.TRANSPORT_VPN))continue;int score=(c.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)?100:0)+(c.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)?20:10);if(score>bestScore){bestScore=score;best=n;}}Network previous=underlying;underlying=best;if(best!=null){NetworkCapabilities c=cm.getNetworkCapabilities(best);network=c!=null&&c.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)?"cellular":"wifi";}if(!Objects.equals(previous,best))setUnderlyingNetworks(best==null?null:new Network[]{best});updateListener();}
  // Only advertise IPv6 to clients when the underlying network can route it.
  // Otherwise gVisor accepts the TCP handshake before the direct IPv6 dial fails,

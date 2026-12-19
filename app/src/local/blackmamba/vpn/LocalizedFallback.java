@@ -482,6 +482,8 @@ case R.string.full_auto:return "Полный авто";
 case R.string.full_rescan:return "Выбрать лучший сервер сейчас";
 case R.string.full_periodic:return "Плановая проверка каждые 2 часа";
 case R.string.full_explain:return "Используется самый быстрый доступный сервер с выходом вне России из всех подписок. Настройки основного и резервного серверов сохранены.";
+case R.string.slow_batch_ping:return "Медленная проверка пинга";
+case R.string.slow_batch_ping_hint:return "При массовом замере и в режиме «Полный авто» серверы проверяются по одному, не чаще раза в секунду.";
 case R.string.probe_services:return "Проверять Telegram и YouTube";
 case R.string.probe_services_hint:return "Только через мобильную сеть: нажатие на радар одного сервера дополнительно проверяет Telegram и сайт YouTube. На Wi-Fi — обычный пинг.";
 case R.string.probe_services_busy:return "Дождись окончания текущей проверки.";

@@ -481,6 +481,8 @@
     <string name="full_rescan" formatted="false">"Pilih server terbaik sekarang"</string>
     <string name="full_periodic" formatted="false">"Periksa setiap 2 jam"</string>
     <string name="full_explain" formatted="false">"Memilih server aktif tercepat dari semua langganan dengan lokasi keluar di luar Rusia. Pilihan utama dan cadangan tetap tersimpan."</string>
+    <string name="slow_batch_ping" formatted="false">"Tes ping lambat"</string>
+    <string name="slow_batch_ping_hint" formatted="false">"Pemindaian massal dan mode otomatis penuh memeriksa satu server pada satu waktu, maksimal satu pemeriksaan dimulai per detik."</string>
     <string name="probe_services" formatted="false">"Periksa Telegram dan YouTube"</string>
     <string name="probe_services_hint" formatted="false">"Hanya saat memakai data seluler, mengetuk radar server juga memeriksa Telegram dan situs YouTube. Di Wi-Fi hanya ping biasa yang dijalankan."</string>
     <string name="probe_services_busy" formatted="false">"Tunggu pemeriksaan saat ini selesai."</string>

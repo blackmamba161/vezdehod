@@ -481,6 +481,8 @@
     <string name="full_rescan" formatted="false">"Jetzt besten Server wählen"</string>
     <string name="full_periodic" formatted="false">"Alle 2 Stunden prüfen"</string>
     <string name="full_explain" formatted="false">"Wählt aus allen Abos den schnellsten erreichbaren Server mit Ausgang außerhalb Russlands. Haupt- und Ersatzserver bleiben gespeichert."</string>
+    <string name="slow_batch_ping" formatted="false">"Langsamer Ping-Test"</string>
+    <string name="slow_batch_ping_hint" formatted="false">"Der Massentest und die Vollautomatik prüfen jeweils einen Server und starten höchstens einen Test pro Sekunde."</string>
     <string name="probe_services" formatted="false">"Telegram und YouTube prüfen"</string>
     <string name="probe_services_hint" formatted="false">"Nur über Mobilfunk prüft das Antippen des Radars eines Servers auch Telegram und die YouTube-Website. Im WLAN läuft nur der normale Ping-Test."</string>
     <string name="probe_services_busy" formatted="false">"Warte, bis die aktuelle Prüfung abgeschlossen ist."</string>

@@ -481,6 +481,8 @@
     <string name="full_rescan" formatted="false">"Find the best server now"</string>
     <string name="full_periodic" formatted="false">"Check every 2 hours"</string>
     <string name="full_explain" formatted="false">"Uses the fastest available server with an exit outside Russia across all subscriptions. Your primary and backup choices are preserved."</string>
+    <string name="slow_batch_ping" formatted="false">"Slow ping scans"</string>
+    <string name="slow_batch_ping_hint" formatted="false">"Bulk scans and Full Auto check one server at a time, starting at most one check per second."</string>
     <string name="probe_services" formatted="false">"Check Telegram and YouTube"</string>
     <string name="probe_services_hint" formatted="false">"On mobile data only, tapping a single server’s radar also checks Telegram and the YouTube website. On Wi-Fi it only runs the standard ping."</string>
     <string name="probe_services_busy" formatted="false">"Wait for the current check to finish."</string>
