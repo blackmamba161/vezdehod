@@ -17,6 +17,9 @@ public class TunnelService extends VpnService implements PlatformInterface {
  void applyFullMode(){try{worker.execute(()->{if(wanted&&!isStopping()&&fullMode!=Store.get(this).data.optBoolean(FullAutoPolicy.KEY))startCore(true);});}catch(RejectedExecutionException ignored){}}
  void rescan(){try{worker.execute(()->{if(wanted&&!isStopping()&&fullMode&&box!=null&&underlying!=null&&survey==null)launchSurvey();});}catch(RejectedExecutionException ignored){}}
  private void cancelSurvey(){FullAutoSurvey old=survey;if(old!=null)old.cancelled=true;survey=null;}
+ private String notifiedSurvey="";
+ /* The shade follows the survey counter like the round button and returns to the normal status when the survey ends. */
+ void surveyNotification(){if(!wanted||isStopping())return;String now=survey==null?"":surveyProgress();if(now.equals(notifiedSurvey))return;notifiedSurvey=now;notifyStatus(currentStatusText());}
  /* The winner keeps serving while the survey the new network demands runs; only its result replaces the route. */
  private void fullNetworkChanged(){cancelSurvey();checkingHealth=false;deadChecks=0;lastHealth=0;steadyChecks=0;revalidateExit=true;epoch++;cancelDelays();pings.clear();fullPolicy.networkChanged();}
  private void launchSurvey(){
@@ -24,7 +27,7 @@ public class TunnelService extends VpnService implements PlatformInterface {
   final FullAutoSurvey run;try{run=new FullAutoSurvey(Store.get(this).data.getJSONArray("servers"));}catch(Exception e){fail(e);return;}
   final BoxService engine=box;final XrayProcesses runtime=groups;final Network net=underlying;final long generation=epoch;
   final String current=fullWinner,secret=password;final int port=exitPort;final boolean slow=Store.get(this).data.optBoolean(Preferences.SLOW_BATCH_PING);
-  survey=run;if(recovery!=null)recovery=VpnRecovery.CHECKING;
+  survey=run;if(recovery!=null)recovery=VpnRecovery.CHECKING;notifiedSurvey="";surveyNotification();
   fullSurveys.execute(()->{
    String best=null;try{best=run.run(new FullAutoSurvey.Engine(){
     public int ping(String id)throws Exception{if(run.cancelled)return -1;runtime.borrow(id);try{return run.cancelled?-1:engine.mobileDelayFor(id,4500);}finally{runtime.giveBack(id);}}
@@ -102,7 +105,7 @@ public class TunnelService extends VpnService implements PlatformInterface {
    if(wanted||isStopping())return;wanted=true;if(isStopping()){wanted=false;return;}
    try{
     if(!registered){cm.registerNetworkCallback(new NetworkRequest.Builder().addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET).addCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN).build(),callback);registered=true;}
-    updateNetwork();if(bare){startBareTun();return;}startCore();
+    updateNetwork();if(bare){startBareTun();return;}startCore();if(wake)fullPolicy.resumed();
     if(wanted){refresh=loop();armWake();}
    }catch(Exception e){if(wanted)fail(e);}
   });
@@ -125,7 +128,8 @@ public class TunnelService extends VpnService implements PlatformInterface {
   case "retrying"->L10n.s(R.string.connection_retry_pending);case "error"->L10n.s(R.string.msg_4ec4a7927c);
   default->L10n.s(R.string.msg_aa409ed202);
  };}
- void notifyStatus(String text){
+ /* While a survey runs the shade carries the same counter as the round button on the home screen. */
+ void notifyStatus(String text){if(survey!=null)text=L10n.s(R.string.connection_recovery_checking)+" · "+surveyProgress();
   Intent open=new Intent(this,MainActivity.class);PendingIntent pi=PendingIntent.getActivity(this,0,open,PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);
   PendingIntent stop=PendingIntent.getService(this,1,new Intent(this,TunnelService.class).setAction("stop"),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);
   Notification.Builder n=new Notification.Builder(this,"vpn").setSmallIcon(R.drawable.ic_vpn).setColor(0xff39aaf8).setContentTitle(L10n.s(R.string.app_name)).setContentText(text).setContentIntent(pi).setSound(null).setOngoing(true).setOnlyAlertOnce(true).addAction(new Notification.Action.Builder(null,L10n.s(R.string.msg_94d07a2171),stop).build());
@@ -217,7 +221,7 @@ public class TunnelService extends VpnService implements PlatformInterface {
  static boolean freezerVendor(){String v=(Build.MANUFACTURER+" "+Build.BRAND).toLowerCase(java.util.Locale.ROOT);for(String s:new String[]{"tecno","infinix","itel","xiaomi","redmi","poco","huawei","honor","oppo","realme","vivo","iqoo","meizu","oneplus"})if(v.contains(s))return true;return false;}
  void armWake(){if(!wanted||isStopping()||!freezerVendor())return;try{AlarmManager am=getSystemService(AlarmManager.class);PendingIntent pi=PendingIntent.getService(this,2,new Intent(this,TunnelService.class).setAction("wake"),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);long at=SystemClock.elapsedRealtime()+45000;if(Build.VERSION.SDK_INT<31||am.canScheduleExactAlarms())am.setExactAndAllowWhileIdle(AlarmManager.ELAPSED_REALTIME_WAKEUP,at,pi);else am.setAndAllowWhileIdle(AlarmManager.ELAPSED_REALTIME_WAKEUP,at,pi);}catch(Exception e){NetworkErrors.record("wake",server,e.toString());}}
  void cancelWake(){try{getSystemService(AlarmManager.class).cancel(PendingIntent.getService(this,2,new Intent(this,TunnelService.class).setAction("wake"),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT));}catch(Exception ignored){}}
- ScheduledFuture<?> loop(){ScheduledFuture<?> previous=refresh;if(previous!=null)previous.cancel(false);heartbeat.set(SystemClock.elapsedRealtime());return worker.scheduleWithFixedDelay(()->{try{stats();autoRefresh();maintenance();brownOut();}catch(Throwable t){android.util.Log.w(STOP_LOG,"maintenance loop error: "+t);}finally{heartbeat.set(SystemClock.elapsedRealtime());}},1,1,TimeUnit.SECONDS);}
+ ScheduledFuture<?> loop(){ScheduledFuture<?> previous=refresh;if(previous!=null)previous.cancel(false);heartbeat.set(SystemClock.elapsedRealtime());return worker.scheduleWithFixedDelay(()->{try{surveyNotification();stats();autoRefresh();maintenance();brownOut();}catch(Throwable t){android.util.Log.w(STOP_LOG,"maintenance loop error: "+t);}finally{heartbeat.set(SystemClock.elapsedRealtime());}},1,1,TimeUnit.SECONDS);}
  /** The serialized worker can wedge inside a native engine call or a vendor VPN binder call: abandon the thread, never the service. */
  void checkWorker(){
   if(shutdownComplete)return;final long now=SystemClock.elapsedRealtime();

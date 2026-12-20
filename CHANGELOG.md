@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.64
+
+- Notification shade: while a Full Auto survey runs, the notification shows the same counter as the round button on the home screen (Checking VPN… · 12/34) and returns to the normal status when the survey ends.
+- Full Auto: when the wake alarm rebuilds the app after the system cleaner killed it and the first survey finds nothing, the quick retries (1 minute, then 3 minutes) now apply here too instead of the regular 15-minute cooldown.
+
 ## 0.2.63
 
 - After the system memory cleaner (HyperOS or MIUI Boost, swipe-up cleaning and the like) kills the app while the VPN is running, the tunnel is now rebuilt automatically within about 45 seconds. Before, the app stayed dead until it was opened again, and the first tap on the power button only cleared the leftover service, so the VPN needed a second tap.

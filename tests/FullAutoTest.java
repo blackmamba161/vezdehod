@@ -24,6 +24,7 @@ public final class FullAutoTest {
   check(switched.surveyFailed(now)==now+180000,"second empty survey retries in three minutes");now=switched.next;
   check(switched.surveyFailed(now)==now+900000,"third empty survey keeps the regular cooldown");
   FullAutoPolicy periodic=new FullAutoPolicy();periodic.networkChanged();periodic.surveyFailed(now);periodic.success(now);check(!periodic.forceSurvey&&periodic.surveyFailed(now)==now+900000,"success ends the fast chain");
+  FullAutoPolicy rebuilt=new FullAutoPolicy();rebuilt.resumed();check(!rebuilt.forceSurvey&&rebuilt.surveyFailed(now)==now+60000&&rebuilt.surveyFailed(now+60000)==now+60000+180000,"a rebuilt process gets the quick retries without a forced survey");
   VpnRecovery recovery=VpnRecovery.until(now,now+3600000);check(recovery.remainingSeconds(now)==3600&&recovery.isDue(now+3600000),"use full-auto deadline in existing direct UI");
   check("NL".equals(FullAutoExit.parse("HTTP/1.1 200 OK\r\nX: loc=RU\r\n\r\nip=x\nloc=NL\n")),"use response body only");
   for(String trace:new String[]{"HTTP/1.1 301 Moved\r\n\r\nloc=NL","HTTP/1.0 200 OK\r\n\r\nloc=RU\nloc=NL"})check(!FullAutoPolicy.foreign(FullAutoExit.parse(trace)),"reject ambiguous trace or redirect");

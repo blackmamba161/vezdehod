@@ -19,6 +19,8 @@ final class FullAutoPolicy {
  boolean forceSurvey;private int fastRetries;
  void reset(){next=incidentAllowed=0;strikes=0;forceSurvey=false;fastRetries=0;}
  void networkChanged(){reset();fastRetries=2;forceSurvey=true;}
+ /** A process rebuilt by the wake alarm starts on whatever network it finds: the same quick retries as a network change, without a forced survey. */
+ void resumed(){fastRetries=2;}
  /** An empty survey: 1 min, then 3 min after a network change, afterwards the regular incident cooldown. */
  long surveyFailed(long now){long until=fastRetries>0?now+(fastRetries--==2?MINUTE:3*MINUTE):backoff(now);forceSurvey=false;return next=until;}
  long backoff(long now){long delay=Math.min(60,15<<Math.min(2,strikes++))*MINUTE;return incidentAllowed=now+delay;}
