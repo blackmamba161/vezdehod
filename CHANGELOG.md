@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.63
+
+- After the system memory cleaner (HyperOS or MIUI Boost, swipe-up cleaning and the like) kills the app while the VPN is running, the tunnel is now rebuilt automatically within about 45 seconds. Before, the app stayed dead until it was opened again, and the first tap on the power button only cleared the leftover service, so the VPN needed a second tap.
+
 ## 0.2.62
 
 - Full Auto: a network change now always starts a fresh survey while the current server keeps serving traffic; the route changes only when the survey picks a server. If the survey finds nothing, it repeats after 1 minute, then after 3 minutes, and then follows the regular cooldown.

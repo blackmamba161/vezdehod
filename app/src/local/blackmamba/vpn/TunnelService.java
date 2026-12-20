@@ -88,10 +88,12 @@ public class TunnelService extends VpnService implements PlatformInterface {
  @Override public int onStartCommand(Intent i,int flags,int startId){
   if(i!=null&&"stop".equals(i.getAction())){requestStop();return START_NOT_STICKY;}
    /* OEM freezers thaw a frozen VPN only for system-initiated binder calls: this alarm is that wake-up source. */
-   if(i!=null&&"wake".equals(i.getAction())){if(!wanted||isStopping())return START_NOT_STICKY;try{worker.execute(()->{if(!wanted||isStopping())return;stats();autoRefresh();maintenance();armWake();});}catch(RejectedExecutionException ignored){}return START_STICKY;}
-  if(isStopping())return START_NOT_STICKY;
-  boolean bare=i!=null&&"test-bare-tun".equals(i.getAction())&&(getApplicationInfo().flags&ApplicationInfo.FLAG_DEBUGGABLE)!=0;
-  if(i==null&&(!sessionPreferences().getBoolean("requested",false)||!Store.get(this).data.optBoolean("reconnect",true)||prepare(this)!=null)){
+   boolean wake=i!=null&&"wake".equals(i.getAction());
+   if(wake&&wanted){if(isStopping())return START_NOT_STICKY;try{worker.execute(()->{if(!wanted||isStopping())return;stats();autoRefresh();maintenance();armWake();});}catch(RejectedExecutionException ignored){}return START_STICKY;}
+   if(isStopping())return START_NOT_STICKY;
+   boolean bare=i!=null&&"test-bare-tun".equals(i.getAction())&&(getApplicationInfo().flags&ApplicationInfo.FLAG_DEBUGGABLE)!=0;
+   /* HyperOS "OneKeyClean" kills the process while the tunnel is up and this alarm restarts it with wanted=false: rebuild the tunnel like a cold start, or stop cleanly. The old early return left a service that only answered "stop" to the first tap on Power. */
+   if((i==null||wake)&&(!sessionPreferences().getBoolean("requested",false)||!Store.get(this).data.optBoolean("reconnect",true)||prepare(this)!=null)){
    stopForeground(STOP_FOREGROUND_REMOVE);stopSelf(startId);return START_NOT_STICKY;
   }
   if(!bare)sessionPreferences().edit().putBoolean("requested",true).apply();
@@ -130,7 +132,7 @@ public class TunnelService extends VpnService implements PlatformInterface {
   VpnRecovery direct=directRecovery();
   // System UI timers outlive the app process on some Android builds. Keep the live timer on the home screen only.
   if(direct!=null)n.setContentTitle(L10n.s(R.string.connection_temporary_unavailable)).setContentText(L10n.s(R.string.connection_direct)).setShowWhen(false);
-  startForeground(1,n.build());
+  try{startForeground(1,n.build());}catch(RuntimeException e){/* An alarm-restarted process may lack the right to go foreground; the next wake-up retries. */android.util.Log.w(STOP_LOG,"startForeground refused: "+e.getClass().getSimpleName());}
  }
  void scheduleNetwork(){if(!networkQueued.compareAndSet(false,true))return;try{worker.execute(()->{networkQueued.set(false);if(!wanted)return;try{Network previous=underlying;updateNetwork();boolean changed=!Objects.equals(previous,underlying);if(fullMode&&changed)fullNetworkChanged();if(box!=null){if(coreIpv6!=effectiveIpv6()||(xray!=null&&underlying!=null&&!Objects.equals(previous,underlying))){EventLog.add(this,L10n.s(R.string.msg_683f4493ca));startCore(true);return;}if(fullMode){if(changed){box.resetNetwork();status=underlying==null?"waiting":server.equals("direct")?"connected":"connecting";notifyStatus(currentStatusText());}return;}String selected=Store.get(this).selected(network);if(!Objects.equals(previous,underlying)||!selected.equals(primary)){epoch++;cancelDelays();pings.clear();primary=selected;deadChecks=0;recovery=null;if(groups!=null)groups.ensure(selected);box.mobileSelect(selected);server=selected;health=L10n.s(R.string.msg_5f496335d3);lastPing=-1;failover.reset();checkingHealth=false;lastHealth=0;status=underlying==null?"waiting":"connecting";error="";box.resetNetwork();lastTime=0;EventLog.add(this,L10n.s(R.string.msg_b3be92a610)+(network.equals("wifi")?"Wi-Fi":L10n.s(R.string.msg_9dfa170d49)));}if(underlying!=null){if(status.equals("waiting")){status="connecting";lastHealth=0;}notifyStatus(currentStatusText());}else{status="waiting";health=L10n.s(R.string.msg_f0a50c59fc);notifyStatus(L10n.s(R.string.msg_a6ee13c1ee));}}}catch(Exception e){fail(e);}});}catch(RejectedExecutionException ignored){networkQueued.set(false);}}
  void updateNetwork() throws Exception {Network best=null;int bestScore=-1;for(Network n:cm.getAllNetworks()){NetworkCapabilities c=cm.getNetworkCapabilities(n);if(c==null||!c.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)||c.hasTransport(NetworkCapabilities.TRANSPORT_VPN))continue;int score=(c.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)?100:0)+(c.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)?20:10);if(score>bestScore){bestScore=score;best=n;}}Network previous=underlying;underlying=best;if(best!=null){NetworkCapabilities c=cm.getNetworkCapabilities(best);network=c!=null&&c.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)?"cellular":"wifi";}if(!Objects.equals(previous,best))setUnderlyingNetworks(best==null?null:new Network[]{best});updateListener();}
