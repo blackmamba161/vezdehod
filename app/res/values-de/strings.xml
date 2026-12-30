@@ -195,7 +195,7 @@
     <string name="msg_c9eee72114" formatted="false">"Abonnementserver"</string>
     <string name="msg_4ff9e9046e" formatted="false">"Abonnement wird aktualisiert…"</string>
     <string name="msg_3608b5e904" formatted="false">"Abonnement aktualisiert"</string>
-    <string name="msg_a8c04b7022" formatted="false">"Vorherige Server bleiben erhalten. "</string>
+    <string name="subscription_refresh_failed" formatted="false">"Abo konnte nicht aktualisiert werden"</string>
     <string name="msg_88b4efa32d" formatted="false">"Regel löschen?"</string>
     <string name="msg_86ea33aef5" formatted="false">"Löschen"</string>
     <string name="msg_9c96d4dc3e" formatted="false">"Paketnamen der App eingeben"</string>
@@ -371,7 +371,6 @@
     <string name="msg_6fc143271e" formatted="false">"Ein Abonnement benötigt einen HTTPS-Link"</string>
     <string name="msg_81f0596a4a" formatted="false">"Abonnementaktualisierung: HTTP "</string>
     <string name="msg_7344ead1f2" formatted="false">"Abonnement ist zu groß"</string>
-    <string name="msg_8478b68ef9" formatted="false">"Das Update enthält nicht unterstützte Einträge. Vorherige Server bleiben erhalten."</string>
     <string name="msg_e07f86b4c4" formatted="false">"Eine Domain pro Zeile, ohne https:// oder Pfad eingeben"</string>
     <string name="msg_3baad0b2cf" formatted="false">"Maximal 200 Ausnahmen"</string>
     <string name="msg_04926ac15c" formatted="false">"Autostart nach dem Hochfahren"</string>

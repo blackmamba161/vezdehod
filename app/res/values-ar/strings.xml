@@ -195,7 +195,7 @@
     <string name="msg_c9eee72114" formatted="false">"خوادم الاشتراك"</string>
     <string name="msg_4ff9e9046e" formatted="false">"جارٍ تحديث الاشتراك…"</string>
     <string name="msg_3608b5e904" formatted="false">"تم تحديث الاشتراك"</string>
-    <string name="msg_a8c04b7022" formatted="false">"تم الاحتفاظ بالخوادم السابقة. "</string>
+    <string name="subscription_refresh_failed" formatted="false">"تعذّر تحديث الاشتراك"</string>
     <string name="msg_88b4efa32d" formatted="false">"حذف القاعدة؟"</string>
     <string name="msg_86ea33aef5" formatted="false">"حذف"</string>
     <string name="msg_9c96d4dc3e" formatted="false">"أدخل اسم حزمة التطبيق"</string>
@@ -371,7 +371,6 @@
     <string name="msg_6fc143271e" formatted="false">"يتطلب الاشتراك رابط HTTPS"</string>
     <string name="msg_81f0596a4a" formatted="false">"تحديث الاشتراك: HTTP "</string>
     <string name="msg_7344ead1f2" formatted="false">"الاشتراك كبير جدًا"</string>
-    <string name="msg_8478b68ef9" formatted="false">"يتضمن التحديث عناصر غير مدعومة. تم الاحتفاظ بالخوادم السابقة."</string>
     <string name="msg_e07f86b4c4" formatted="false">"أدخل نطاقًا في كل سطر، دون https:// أو مسار"</string>
     <string name="msg_3baad0b2cf" formatted="false">"200 استثناء كحد أقصى"</string>
     <string name="msg_04926ac15c" formatted="false">"التشغيل التلقائي بعد الإقلاع"</string>

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.65
+
+- Manual and automatic subscription updates now skip unsupported entries instead of rejecting the entire update. The supported servers replace the previous list for that subscription. If no servers can be imported or the configuration fails validation, the previous list stays in place.
+- Subscription cards show how many entries were skipped. Manual update errors now open in a scrollable dialog instead of a short pop-up that could cut off the explanation.
+
 ## 0.2.64
 
 - Notification shade: while a Full Auto survey runs, the notification shows the same counter as the round button on the home screen (Checking VPN… · 12/34) and returns to the normal status when the survey ends.

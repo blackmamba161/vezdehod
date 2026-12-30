@@ -193,7 +193,7 @@ Atualizar assinatura
 Servidores da assinatura
 Atualizando assinatura…
 Assinatura atualizada
-Os servidores anteriores foram preservados. 
+Não foi possível atualizar a assinatura
 Excluir regra?
 Excluir
 Digite o nome do pacote do aplicativo
@@ -369,7 +369,6 @@ endereço do servidor ausente
 A assinatura exige um link HTTPS
 Atualização de assinatura: HTTP 
 A assinatura é muito grande
-A atualização contém entradas incompatíveis. Os servidores anteriores foram preservados.
 Digite um domínio por linha, sem https:// nem caminho
 No máximo 200 exceções
 Início automático após ligar

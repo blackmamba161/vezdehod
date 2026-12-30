@@ -196,7 +196,7 @@ case R.string.msg_ff652348e8:return "Обновить подписку";
 case R.string.msg_c9eee72114:return "Серверы подписки";
 case R.string.msg_4ff9e9046e:return "Обновляю подписку…";
 case R.string.msg_3608b5e904:return "Подписка обновлена";
-case R.string.msg_a8c04b7022:return "Старые серверы сохранены. ";
+case R.string.subscription_refresh_failed:return "Не удалось обновить подписку";
 case R.string.msg_88b4efa32d:return "Удалить правило?";
 case R.string.msg_86ea33aef5:return "Удалить";
 case R.string.msg_9c96d4dc3e:return "Укажи пакет приложения";
@@ -372,7 +372,6 @@ case R.string.msg_0ed6fd3f45:return "не указан адрес сервера
 case R.string.msg_6fc143271e:return "Для подписки нужна ссылка HTTPS";
 case R.string.msg_81f0596a4a:return "Обновление подписки: HTTP ";
 case R.string.msg_7344ead1f2:return "Подписка слишком большая";
-case R.string.msg_8478b68ef9:return "В обновлении есть неподдерживаемые записи. Прежние серверы сохранены";
 case R.string.msg_e07f86b4c4:return "Укажи домены без https:// и пути, по одному на строку";
 case R.string.msg_3baad0b2cf:return "Не более 200 исключений";
 case R.string.msg_04926ac15c:return "Автозапуск после загрузки телефона";

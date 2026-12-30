@@ -2729,19 +2729,19 @@
     "hi": "सदस्यता अपडेट हो गई",
     "bn": "সাবস্ক্রিপশন আপডেট হয়েছে"
   },
-  "msg_a8c04b7022": {
-    "ru": "Старые серверы сохранены. ",
-    "en": "Previous servers preserved. ",
-    "zh": "原有服务器已保留。 ",
-    "es": "Se han conservado los servidores anteriores. ",
-    "fr": "Les anciens serveurs sont conservés. ",
-    "de": "Vorherige Server bleiben erhalten. ",
-    "pt": "Os servidores anteriores foram preservados. ",
-    "id": "Server sebelumnya tetap disimpan. ",
-    "ja": "以前のサーバーは保持されています。 ",
-    "ar": "تم الاحتفاظ بالخوادم السابقة. ",
-    "hi": "पिछले सर्वर सुरक्षित रखे गए हैं। ",
-    "bn": "আগের সার্ভারগুলো রাখা হয়েছে। "
+  "subscription_refresh_failed": {
+    "ru": "Не удалось обновить подписку",
+    "en": "Could not update subscription",
+    "zh": "无法更新订阅",
+    "es": "No se pudo actualizar la suscripción",
+    "fr": "Impossible de mettre à jour l’abonnement",
+    "de": "Abo konnte nicht aktualisiert werden",
+    "pt": "Não foi possível atualizar a assinatura",
+    "id": "Tidak dapat memperbarui langganan",
+    "ja": "サブスクリプションを更新できませんでした",
+    "ar": "تعذّر تحديث الاشتراك",
+    "hi": "सदस्यता अपडेट नहीं हो सकी",
+    "bn": "সাবস্ক্রিপশন আপডেট করা যায়নি"
   },
   "msg_88b4efa32d": {
     "ru": "Удалить правило?",
@@ -5192,20 +5192,6 @@
     "ar": "الاشتراك كبير جدًا",
     "hi": "सदस्यता बहुत बड़ी है",
     "bn": "সাবস্ক্রিপশন অনেক বড়"
-  },
-  "msg_8478b68ef9": {
-    "ru": "В обновлении есть неподдерживаемые записи. Прежние серверы сохранены",
-    "en": "The update contains unsupported entries. Previous servers are preserved.",
-    "zh": "更新包含不支持的条目，原有服务器已保留。",
-    "es": "La actualización contiene entradas no compatibles. Se conservan los servidores anteriores.",
-    "fr": "La mise à jour contient des entrées non prises en charge. Les anciens serveurs sont conservés.",
-    "de": "Das Update enthält nicht unterstützte Einträge. Vorherige Server bleiben erhalten.",
-    "pt": "A atualização contém entradas incompatíveis. Os servidores anteriores foram preservados.",
-    "id": "Pembaruan memuat entri yang tidak didukung. Server sebelumnya tetap disimpan.",
-    "ja": "更新に未対応の項目があります。以前のサーバーは保持されています。",
-    "ar": "يتضمن التحديث عناصر غير مدعومة. تم الاحتفاظ بالخوادم السابقة.",
-    "hi": "अपडेट में असमर्थित प्रविष्टियाँ हैं। पिछले सर्वर सुरक्षित रखे गए हैं।",
-    "bn": "আপডেটে অসমর্থিত এন্ট্রি আছে। আগের সার্ভারগুলো রাখা হয়েছে।"
   },
   "msg_e07f86b4c4": {
     "ru": "Укажи домены без https:// и пути, по одному на строку",

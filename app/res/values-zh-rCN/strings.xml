@@ -195,7 +195,7 @@
     <string name="msg_c9eee72114" formatted="false">"订阅服务器"</string>
     <string name="msg_4ff9e9046e" formatted="false">"正在刷新订阅…"</string>
     <string name="msg_3608b5e904" formatted="false">"订阅已刷新"</string>
-    <string name="msg_a8c04b7022" formatted="false">"原有服务器已保留。 "</string>
+    <string name="subscription_refresh_failed" formatted="false">"无法更新订阅"</string>
     <string name="msg_88b4efa32d" formatted="false">"删除规则？"</string>
     <string name="msg_86ea33aef5" formatted="false">"删除"</string>
     <string name="msg_9c96d4dc3e" formatted="false">"请输入应用包名"</string>
@@ -371,7 +371,6 @@
     <string name="msg_6fc143271e" formatted="false">"订阅需要 HTTPS 链接"</string>
     <string name="msg_81f0596a4a" formatted="false">"刷新订阅：HTTP "</string>
     <string name="msg_7344ead1f2" formatted="false">"订阅过大"</string>
-    <string name="msg_8478b68ef9" formatted="false">"更新包含不支持的条目，原有服务器已保留。"</string>
     <string name="msg_e07f86b4c4" formatted="false">"每行输入一个域名，不含 https:// 或路径"</string>
     <string name="msg_3baad0b2cf" formatted="false">"最多 200 个例外"</string>
     <string name="msg_04926ac15c" formatted="false">"开机后自动启动"</string>

@@ -195,7 +195,7 @@
     <string name="msg_c9eee72114" formatted="false">"Серверы подписки"</string>
     <string name="msg_4ff9e9046e" formatted="false">"Обновляю подписку…"</string>
     <string name="msg_3608b5e904" formatted="false">"Подписка обновлена"</string>
-    <string name="msg_a8c04b7022" formatted="false">"Старые серверы сохранены. "</string>
+    <string name="subscription_refresh_failed" formatted="false">"Не удалось обновить подписку"</string>
     <string name="msg_88b4efa32d" formatted="false">"Удалить правило?"</string>
     <string name="msg_86ea33aef5" formatted="false">"Удалить"</string>
     <string name="msg_9c96d4dc3e" formatted="false">"Укажи пакет приложения"</string>
@@ -371,7 +371,6 @@
     <string name="msg_6fc143271e" formatted="false">"Для подписки нужна ссылка HTTPS"</string>
     <string name="msg_81f0596a4a" formatted="false">"Обновление подписки: HTTP "</string>
     <string name="msg_7344ead1f2" formatted="false">"Подписка слишком большая"</string>
-    <string name="msg_8478b68ef9" formatted="false">"В обновлении есть неподдерживаемые записи. Прежние серверы сохранены"</string>
     <string name="msg_e07f86b4c4" formatted="false">"Укажи домены без https:// и пути, по одному на строку"</string>
     <string name="msg_3baad0b2cf" formatted="false">"Не более 200 исключений"</string>
     <string name="msg_04926ac15c" formatted="false">"Автозапуск после загрузки телефона"</string>

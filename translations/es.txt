@@ -193,7 +193,7 @@ Actualizar suscripción
 Servidores de la suscripción
 Actualizando suscripción…
 Suscripción actualizada
-Se han conservado los servidores anteriores. 
+No se pudo actualizar la suscripción
 ¿Eliminar regla?
 Eliminar
 Introduce el nombre de paquete de la aplicación
@@ -369,7 +369,6 @@ falta la dirección del servidor
 La suscripción requiere un enlace HTTPS
 Actualización de suscripción: HTTP 
 La suscripción es demasiado grande
-La actualización contiene entradas no compatibles. Se conservan los servidores anteriores.
 Introduce un dominio por línea, sin https:// ni ruta
 Máximo 200 excepciones
 Inicio automático tras arrancar

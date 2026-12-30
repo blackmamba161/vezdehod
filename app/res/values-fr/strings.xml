@@ -195,7 +195,7 @@
     <string name="msg_c9eee72114" formatted="false">"Serveurs de l’abonnement"</string>
     <string name="msg_4ff9e9046e" formatted="false">"Actualisation de l’abonnement…"</string>
     <string name="msg_3608b5e904" formatted="false">"Abonnement actualisé"</string>
-    <string name="msg_a8c04b7022" formatted="false">"Les anciens serveurs sont conservés. "</string>
+    <string name="subscription_refresh_failed" formatted="false">"Impossible de mettre à jour l’abonnement"</string>
     <string name="msg_88b4efa32d" formatted="false">"Supprimer la règle ?"</string>
     <string name="msg_86ea33aef5" formatted="false">"Supprimer"</string>
     <string name="msg_9c96d4dc3e" formatted="false">"Saisissez le nom du paquet de l’application"</string>
@@ -371,7 +371,6 @@
     <string name="msg_6fc143271e" formatted="false">"Un abonnement nécessite un lien HTTPS"</string>
     <string name="msg_81f0596a4a" formatted="false">"Actualisation de l’abonnement : HTTP "</string>
     <string name="msg_7344ead1f2" formatted="false">"L’abonnement est trop volumineux"</string>
-    <string name="msg_8478b68ef9" formatted="false">"La mise à jour contient des entrées non prises en charge. Les anciens serveurs sont conservés."</string>
     <string name="msg_e07f86b4c4" formatted="false">"Saisissez un domaine par ligne, sans https:// ni chemin"</string>
     <string name="msg_3baad0b2cf" formatted="false">"200 exceptions maximum"</string>
     <string name="msg_04926ac15c" formatted="false">"Démarrage automatique après allumage"</string>

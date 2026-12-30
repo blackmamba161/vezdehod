@@ -195,7 +195,7 @@
     <string name="msg_c9eee72114" formatted="false">"Servidores da assinatura"</string>
     <string name="msg_4ff9e9046e" formatted="false">"Atualizando assinatura…"</string>
     <string name="msg_3608b5e904" formatted="false">"Assinatura atualizada"</string>
-    <string name="msg_a8c04b7022" formatted="false">"Os servidores anteriores foram preservados. "</string>
+    <string name="subscription_refresh_failed" formatted="false">"Não foi possível atualizar a assinatura"</string>
     <string name="msg_88b4efa32d" formatted="false">"Excluir regra?"</string>
     <string name="msg_86ea33aef5" formatted="false">"Excluir"</string>
     <string name="msg_9c96d4dc3e" formatted="false">"Digite o nome do pacote do aplicativo"</string>
@@ -371,7 +371,6 @@
     <string name="msg_6fc143271e" formatted="false">"A assinatura exige um link HTTPS"</string>
     <string name="msg_81f0596a4a" formatted="false">"Atualização de assinatura: HTTP "</string>
     <string name="msg_7344ead1f2" formatted="false">"A assinatura é muito grande"</string>
-    <string name="msg_8478b68ef9" formatted="false">"A atualização contém entradas incompatíveis. Os servidores anteriores foram preservados."</string>
     <string name="msg_e07f86b4c4" formatted="false">"Digite um domínio por linha, sem https:// nem caminho"</string>
     <string name="msg_3baad0b2cf" formatted="false">"No máximo 200 exceções"</string>
     <string name="msg_04926ac15c" formatted="false">"Início automático após ligar"</string>

@@ -193,7 +193,7 @@ msg_ff652348e8|Refresh subscription
 msg_c9eee72114|Subscription servers
 msg_4ff9e9046e|Refreshing subscription…
 msg_3608b5e904|Subscription refreshed
-msg_a8c04b7022|Previous servers preserved. 
+subscription_refresh_failed|Could not update subscription
 msg_88b4efa32d|Delete rule?
 msg_86ea33aef5|Delete
 msg_9c96d4dc3e|Enter the app package name
@@ -369,7 +369,6 @@ msg_0ed6fd3f45|server address is missing
 msg_6fc143271e|A subscription requires an HTTPS link
 msg_81f0596a4a|Subscription refresh: HTTP 
 msg_7344ead1f2|Subscription is too large
-msg_8478b68ef9|The update contains unsupported entries. Previous servers are preserved.
 msg_e07f86b4c4|Enter one domain per line, without https:// or a path
 msg_3baad0b2cf|No more than 200 exceptions
 msg_04926ac15c|Auto-start after boot

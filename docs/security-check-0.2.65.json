@@ -1,0 +1,10 @@
+{
+  "version": "0.2.65",
+  "scope": "Partial subscription refresh and manual error display",
+  "checks": [
+    "A validated subset replaces the previous server list for that profile, including during automatic refresh. Servers absent from the subset are not retained.",
+    "The parser rejects an empty result. Existing sing-box and Xray configuration checks still run before saving.",
+    "Updated security risks still require confirmation. Automatic refresh cannot accept new risks on behalf of the user.",
+    "The subscription card displays the skipped count, not the raw entries. Manual errors use the existing error redaction."
+  ]
+}

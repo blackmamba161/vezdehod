@@ -193,7 +193,7 @@ Abonnement aktualisieren
 Abonnementserver
 Abonnement wird aktualisiert…
 Abonnement aktualisiert
-Vorherige Server bleiben erhalten. 
+Abo konnte nicht aktualisiert werden
 Regel löschen?
 Löschen
 Paketnamen der App eingeben
@@ -369,7 +369,6 @@ Serveradresse fehlt
 Ein Abonnement benötigt einen HTTPS-Link
 Abonnementaktualisierung: HTTP 
 Abonnement ist zu groß
-Das Update enthält nicht unterstützte Einträge. Vorherige Server bleiben erhalten.
 Eine Domain pro Zeile, ohne https:// oder Pfad eingeben
 Maximal 200 Ausnahmen
 Autostart nach dem Hochfahren

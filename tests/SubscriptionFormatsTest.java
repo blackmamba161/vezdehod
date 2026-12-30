@@ -11,6 +11,13 @@ public class SubscriptionFormatsTest {
   SubscriptionFormats.Result r=parse(xray);check(r.nodes.length()==1&&r.skipped==0,"Xray plumbing imported");check(r.nodes.getJSONObject(0).getJSONObject("outbound").getString("type").equals("xray"),"Xray fields converted lossily");
   check(parse("["+xray+","+xray+"]").nodes.length()==1,"Duplicate JSON nodes");
   String sing="{\"outbounds\":[{\"type\":\"trojan\",\"tag\":\"test\",\"server\":\"example.com\",\"server_port\":443,\"password\":\"fixture\",\"tls\":{\"enabled\":true}},{\"type\":\"direct\"}]}";check(parse(sing).nodes.length()==1,"sing-box JSON");
+  String unsupported="{\"type\":\"unknown\",\"server\":\"example.invalid\",\"server_port\":443}";
+  JSONObject profile=new JSONObject().put("id","test-profile").put("type","key").put("updated",1L).put("source","["+unsupported+","+sing+"]");
+  JSONObject refresh=Subscriptions.fetch(profile);
+  check(refresh.getJSONArray("servers").length()==1&&refresh.getJSONArray("servers").getJSONObject(0).getJSONObject("outbound").getString("type").equals("trojan"),"Refresh must accept supported entries after a skipped entry");
+  check(refresh.getJSONObject("profile").getInt("importSkipped")==1&&refresh.getJSONObject("profile").getLong("updated")>1L,"Partial refresh metadata");
+  boolean rejected=false;try{Subscriptions.fetch(profile.put("source",unsupported));}catch(Exception expected){rejected=true;}
+  check(rejected&&profile.getLong("updated")==1L,"An entirely unsupported refresh must not replace the profile");
   String yaml="proxies:\n  - name: Test\n    type: vless\n    server: example.com\n    port: 443\n    uuid: 00000000-0000-4000-8000-000000000001\n    tls: true\n    client-fingerprint: chrome\n    reality-opts:\n      public-key: test-key\n      short-id: aabb\n    network: ws\n    ws-opts:\n      path: /socket\n      headers:\n        Host: example.com\n";
   r=parse(yaml);JSONObject o=r.nodes.getJSONObject(0).getJSONObject("outbound");check(o.getJSONObject("tls").getJSONObject("reality").getString("short_id").equals("aabb"),"Reality settings lost");check(o.getJSONObject("transport").getJSONObject("headers").getString("Host").equals("example.com"),"WS header lost");
   check(parse(("#"+"x".repeat(1022)+"\n").repeat(4097)+yaml).nodes.length()==1,"Clash YAML above the old 4 MiB limit must parse");

@@ -195,7 +195,7 @@
     <string name="msg_c9eee72114" formatted="false">"সাবস্ক্রিপশনের সার্ভার"</string>
     <string name="msg_4ff9e9046e" formatted="false">"সাবস্ক্রিপশন আপডেট হচ্ছে…"</string>
     <string name="msg_3608b5e904" formatted="false">"সাবস্ক্রিপশন আপডেট হয়েছে"</string>
-    <string name="msg_a8c04b7022" formatted="false">"আগের সার্ভারগুলো রাখা হয়েছে। "</string>
+    <string name="subscription_refresh_failed" formatted="false">"সাবস্ক্রিপশন আপডেট করা যায়নি"</string>
     <string name="msg_88b4efa32d" formatted="false">"নিয়ম মুছবেন?"</string>
     <string name="msg_86ea33aef5" formatted="false">"মুছুন"</string>
     <string name="msg_9c96d4dc3e" formatted="false">"অ্যাপের প্যাকেজের নাম লিখুন"</string>
@@ -371,7 +371,6 @@
     <string name="msg_6fc143271e" formatted="false">"সাবস্ক্রিপশনের জন্য HTTPS লিংক প্রয়োজন"</string>
     <string name="msg_81f0596a4a" formatted="false">"সাবস্ক্রিপশন আপডেট: HTTP "</string>
     <string name="msg_7344ead1f2" formatted="false">"সাবস্ক্রিপশন অনেক বড়"</string>
-    <string name="msg_8478b68ef9" formatted="false">"আপডেটে অসমর্থিত এন্ট্রি আছে। আগের সার্ভারগুলো রাখা হয়েছে।"</string>
     <string name="msg_e07f86b4c4" formatted="false">"https:// বা পাথ ছাড়া প্রতি লাইনে একটি ডোমেন লিখুন"</string>
     <string name="msg_3baad0b2cf" formatted="false">"সর্বোচ্চ 200টি ব্যতিক্রম"</string>
     <string name="msg_04926ac15c" formatted="false">"বুটের পর স্বয়ংক্রিয় চালু"</string>

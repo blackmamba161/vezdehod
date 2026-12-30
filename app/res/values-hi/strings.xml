@@ -195,7 +195,7 @@
     <string name="msg_c9eee72114" formatted="false">"सदस्यता के सर्वर"</string>
     <string name="msg_4ff9e9046e" formatted="false">"सदस्यता अपडेट हो रही है…"</string>
     <string name="msg_3608b5e904" formatted="false">"सदस्यता अपडेट हो गई"</string>
-    <string name="msg_a8c04b7022" formatted="false">"पिछले सर्वर सुरक्षित रखे गए हैं। "</string>
+    <string name="subscription_refresh_failed" formatted="false">"सदस्यता अपडेट नहीं हो सकी"</string>
     <string name="msg_88b4efa32d" formatted="false">"नियम हटाएँ?"</string>
     <string name="msg_86ea33aef5" formatted="false">"हटाएँ"</string>
     <string name="msg_9c96d4dc3e" formatted="false">"ऐप का पैकेज नाम दर्ज करें"</string>
@@ -371,7 +371,6 @@
     <string name="msg_6fc143271e" formatted="false">"सदस्यता के लिए HTTPS लिंक आवश्यक है"</string>
     <string name="msg_81f0596a4a" formatted="false">"सदस्यता अपडेट: HTTP "</string>
     <string name="msg_7344ead1f2" formatted="false">"सदस्यता बहुत बड़ी है"</string>
-    <string name="msg_8478b68ef9" formatted="false">"अपडेट में असमर्थित प्रविष्टियाँ हैं। पिछले सर्वर सुरक्षित रखे गए हैं।"</string>
     <string name="msg_e07f86b4c4" formatted="false">"हर पंक्ति में एक डोमेन दर्ज करें, https:// या पाथ के बिना"</string>
     <string name="msg_3baad0b2cf" formatted="false">"अधिकतम 200 अपवाद"</string>
     <string name="msg_04926ac15c" formatted="false">"बूट के बाद ऑटोस्टार्ट"</string>

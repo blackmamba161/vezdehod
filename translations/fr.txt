@@ -193,7 +193,7 @@ Actualiser l’abonnement
 Serveurs de l’abonnement
 Actualisation de l’abonnement…
 Abonnement actualisé
-Les anciens serveurs sont conservés. 
+Impossible de mettre à jour l’abonnement
 Supprimer la règle ?
 Supprimer
 Saisissez le nom du paquet de l’application
@@ -369,7 +369,6 @@ adresse du serveur manquante
 Un abonnement nécessite un lien HTTPS
 Actualisation de l’abonnement : HTTP 
 L’abonnement est trop volumineux
-La mise à jour contient des entrées non prises en charge. Les anciens serveurs sont conservés.
 Saisissez un domaine par ligne, sans https:// ni chemin
 200 exceptions maximum
 Démarrage automatique après allumage

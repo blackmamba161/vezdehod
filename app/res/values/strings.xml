@@ -195,7 +195,7 @@
     <string name="msg_c9eee72114" formatted="false">"Subscription servers"</string>
     <string name="msg_4ff9e9046e" formatted="false">"Refreshing subscription…"</string>
     <string name="msg_3608b5e904" formatted="false">"Subscription refreshed"</string>
-    <string name="msg_a8c04b7022" formatted="false">"Previous servers preserved. "</string>
+    <string name="subscription_refresh_failed" formatted="false">"Could not update subscription"</string>
     <string name="msg_88b4efa32d" formatted="false">"Delete rule?"</string>
     <string name="msg_86ea33aef5" formatted="false">"Delete"</string>
     <string name="msg_9c96d4dc3e" formatted="false">"Enter the app package name"</string>
@@ -371,7 +371,6 @@
     <string name="msg_6fc143271e" formatted="false">"A subscription requires an HTTPS link"</string>
     <string name="msg_81f0596a4a" formatted="false">"Subscription refresh: HTTP "</string>
     <string name="msg_7344ead1f2" formatted="false">"Subscription is too large"</string>
-    <string name="msg_8478b68ef9" formatted="false">"The update contains unsupported entries. Previous servers are preserved."</string>
     <string name="msg_e07f86b4c4" formatted="false">"Enter one domain per line, without https:// or a path"</string>
     <string name="msg_3baad0b2cf" formatted="false">"No more than 200 exceptions"</string>
     <string name="msg_04926ac15c" formatted="false">"Auto-start after boot"</string>

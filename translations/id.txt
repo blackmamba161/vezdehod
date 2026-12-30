@@ -193,7 +193,7 @@ Perbarui langganan
 Server langganan
 Memperbarui langganan…
 Langganan diperbarui
-Server sebelumnya tetap disimpan. 
+Tidak dapat memperbarui langganan
 Hapus aturan?
 Hapus
 Masukkan nama paket aplikasi
@@ -369,7 +369,6 @@ alamat server tidak ada
 Langganan memerlukan tautan HTTPS
 Pembaruan langganan: HTTP 
 Langganan terlalu besar
-Pembaruan memuat entri yang tidak didukung. Server sebelumnya tetap disimpan.
 Masukkan satu domain per baris, tanpa https:// atau jalur
 Maksimal 200 pengecualian
 Mulai otomatis setelah boot
